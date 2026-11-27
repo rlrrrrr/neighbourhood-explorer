@@ -2091,6 +2091,35 @@
     },
     {
       "hashToLeaf": {
+        "Gzm6my13QUMGAoMCaL5dhQ==": {
+          "desc": "Accessibility label of the header favorites button",
+          "text": "Favoris"
+        }
+      },
+      "filename": "src/features/favorites/favorite-widget.tsx",
+      "loc": {
+        "start": {
+          "line": 22,
+          "column": 18,
+          "index": 565
+        },
+        "end": {
+          "line": 22,
+          "column": 86,
+          "index": 633
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Accessibility label of the header favorites button",
+          "text": "Favoris"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
         "WkIvc4ogeZ4mRVI+Z02YjQ==": {
           "desc": "Title of the favorites screen",
           "text": "Favoris"
@@ -5898,14 +5927,14 @@
       "filename": "src/app/app-shell.tsx",
       "loc": {
         "start": {
-          "line": 23,
+          "line": 24,
           "column": 13,
-          "index": 754
+          "index": 783
         },
         "end": {
-          "line": 23,
+          "line": 24,
           "column": 62,
-          "index": 803
+          "index": 832
         }
       },
       "project": "",
@@ -5927,14 +5956,14 @@
       "filename": "src/app/app-shell.tsx",
       "loc": {
         "start": {
-          "line": 25,
+          "line": 26,
           "column": 13,
-          "index": 834
+          "index": 863
         },
         "end": {
-          "line": 25,
+          "line": 26,
           "column": 62,
-          "index": 883
+          "index": 912
         }
       },
       "project": "",
@@ -5956,14 +5985,14 @@
       "filename": "src/app/app-shell.tsx",
       "loc": {
         "start": {
-          "line": 27,
+          "line": 28,
           "column": 13,
-          "index": 915
+          "index": 944
         },
         "end": {
-          "line": 27,
+          "line": 28,
           "column": 65,
-          "index": 967
+          "index": 996
         }
       },
       "project": "",
@@ -5985,14 +6014,14 @@
       "filename": "src/app/app-shell.tsx",
       "loc": {
         "start": {
-          "line": 45,
+          "line": 52,
           "column": 8,
-          "index": 1541
+          "index": 1596
         },
         "end": {
-          "line": 45,
+          "line": 52,
           "column": 72,
-          "index": 1605
+          "index": 1660
         }
       },
       "project": "",
@@ -6014,14 +6043,14 @@
       "filename": "src/app/app-shell.tsx",
       "loc": {
         "start": {
-          "line": 54,
+          "line": 61,
           "column": 12,
-          "index": 2186
+          "index": 2241
         },
         "end": {
-          "line": 54,
+          "line": 61,
           "column": 85,
-          "index": 2259
+          "index": 2314
         }
       },
       "project": "",
@@ -6043,14 +6072,14 @@
       "filename": "src/app/app-shell.tsx",
       "loc": {
         "start": {
-          "line": 57,
+          "line": 64,
           "column": 24,
-          "index": 2319
+          "index": 2374
         },
         "end": {
-          "line": 57,
+          "line": 64,
           "column": 99,
-          "index": 2394
+          "index": 2449
         }
       },
       "project": "",
@@ -6246,14 +6275,14 @@
       "filename": "src/app/routes.tsx",
       "loc": {
         "start": {
-          "line": 122,
+          "line": 128,
           "column": 11,
-          "index": 3805
+          "index": 3941
         },
         "end": {
-          "line": 122,
+          "line": 128,
           "column": 82,
-          "index": 3876
+          "index": 4012
         }
       },
       "project": "",
@@ -6275,14 +6304,14 @@
       "filename": "src/app/routes.tsx",
       "loc": {
         "start": {
-          "line": 303,
+          "line": 309,
           "column": 27,
-          "index": 9752
+          "index": 9888
         },
         "end": {
-          "line": 306,
+          "line": 312,
           "column": 3,
-          "index": 9851
+          "index": 9987
         }
       },
       "project": "",
@@ -6304,14 +6333,14 @@
       "filename": "src/app/routes.tsx",
       "loc": {
         "start": {
-          "line": 308,
+          "line": 314,
           "column": 26,
-          "index": 9880
+          "index": 10016
         },
         "end": {
-          "line": 311,
+          "line": 317,
           "column": 3,
-          "index": 9994
+          "index": 10130
         }
       },
       "project": "",

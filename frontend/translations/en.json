@@ -1860,6 +1860,17 @@
       ],
       "types": []
     },
+    "Gzm6my13QUMGAoMCaL5dhQ==": {
+      "description": "Accessibility label of the header favorites button",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Favorites",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
     "zWj5HRRa35PgTqZhs7GEZQ==": {
       "description": "Subtitle of the data view, promising raw values with their unit, date and source",
       "tokens": [],

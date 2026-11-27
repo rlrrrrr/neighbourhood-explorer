@@ -40,6 +40,7 @@ import { ConfirmEmailPage, type ConfirmEmailStatus } from "../features/accounts/
 import { LoginPage } from "../features/accounts/login-page";
 import { SignupPage } from "../features/accounts/signup-page";
 import { FavoritesPage } from "../features/favorites/favorites-page";
+import { FavoriteWidget } from "../features/favorites/favorite-widget";
 import { AdminUsersPage } from "../features/administration/admin-users-page";
 
 const MapView = lazy(() =>
@@ -84,7 +85,12 @@ export function AppLayout() {
   useDocumentMeta(view);
 
   return (
-    <AppShell view={view} onNavigate={openView} accountSlot={<AccountMenu />}>
+    <AppShell
+      view={view}
+      onNavigate={openView}
+      favoritesSlot={<FavoriteWidget />}
+      accountSlot={<AccountMenu />}
+    >
       <Outlet />
     </AppShell>
   );
