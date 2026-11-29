@@ -1,4 +1,5 @@
 using NeighbourhoodExplorer.Etl.Greenery;
+using NeighbourhoodExplorer.Etl.Housing;
 using NeighbourhoodExplorer.Etl.Ibb;
 using NeighbourhoodExplorer.Etl.Infrastructure;
 using NeighbourhoodExplorer.Etl.Osm;
@@ -70,6 +71,11 @@ public static class EtlCompositionRoot
                 options.DataSource,
                 options.Console,
                 options.TimeProvider),
+            [PipelineId.EndeksaHousingPrices] = new HousingPricePipeline(
+                options.DataSource,
+                options.Console,
+                options.TimeProvider,
+                aliasTable),
         };
     }
 }

@@ -9,6 +9,7 @@ public enum PipelineId
     OsmUrbanFeatures,
     WorldCoverGreenery,
     IbbTransport,
+    EndeksaHousingPrices,
 }
 
 public static class PipelineIdExtensions
@@ -22,6 +23,7 @@ public static class PipelineIdExtensions
         PipelineId.OsmUrbanFeatures => "osm-urban-features",
         PipelineId.WorldCoverGreenery => "worldcover-greenery",
         PipelineId.IbbTransport => "ibb-transport",
+        PipelineId.EndeksaHousingPrices => "endeksa-housing-prices",
         _ => throw new ArgumentOutOfRangeException(nameof(pipelineId), pipelineId, null),
     };
 

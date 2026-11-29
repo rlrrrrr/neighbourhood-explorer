@@ -1,0 +1,25 @@
+id: endeksa-housing-prices-2026-09
+data_source_id: endeksa-housing-prices-2026-09
+name: Prix de vente au m² par mahalle (Endeksa)
+organization: Endeksa Teknoloji A.Ş.
+url: https://www.endeksa.com/
+license: Autorisation explicite de l'humain du 2026-11-29 (conditions écrites d'Endeksa non fournies)
+attribution_text: Source Endeksa, prix de vente estimés au m² par mahalle, septembre 2026.
+retrieved_at: 2026-11-29
+reference_period: 2026-09
+observed_at: 2026-09-30
+published_at: 2026-11-29
+source_version: Endeksa 2026-09
+format: csv
+encoding: utf-8
+checksum_sha256: 352c535b0271c4ef98a5166249e9332c7a0009421ad8c72fc13f173e9fd3ffd1
+verified_by: humain — licence acceptée le 2026-11-29
+verified_at: 2026-11-29
+steps: [sha256-csv, parse-csv, normalize-tr-TR-names, match-osm-neighborhoods, percentile]
+outputs: [data/processed/endeksa-housing-prices-2026-09/housing-price-check.md, data/processed/endeksa-housing-prices-2026-09/housing-price-check.json, data/processed/endeksa-housing-prices-2026-09/housing-price-mahalle.csv]
+metrics: [housing_price_per_m2]
+pipeline: endeksa-housing-prices
+expected_counts:
+  district: 39
+  neighborhood: 964
+  rows: 966
