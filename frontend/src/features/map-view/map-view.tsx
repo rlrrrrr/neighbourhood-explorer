@@ -5,6 +5,7 @@ import { readChoroplethColors, type ChoroplethColors } from "./choropleth-style"
 import { DEFAULT_METRIC_KEY } from "../metrics/default-metric";
 import { MapViewContent } from "./map-view-content";
 import { useDocumentTheme } from "./use-document-theme";
+import { SaveNeighborhoodButton } from "../favorites/favorite-button";
 import { useMapData, type MapDataState } from "./use-map-data";
 import { useNeighborhoodMetrics } from "./use-neighborhood-metrics";
 
@@ -49,8 +50,14 @@ export function MapView({
     setColors(readChoroplethColors(document.documentElement));
   }, [themeName]);
 
+  const favoriteSlot =
+    selectedNeighborhoodId === null ? null : (
+      <SaveNeighborhoodButton targetId={String(selectedNeighborhoodId)} />
+    );
+
   return (
     <MapViewContent
+      favoriteSlot={favoriteSlot}
       cityName={city.status === "ready" ? city.city.name : "—"}
       cityCenter={city.status === "ready" ? city.city.center : null}
       metricKey={rankingMetricKey ?? DEFAULT_METRIC_KEY}

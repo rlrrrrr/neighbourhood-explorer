@@ -250,7 +250,7 @@ The session is a `HttpOnly` cookie named `ne.session` (14-day sliding expiration
 Open the account menu in the header (it shows the display name you chose). It contains:
 
 - the **email address** and display name returned by `GET /api/v1/me`;
-- **Favoris** ("Favorites") → `/favorites`: neighborhoods saved locally before login are merged here after sign-in; each row can be removed or opened on the map with **Voir sur la carte**;
+- **Favoris** ("Favorites") → `/favorites`: neighborhoods saved locally before login are merged here after sign-in; each row can be removed or opened on the map with **Voir sur la carte**. the **star** in the header opens the same list in an anchored widget without leaving the current page;
 - **Administration** → `/admin/users`, only when the address is listed in `ADMIN_EMAILS` in `.env` (an administrator can list accounts and permanently remove another account, but not their own);
 - **Se déconnecter** ("Sign out") → clears the session.
 

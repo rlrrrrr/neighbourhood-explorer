@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { createQueryClient } from "./query-client";
@@ -6,10 +7,10 @@ import { AppShell } from "./app-shell";
 import { HomeView } from "../features/home-view/home-view";
 import { MapView } from "../features/map-view/map-view";
 
-function renderShell(view: "home" | "map") {
+function renderShell(view: "home" | "map", favoritesSlot?: ReactNode) {
   return renderToStaticMarkup(
     <QueryClientProvider client={createQueryClient()}>
-      <AppShell view={view} onNavigate={() => {}}>
+      <AppShell view={view} onNavigate={() => {}} favoritesSlot={favoritesSlot}>
         {view === "home" ? (
           <HomeView onNavigate={() => {}} onPrompt={() => {}} onOpenNeighborhood={() => {}} />
         ) : (
@@ -83,5 +84,13 @@ describe("app shell", () => {
 
     expect(header).toContain("material-panel");
     expect(header).not.toContain("border-b");
+  });
+
+  it("renders the favorites slot inside the header controls when provided", () => {
+    const markup = renderShell("home", <button aria-label="Favoris" />);
+    const header = markup.slice(markup.indexOf("<header"), markup.indexOf("</header>"));
+
+    expect(header).toContain('aria-label="Favoris"');
+    expect(markup.slice(markup.indexOf("</header>"))).not.toContain('aria-label="Favoris"');
   });
 });

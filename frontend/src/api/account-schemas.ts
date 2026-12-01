@@ -24,7 +24,7 @@ export const adminUserSchema = z.object({
   userId: z.string(),
   email: z.string(),
   displayName: z.string(),
-  createdAt: z.iso.datetime(),
+  createdAt: z.iso.datetime({ offset: true }),
   emailConfirmed: z.boolean(),
   isDemo: z.boolean(),
   isAdmin: z.boolean(),
@@ -39,7 +39,7 @@ export const favoriteSchema = z.object({
   targetId: z.string(),
   name: z.string().nullable().optional(),
   district: z.string().nullable().optional(),
-  createdAt: z.iso.datetime(),
+  createdAt: z.iso.datetime({ offset: true }),
 });
 
 export const favoritesResponseSchema = z.object({
@@ -69,8 +69,13 @@ export const loginInputSchema = z.object({
 }) satisfies z.ZodType<ApiSchemas["LoginRequest"]>;
 
 export type AccountSession = z.infer<typeof meResponseSchema>;
+
 export type AdminUser = z.infer<typeof adminUserSchema>;
+
 export type FavoriteItem = z.infer<typeof favoriteSchema>;
+
 export type RegisterInput = z.infer<typeof registerInputSchema>;
+
 export type LoginInput = z.infer<typeof loginInputSchema>;
+
 export type ConfirmEmailInput = z.infer<typeof confirmEmailInputSchema>;
