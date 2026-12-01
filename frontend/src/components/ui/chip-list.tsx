@@ -26,7 +26,7 @@ export function ChipList({ chips, removeLabel, onRemove, className }: ChipListPr
             type="button"
             aria-label={removeLabel}
             onClick={() => onRemove(chip.key)}
-            className="flex size-7 cursor-pointer items-center justify-center rounded-full transition-colors duration-150 ease-out hover:bg-highlight-text/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action"
+            className="flex size-7 cursor-pointer items-center justify-center rounded-full transition-colors duration-150 ease-out hover:bg-highlight-text/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             <svg
               viewBox="0 0 16 16"

@@ -21,6 +21,7 @@ import {
   shortLicense,
 } from "../metrics/metric-presentation";
 import { buildLegendStops, LEGEND_SWATCH_CLASSES } from "./choropleth-legend";
+import { basemapStyles } from "./basemap";
 import type { MapDataState } from "./use-map-data";
 import type { NeighborhoodMetricsState } from "./use-neighborhood-metrics";
 import { buildNeighborhoodMetricRows } from "./neighborhood-metric-rows";
@@ -28,16 +29,6 @@ import { NeighborhoodMetricsPanel } from "./neighborhood-metrics-panel";
 import { LensPanel } from "./lens-panel";
 
 const CITY_MAP_ZOOM = 10;
-
-const basemapStyleUrl = import.meta.env.VITE_BASEMAP_STYLE_URL;
-const basemapDarkStyleUrl = import.meta.env.VITE_BASEMAP_DARK_STYLE_URL;
-
-const basemapStyles = basemapStyleUrl
-  ? {
-      light: basemapStyleUrl,
-      dark: basemapDarkStyleUrl ?? basemapStyleUrl,
-    }
-  : undefined;
 
 interface MapViewContentProps {
   favoriteSlot?: ReactNode;
@@ -170,7 +161,13 @@ export function MapViewContent({
             loading={state.status === "loading"}
             className="neighborhood-map h-full w-full"
           >
-            <MapControls position="top-right" showZoom showCompass={false} />
+            {/* En arabe, les onglets passent à droite : le zoom prend le bord opposé. */}
+            <MapControls
+              position="top-right"
+              showZoom
+              showCompass={false}
+              className="rtl:right-auto rtl:left-2"
+            />
             {data !== null && colors !== null ? (
               <ChoroplethLayers
                 collection={data.collection}
@@ -244,7 +241,7 @@ export function MapViewContent({
                     onSelectNeighborhood(Number(event.target.value));
                   }
                 }}
-                className="min-h-11 w-full appearance-none rounded-xl border border-border bg-surface px-3 pe-10 text-sm text-text transition-[border-color] duration-[160ms] ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action motion-reduce:transition-none [&:open]:border-action"
+                className="min-h-11 w-full appearance-none rounded-xl border border-border bg-surface px-3 pe-10 text-sm text-text transition-[border-color] duration-[160ms] ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-reduce:transition-none [&:open]:border-accent"
               >
                 <option value="">
                   <fbt desc="Empty option in the neighborhood picker">Choisir un quartier</fbt>

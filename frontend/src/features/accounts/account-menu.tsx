@@ -1,5 +1,6 @@
 import { useNavigate } from "@tanstack/react-router";
 import { fbt } from "fbtee";
+import { User } from "lucide-react";
 import { Button } from "../../components/ui/button";
 import { HeaderMenu } from "../../app/header-menu";
 import type { AccountSession } from "../../api/account-schemas";
@@ -40,7 +41,12 @@ export function AccountMenuView({
     <HeaderMenu
       id="account-menu"
       menuLabel={fbt("Compte", "Accessible label of the account menu")}
-      trigger={<span className="max-w-32 truncate">{session.displayName}</span>}
+      trigger={
+        <>
+          <User aria-hidden="true" className="size-5 sm:hidden" />
+          <span className="max-w-32 truncate max-sm:sr-only">{session.displayName}</span>
+        </>
+      }
       panelClassName="min-w-44"
     >
       {(close) => (

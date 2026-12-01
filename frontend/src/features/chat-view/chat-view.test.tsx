@@ -38,4 +38,18 @@ describe("chat view", () => {
     expect(markup.match(/Voir sur la carte/g)).toHaveLength(3);
     expect(markup).toContain("Moda");
   });
+
+  it("starts from the description typed on the home page", () => {
+    const markup = renderToStaticMarkup(
+      <ChatView
+        criteria={{ weights: [] }}
+        initialPrompt="calme, avec des cafés"
+        onToggleCriterion={() => {}}
+        onShowOnMap={() => {}}
+      />,
+    );
+
+    expect(markup).toContain("calme, avec des cafés");
+    expect(markup).not.toContain("Aucun critère pour l&#x27;instant");
+  });
 });

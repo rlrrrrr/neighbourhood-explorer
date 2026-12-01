@@ -1,67 +1,35 @@
-export const ALL_THEME_NAMES = [
-  "moda",
-  "gunes",
-  "lale",
-  "gul",
-  "sabah",
-  "kandil",
-  "carsi",
-  "yeditepe",
-  "fener",
-  "sis",
-  "gece",
-] as const;
+export type ThemeName = "light" | "dark";
 
-export type ThemeName = (typeof ALL_THEME_NAMES)[number];
-
-const DARK_THEME_NAMES: ReadonlySet<ThemeName> = new Set(["fener", "sis", "gece"]);
-
-export function isDarkTheme(theme: ThemeName): boolean {
-  return DARK_THEME_NAMES.has(theme);
-}
+const DEFAULT_THEME: ThemeName = "light";
 
 export function readCurrentTheme(): ThemeName {
   if (typeof document === "undefined") {
-    return "moda";
+    return DEFAULT_THEME;
   }
 
   const value = document.documentElement.dataset.theme;
 
-  return value !== undefined && isThemeName(value) ? value : "moda";
+  return value !== undefined && isThemeName(value) ? value : DEFAULT_THEME;
 }
-
-export const THEME_DISPLAY_NAMES: Record<ThemeName, string> = {
-  moda: "Moda",
-  gunes: "Güneş",
-  lale: "Lale",
-  gul: "Gül",
-  sabah: "Sabah",
-  kandil: "Kandil",
-  carsi: "Çarşı",
-  yeditepe: "Yeditepe",
-  fener: "Fener",
-  sis: "Sis",
-  gece: "Gece",
-};
 
 const THEME_STORAGE_KEY = "theme:v1";
 
 function isThemeName(value: string | null): value is ThemeName {
-  return ALL_THEME_NAMES.includes(value as ThemeName);
+  return value === "light" || value === "dark";
 }
 
 export function readStoredTheme(): ThemeName {
   if (typeof window === "undefined") {
-    return "moda";
+    return DEFAULT_THEME;
   }
 
   try {
     const stored = window.localStorage.getItem(THEME_STORAGE_KEY);
 
-    return isThemeName(stored) ? stored : "moda";
+    return isThemeName(stored) ? stored : DEFAULT_THEME;
   } catch {
     // `localStorage` peut lever (navigation privée, stockage désactivé) : on retombe sur le thème par défaut.
-    return "moda";
+    return DEFAULT_THEME;
   }
 }
 

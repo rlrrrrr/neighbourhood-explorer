@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from "react";
 import { fbs, fbt, type TranslatedString } from "fbtee";
 import { applyTheme, readCurrentTheme, type ThemeName } from "./theme";
-import { ThemeSwitcher } from "./theme-switcher";
+import { AppearanceToggle } from "./appearance-toggle";
 import { LanguageSwitcher } from "./language-switcher";
 import { Button } from "../components/ui/button";
 import type { ViewName } from "./url-state";
@@ -52,17 +52,17 @@ export function AppShell({
         <fbt desc="Skip link to the main content">Aller au contenu</fbt>
       </a>
       <header className="grain material-panel sticky top-0 z-10">
-        <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,auto)] items-center gap-x-2 gap-y-2 px-3 py-2 sm:grid-cols-[auto_1fr_auto] sm:gap-4 sm:px-8 sm:py-3">
+        <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-2 gap-y-2 px-3 py-2 sm:px-8 sm:py-3 lg:grid-cols-[auto_1fr_auto] lg:gap-4">
           <button
             type="button"
-            className="col-start-1 row-start-1 flex min-h-11 cursor-pointer items-center text-sm font-extrabold tracking-tight focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action sm:min-h-9"
+            className="col-start-1 row-start-1 flex min-h-11 cursor-pointer items-center text-start text-sm leading-tight font-extrabold tracking-tight max-sm:w-min focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:min-h-9"
             onClick={() => onNavigate("home")}
           >
             <fbt desc="Product name shown in the header">Neighbourhood Explorer</fbt>
           </button>
           <nav
             aria-label={fbs("Navigation principale", "Accessibility label for the main navigation")}
-            className="col-span-2 col-start-1 row-start-2 flex justify-center gap-1 sm:col-span-1 sm:col-start-2 sm:row-start-1"
+            className="col-span-2 col-start-1 row-start-2 flex justify-center gap-1 lg:col-span-1 lg:col-start-2 lg:row-start-1"
           >
             {NAV_VIEWS.map((navigationView) => (
               <Button
@@ -76,11 +76,11 @@ export function AppShell({
               </Button>
             ))}
           </nav>
-          <div className="col-start-2 row-start-1 flex min-w-0 flex-wrap items-center justify-end gap-1 sm:col-start-3 sm:flex-nowrap">
+          <div className="col-start-2 row-start-1 flex min-w-0 flex-wrap items-center justify-end gap-1 max-sm:gap-0 sm:flex-nowrap lg:col-start-3">
             {favoritesSlot}
             {accountSlot}
             <LanguageSwitcher />
-            <ThemeSwitcher theme={theme} onChange={changeTheme} />
+            <AppearanceToggle theme={theme} onChange={changeTheme} />
           </div>
         </div>
       </header>

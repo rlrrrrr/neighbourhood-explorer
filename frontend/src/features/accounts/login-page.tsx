@@ -76,7 +76,7 @@ export function LoginPage({ onSubmit, onGoToSignup }: LoginPageProps) {
         <button
           type="button"
           onClick={onGoToSignup}
-          className="cursor-pointer font-semibold text-text underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action"
+          className="cursor-pointer font-semibold text-text underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           <fbt desc="Link from the login page to the registration page">Créer un compte</fbt>
         </button>

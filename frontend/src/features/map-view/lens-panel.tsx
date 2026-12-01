@@ -11,7 +11,7 @@ import { filterMetricsByCategory, listMetricCategories } from "./lens-metric-fil
 const lensOption = tv({
   slots: {
     label:
-      "flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-border px-3 text-xs font-semibold text-text transition-[background-color,color] duration-150 ease-out has-[:checked]:bg-highlight has-[:checked]:text-highlight-text has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-action sm:min-h-9 sm:hover:bg-surface",
+      "flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-border px-3 text-xs font-semibold text-text transition-[background-color,color] duration-150 ease-out has-[:checked]:bg-highlight has-[:checked]:text-highlight-text has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent sm:min-h-9 sm:hover:bg-surface",
     indicator:
       "relative flex size-4 shrink-0 items-center justify-center border border-border bg-surface text-action-text transition-colors duration-150 ease-out has-[:checked]:border-action has-[:checked]:bg-action",
     glyph:
@@ -220,7 +220,7 @@ export function LensPanel({
             type="button"
             aria-label={closeLabel}
             onClick={onClose}
-            className="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full text-text-secondary transition-colors duration-150 ease-out hover:bg-surface hover:text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action sm:size-8"
+            className="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full text-text-secondary transition-colors duration-150 ease-out hover:bg-surface hover:text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:size-8"
           >
             <svg
               viewBox="0 0 16 16"

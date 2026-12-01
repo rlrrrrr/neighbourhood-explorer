@@ -43,6 +43,12 @@ import { useFavoritesState } from "../features/favorites/use-favorites-state";
 import { useLocalFavoritesSync } from "../features/favorites/use-local-favorites-sync";
 import { AdminUsersPage } from "../features/administration/admin-users-page";
 
+declare module "@tanstack/react-router" {
+  interface HistoryState {
+    homePrompt?: string;
+  }
+}
+
 const MapView = lazy(() =>
   import("../features/map-view/map-view").then((module) => ({ default: module.MapView })),
 );
@@ -100,18 +106,34 @@ export function AppLayout() {
 
 export function HomeRoute() {
   const openView = useOpenView();
+  const openMapAt = useOpenMapAt();
+  const navigate = useNavigate();
 
-  return <HomeView onNavigate={openView} />;
+  return (
+    <HomeView
+      onNavigate={openView}
+      onOpenNeighborhood={openMapAt}
+      onPrompt={(homePrompt) => {
+        void navigate({
+          to: viewPath("chat"),
+          search: (previous) => previous,
+          state: (previous) => ({ ...previous, homePrompt }),
+        });
+      }}
+    />
+  );
 }
 
 export function ChatRoute() {
   const search = useSearch({ from: "/chat" });
+  const initialPrompt = useLocation({ select: (location) => location.state.homePrompt });
   const openMapAt = useOpenMapAt();
   const changeCriterion = useCriterionWriter(viewPath("chat"));
 
   return (
     <ChatView
       criteria={criteriaFromSearch(search)}
+      initialPrompt={initialPrompt}
       onToggleCriterion={(metricKey) => changeCriterion(metricKey, toggleCriterion)}
       onShowOnMap={openMapAt}
     />

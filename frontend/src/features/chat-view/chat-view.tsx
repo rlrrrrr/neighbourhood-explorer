@@ -13,6 +13,7 @@ import {
 
 interface ChatViewProps {
   criteria: Criteria;
+  initialPrompt?: string;
   onToggleCriterion: (metricKey: string) => void;
   onShowOnMap: (neighborhoodId: number) => void;
 }
@@ -39,8 +40,15 @@ function resultStats(
   ];
 }
 
-export function ChatView({ criteria, onToggleCriterion, onShowOnMap }: ChatViewProps) {
-  const [freeTextChips, setFreeTextChips] = useState<readonly FreeTextChip[]>([]);
+export function ChatView({
+  criteria,
+  initialPrompt = "",
+  onToggleCriterion,
+  onShowOnMap,
+}: ChatViewProps) {
+  const [freeTextChips, setFreeTextChips] = useState<readonly FreeTextChip[]>(() =>
+    addFreeTextChip([], initialPrompt),
+  );
 
   const freeTextChipList: Chip[] = freeTextChips.map((chip) => ({
     key: chip.key,
@@ -112,7 +120,7 @@ export function ChatView({ criteria, onToggleCriterion, onShowOnMap }: ChatViewP
             key={result.name}
             className={
               index === 0
-                ? "grain rounded-2xl bg-surface p-5 shadow-elevated ring-2 ring-action/60"
+                ? "grain rounded-2xl bg-surface p-5 shadow-elevated ring-2 ring-accent/60"
                 : "grain rounded-2xl bg-surface p-5 shadow-elevated"
             }
           >

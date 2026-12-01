@@ -5,7 +5,7 @@ import { cn } from "../components/ui/cn";
 import { AVAILABLE_LANGUAGES, SOURCE_LANGUAGE } from "./locale-runtime";
 
 const MENU_ITEM_CLASS =
-  "flex min-h-11 cursor-pointer items-center gap-2 rounded-xl px-3 text-left text-sm font-semibold transition-[background-color,transform] duration-150 ease-out motion-safe:active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action";
+  "flex min-h-11 cursor-pointer items-center gap-2 rounded-xl px-3 text-left text-sm font-semibold transition-[background-color,transform] duration-150 ease-out motion-safe:active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
 export function LanguageSwitcher() {
   const { locale, setLocale } = useLocaleContext();
@@ -21,7 +21,7 @@ export function LanguageSwitcher() {
           <span aria-hidden="true" className="font-mono text-xs">
             {selectedLanguage.toUpperCase()}
           </span>
-          {AVAILABLE_LANGUAGES.get(selectedLanguage)}
+          <span className="max-sm:sr-only">{AVAILABLE_LANGUAGES.get(selectedLanguage)}</span>
         </>
       }
     >
@@ -33,7 +33,7 @@ export function LanguageSwitcher() {
             aria-pressed={selectedLanguage === language}
             className={cn(
               MENU_ITEM_CLASS,
-              selectedLanguage === language ? "bg-surface ring-1 ring-action" : "hover:bg-surface",
+              selectedLanguage === language ? "bg-surface ring-1 ring-accent" : "hover:bg-surface",
             )}
             onClick={() => {
               close();

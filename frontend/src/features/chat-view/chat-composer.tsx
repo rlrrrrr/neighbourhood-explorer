@@ -35,7 +35,7 @@ export function ChatComposer({ onSubmit }: ChatComposerProps) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="flex items-end gap-2 rounded-3xl border border-border bg-surface p-2 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-action"
+      className="flex items-end gap-2 rounded-3xl border border-border bg-surface p-2 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent"
     >
       <textarea
         id="chat-command"
