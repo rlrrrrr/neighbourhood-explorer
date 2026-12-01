@@ -2,7 +2,9 @@ namespace NeighbourhoodExplorer.Api.Features.Accounts;
 
 public interface ITargetCatalog
 {
-    bool TryGet(FavoriteTargetKey key, out FavoriteTarget? target);
+    Task<FavoriteTarget?> FindAsync(FavoriteTargetKey key, CancellationToken cancellationToken);
 
-    IEnumerable<FavoriteTarget> All();
+    Task<IReadOnlyDictionary<FavoriteTargetKey, FavoriteTarget>> FindManyAsync(
+        IReadOnlyList<FavoriteTargetKey> keys,
+        CancellationToken cancellationToken);
 }

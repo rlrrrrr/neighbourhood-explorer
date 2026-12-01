@@ -265,9 +265,15 @@ public static class AccountsEndpoints
             .OrderByDescending(favorite => favorite.CreatedAt)
             .ToListAsync(cancellationToken);
 
+        var targets = await targetCatalog.FindManyAsync(
+            favorites
+                .Select(favorite => new FavoriteTargetKey(favorite.TargetType, favorite.TargetId))
+                .ToArray(),
+            cancellationToken);
+
         var items = favorites.Select(favorite =>
         {
-            targetCatalog.TryGet(
+            targets.TryGetValue(
                 new FavoriteTargetKey(favorite.TargetType, favorite.TargetId),
                 out var target);
 
@@ -297,7 +303,7 @@ public static class AccountsEndpoints
             return AccountErrors.NotAuthenticated();
         }
 
-        if (!IsSupportedTarget(targetType, targetId, targetCatalog))
+        if (!await IsSupportedTargetAsync(targetType, targetId, targetCatalog, cancellationToken))
         {
             return AccountErrors.FavoriteTargetUnknown();
         }
@@ -360,10 +366,23 @@ public static class AccountsEndpoints
         return Results.NoContent();
     }
 
-    private static bool IsSupportedTarget(string targetType, string targetId, ITargetCatalog targetCatalog) =>
-        string.Equals(targetType, NeighborhoodTargetType, StringComparison.Ordinal)
-        && !string.IsNullOrWhiteSpace(targetId)
-        && targetCatalog.TryGet(new FavoriteTargetKey(targetType, targetId), out _);
+    private static async Task<bool> IsSupportedTargetAsync(
+        string targetType,
+        string targetId,
+        ITargetCatalog targetCatalog,
+        CancellationToken cancellationToken)
+    {
+        if (!string.Equals(targetType, NeighborhoodTargetType, StringComparison.Ordinal)
+            || string.IsNullOrWhiteSpace(targetId))
+        {
+            return false;
+        }
+
+        var target = await targetCatalog.FindAsync(
+            new FavoriteTargetKey(targetType, targetId),
+            cancellationToken);
+        return target is not null;
+    }
 
     private static async Task<UserProfile> FindOrCreateProfileAsync(
         AccountsDbContext database,

@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState, type ReactNode } from "react";
 import { fbt, useLocaleContext } from "fbtee";
 import { ChevronDown, LocateFixed } from "lucide-react";
 import { Map, MapControls, type MapRef } from "../../components/ui/map";
@@ -40,6 +40,7 @@ const basemapStyles = basemapStyleUrl
   : undefined;
 
 interface MapViewContentProps {
+  favoriteSlot?: ReactNode;
   cityName: string;
   cityCenter: City["center"] | null;
   metricKey: string;
@@ -57,6 +58,7 @@ interface MapViewContentProps {
 }
 
 export function MapViewContent({
+  favoriteSlot,
   cityName,
   cityCenter,
   metricKey,
@@ -268,6 +270,7 @@ export function MapViewContent({
             {selectedFeature !== undefined ? (
               <div className="mt-3">
                 <NeighborhoodMetricsPanel
+                  favoriteSlot={favoriteSlot}
                   neighborhoodName={selectedFeature.properties.name}
                   districtName={selectedFeature.properties.districtName}
                   rows={neighborhoodRows}

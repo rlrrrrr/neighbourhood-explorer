@@ -7,11 +7,21 @@ interface HeaderMenuProps {
   id: string;
   menuLabel: TranslatedString;
   trigger: ReactNode;
+  triggerLabel?: string;
+  triggerSize?: "sm" | "icon";
   panelClassName?: string;
   children: (close: () => void) => ReactNode;
 }
 
-export function HeaderMenu({ id, menuLabel, trigger, panelClassName, children }: HeaderMenuProps) {
+export function HeaderMenu({
+  id,
+  menuLabel,
+  trigger,
+  triggerLabel,
+  triggerSize = "sm",
+  panelClassName,
+  children,
+}: HeaderMenuProps) {
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -51,7 +61,8 @@ export function HeaderMenu({ id, menuLabel, trigger, panelClassName, children }:
       <Button
         ref={triggerRef}
         variant="ghost"
-        size="sm"
+        size={triggerSize}
+        aria-label={triggerLabel}
         aria-expanded={open}
         aria-controls={id}
         onClick={() => setOpen((current) => !current)}

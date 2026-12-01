@@ -765,14 +765,14 @@
       "filename": "src/features/map-view/map-view-content.tsx",
       "loc": {
         "start": {
-          "line": 80,
+          "line": 82,
           "column": 19,
-          "index": 2627
+          "index": 2687
         },
         "end": {
-          "line": 80,
+          "line": 82,
           "column": 96,
-          "index": 2704
+          "index": 2764
         }
       },
       "project": "",
@@ -794,14 +794,14 @@
       "filename": "src/features/map-view/map-view-content.tsx",
       "loc": {
         "start": {
-          "line": 81,
+          "line": 83,
           "column": 21,
-          "index": 2727
+          "index": 2787
         },
         "end": {
-          "line": 81,
+          "line": 83,
           "column": 84,
-          "index": 2790
+          "index": 2850
         }
       },
       "project": "",
@@ -823,14 +823,14 @@
       "filename": "src/features/map-view/map-view-content.tsx",
       "loc": {
         "start": {
-          "line": 82,
+          "line": 84,
           "column": 23,
-          "index": 2815
+          "index": 2875
         },
         "end": {
-          "line": 82,
+          "line": 84,
           "column": 94,
-          "index": 2886
+          "index": 2946
         }
       },
       "project": "",
@@ -852,14 +852,14 @@
       "filename": "src/features/map-view/map-view-content.tsx",
       "loc": {
         "start": {
-          "line": 84,
+          "line": 86,
           "column": 21,
-          "index": 2910
+          "index": 2970
         },
         "end": {
-          "line": 87,
+          "line": 89,
           "column": 3,
-          "index": 3023
+          "index": 3083
         }
       },
       "project": "",
@@ -881,14 +881,14 @@
       "filename": "src/features/map-view/map-view-content.tsx",
       "loc": {
         "start": {
-          "line": 192,
+          "line": 194,
           "column": 10,
-          "index": 6157
+          "index": 6217
         },
         "end": {
-          "line": 192,
+          "line": 194,
           "column": 76,
-          "index": 6223
+          "index": 6283
         }
       },
       "project": "",
@@ -910,14 +910,14 @@
       "filename": "src/features/map-view/map-view-content.tsx",
       "loc": {
         "start": {
-          "line": 200,
+          "line": 202,
           "column": 10,
-          "index": 6440
+          "index": 6500
         },
         "end": {
-          "line": 200,
+          "line": 202,
           "column": 69,
-          "index": 6499
+          "index": 6559
         }
       },
       "project": "",
@@ -939,14 +939,14 @@
       "filename": "src/features/map-view/map-view-content.tsx",
       "loc": {
         "start": {
-          "line": 223,
+          "line": 225,
           "column": 14,
-          "index": 7374
+          "index": 7434
         },
         "end": {
-          "line": 223,
+          "line": 225,
           "column": 68,
-          "index": 7428
+          "index": 7488
         }
       },
       "project": "",
@@ -968,14 +968,14 @@
       "filename": "src/features/map-view/map-view-content.tsx",
       "loc": {
         "start": {
-          "line": 234,
+          "line": 236,
           "column": 14,
-          "index": 7702
+          "index": 7762
         },
         "end": {
-          "line": 234,
+          "line": 236,
           "column": 89,
-          "index": 7777
+          "index": 7837
         }
       },
       "project": "",
@@ -997,14 +997,14 @@
       "filename": "src/features/map-view/map-view-content.tsx",
       "loc": {
         "start": {
-          "line": 248,
+          "line": 250,
           "column": 18,
-          "index": 8553
+          "index": 8613
         },
         "end": {
-          "line": 248,
+          "line": 250,
           "column": 95,
-          "index": 8630
+          "index": 8690
         }
       },
       "project": "",
@@ -1026,14 +1026,14 @@
       "filename": "src/features/map-view/map-view-content.tsx",
       "loc": {
         "start": {
-          "line": 263,
+          "line": 265,
           "column": 14,
-          "index": 9452
+          "index": 9512
         },
         "end": {
-          "line": 265,
+          "line": 267,
           "column": 20,
-          "index": 9582
+          "index": 9642
         }
       },
       "project": "",
@@ -1055,14 +1055,14 @@
       "filename": "src/features/map-view/map-view-content.tsx",
       "loc": {
         "start": {
-          "line": 281,
+          "line": 284,
           "column": 16,
-          "index": 10195
+          "index": 10301
         },
         "end": {
-          "line": 283,
+          "line": 286,
           "column": 22,
-          "index": 10364
+          "index": 10470
         }
       },
       "project": "",
@@ -1084,14 +1084,14 @@
       "filename": "src/features/map-view/map-view-content.tsx",
       "loc": {
         "start": {
-          "line": 288,
+          "line": 291,
           "column": 16,
-          "index": 10583
+          "index": 10689
         },
         "end": {
-          "line": 290,
+          "line": 293,
           "column": 22,
-          "index": 10709
+          "index": 10815
         }
       },
       "project": "",
@@ -1113,14 +1113,14 @@
       "filename": "src/features/map-view/map-view-content.tsx",
       "loc": {
         "start": {
-          "line": 297,
+          "line": 300,
           "column": 16,
-          "index": 11059
+          "index": 11165
         },
         "end": {
-          "line": 297,
+          "line": 300,
           "column": 90,
-          "index": 11133
+          "index": 11239
         }
       },
       "project": "",
@@ -1142,14 +1142,14 @@
       "filename": "src/features/map-view/map-view-content.tsx",
       "loc": {
         "start": {
-          "line": 301,
+          "line": 304,
           "column": 16,
-          "index": 11257
+          "index": 11363
         },
         "end": {
-          "line": 301,
+          "line": 304,
           "column": 89,
-          "index": 11330
+          "index": 11436
         }
       },
       "project": "",
@@ -1171,14 +1171,14 @@
       "filename": "src/features/map-view/map-view-content.tsx",
       "loc": {
         "start": {
-          "line": 377,
+          "line": 380,
           "column": 12,
-          "index": 14262
+          "index": 14368
         },
         "end": {
-          "line": 377,
+          "line": 380,
           "column": 87,
-          "index": 14337
+          "index": 14443
         }
       },
       "project": "",
@@ -1200,14 +1200,14 @@
       "filename": "src/features/map-view/neighborhood-metrics-panel.tsx",
       "loc": {
         "start": {
-          "line": 44,
+          "line": 51,
           "column": 10,
-          "index": 1355
+          "index": 1579
         },
         "end": {
-          "line": 46,
+          "line": 53,
           "column": 16,
-          "index": 1497
+          "index": 1721
         }
       },
       "project": "",
@@ -1229,14 +1229,14 @@
       "filename": "src/features/map-view/neighborhood-metrics-panel.tsx",
       "loc": {
         "start": {
-          "line": 53,
+          "line": 60,
           "column": 12,
-          "index": 1661
+          "index": 1885
         },
         "end": {
-          "line": 55,
+          "line": 62,
           "column": 18,
-          "index": 1827
+          "index": 2051
         }
       },
       "project": "",
@@ -1258,14 +1258,14 @@
       "filename": "src/features/map-view/neighborhood-metrics-panel.tsx",
       "loc": {
         "start": {
-          "line": 58,
+          "line": 65,
           "column": 12,
-          "index": 1938
+          "index": 2162
         },
         "end": {
-          "line": 58,
+          "line": 65,
           "column": 87,
-          "index": 2013
+          "index": 2237
         }
       },
       "project": "",
@@ -1287,14 +1287,14 @@
       "filename": "src/features/map-view/neighborhood-metrics-panel.tsx",
       "loc": {
         "start": {
-          "line": 67,
+          "line": 74,
           "column": 14,
-          "index": 2207
+          "index": 2431
         },
         "end": {
-          "line": 69,
+          "line": 76,
           "column": 20,
-          "index": 2349
+          "index": 2573
         }
       },
       "project": "",
@@ -1316,14 +1316,14 @@
       "filename": "src/features/map-view/neighborhood-metrics-panel.tsx",
       "loc": {
         "start": {
-          "line": 75,
+          "line": 82,
           "column": 27,
-          "index": 2537
+          "index": 2761
         },
         "end": {
-          "line": 78,
+          "line": 85,
           "column": 15,
-          "index": 2685
+          "index": 2909
         }
       },
       "project": "",
@@ -1345,14 +1345,14 @@
       "filename": "src/features/map-view/neighborhood-metrics-panel.tsx",
       "loc": {
         "start": {
-          "line": 83,
+          "line": 90,
           "column": 12,
-          "index": 2996
+          "index": 3220
         },
         "end": {
-          "line": 85,
+          "line": 92,
           "column": 18,
-          "index": 3121
+          "index": 3345
         }
       },
       "project": "",
@@ -1374,14 +1374,14 @@
       "filename": "src/features/map-view/neighborhood-metrics-panel.tsx",
       "loc": {
         "start": {
-          "line": 90,
+          "line": 97,
           "column": 12,
-          "index": 3274
+          "index": 3498
         },
         "end": {
-          "line": 92,
+          "line": 99,
           "column": 18,
-          "index": 3395
+          "index": 3619
         }
       },
       "project": "",
@@ -1403,14 +1403,14 @@
       "filename": "src/features/map-view/neighborhood-metrics-panel.tsx",
       "loc": {
         "start": {
-          "line": 103,
+          "line": 110,
           "column": 14,
-          "index": 3727
+          "index": 3951
         },
         "end": {
-          "line": 105,
+          "line": 112,
           "column": 20,
-          "index": 3877
+          "index": 4101
         }
       },
       "project": "",
@@ -1432,14 +1432,14 @@
       "filename": "src/features/map-view/neighborhood-metrics-panel.tsx",
       "loc": {
         "start": {
-          "line": 113,
+          "line": 120,
           "column": 10,
-          "index": 4046
+          "index": 4270
         },
         "end": {
-          "line": 115,
+          "line": 122,
           "column": 16,
-          "index": 4203
+          "index": 4427
         }
       },
       "project": "",
@@ -1461,14 +1461,14 @@
       "filename": "src/features/map-view/neighborhood-metrics-panel.tsx",
       "loc": {
         "start": {
-          "line": 152,
+          "line": 159,
           "column": 14,
-          "index": 5723
+          "index": 5947
         },
         "end": {
-          "line": 152,
+          "line": 159,
           "column": 99,
-          "index": 5808
+          "index": 6032
         }
       },
       "project": "",
@@ -1490,14 +1490,14 @@
       "filename": "src/features/map-view/neighborhood-metrics-panel.tsx",
       "loc": {
         "start": {
-          "line": 156,
+          "line": 163,
           "column": 12,
-          "index": 5865
+          "index": 6089
         },
         "end": {
-          "line": 156,
+          "line": 163,
           "column": 91,
-          "index": 5944
+          "index": 6168
         }
       },
       "project": "",
@@ -1519,14 +1519,14 @@
       "filename": "src/features/map-view/neighborhood-metrics-panel.tsx",
       "loc": {
         "start": {
-          "line": 161,
+          "line": 168,
           "column": 16,
-          "index": 6117
+          "index": 6341
         },
         "end": {
-          "line": 161,
+          "line": 168,
           "column": 91,
-          "index": 6192
+          "index": 6416
         }
       },
       "project": "",
@@ -1548,14 +1548,14 @@
       "filename": "src/features/map-view/neighborhood-metrics-panel.tsx",
       "loc": {
         "start": {
-          "line": 168,
+          "line": 175,
           "column": 14,
-          "index": 6372
+          "index": 6596
         },
         "end": {
-          "line": 170,
+          "line": 177,
           "column": 20,
-          "index": 6503
+          "index": 6727
         }
       },
       "project": "",
@@ -1577,14 +1577,14 @@
       "filename": "src/features/map-view/neighborhood-metrics-panel.tsx",
       "loc": {
         "start": {
-          "line": 190,
+          "line": 197,
           "column": 10,
-          "index": 7011
+          "index": 7235
         },
         "end": {
-          "line": 192,
+          "line": 199,
           "column": 16,
-          "index": 7127
+          "index": 7351
         }
       },
       "project": "",
@@ -2091,6 +2091,93 @@
     },
     {
       "hashToLeaf": {
+        "xk6dTKVNGBkuNDZabjiqxQ==": {
+          "desc": "Remove favorite button while the request is running",
+          "text": "Retrait…"
+        }
+      },
+      "filename": "src/features/favorites/favorite-list.tsx",
+      "loc": {
+        "start": {
+          "line": 32,
+          "column": 14,
+          "index": 1189
+        },
+        "end": {
+          "line": 32,
+          "column": 92,
+          "index": 1267
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Remove favorite button while the request is running",
+          "text": "Retrait…"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "eMoE8aF3C8LxikCYD9z7YQ==": {
+          "desc": "Remove favorite button",
+          "text": "Retirer"
+        }
+      },
+      "filename": "src/features/favorites/favorite-list.tsx",
+      "loc": {
+        "start": {
+          "line": 34,
+          "column": 14,
+          "index": 1300
+        },
+        "end": {
+          "line": 34,
+          "column": 62,
+          "index": 1348
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Remove favorite button",
+          "text": "Retirer"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "vTWANkE/aUuYoXj3DVWGhQ==": {
+          "desc": "Button opening the map from a favorite row",
+          "text": "Voir sur la carte"
+        }
+      },
+      "filename": "src/features/favorites/favorite-list.tsx",
+      "loc": {
+        "start": {
+          "line": 38,
+          "column": 12,
+          "index": 1488
+        },
+        "end": {
+          "line": 38,
+          "column": 90,
+          "index": 1566
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Button opening the map from a favorite row",
+          "text": "Voir sur la carte"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
         "Gzm6my13QUMGAoMCaL5dhQ==": {
           "desc": "Accessibility label of the header favorites button",
           "text": "Favoris"
@@ -2099,14 +2186,43 @@
       "filename": "src/features/favorites/favorite-widget.tsx",
       "loc": {
         "start": {
-          "line": 22,
-          "column": 18,
-          "index": 565
+          "line": 35,
+          "column": 17,
+          "index": 855
         },
         "end": {
-          "line": 22,
-          "column": 86,
-          "index": 633
+          "line": 35,
+          "column": 85,
+          "index": 923
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Accessibility label of the header favorites button",
+          "text": "Favoris"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "Gzm6my13QUMGAoMCaL5dhQ==": {
+          "desc": "Accessibility label of the header favorites button",
+          "text": "Favoris"
+        }
+      },
+      "filename": "src/features/favorites/favorite-widget.tsx",
+      "loc": {
+        "start": {
+          "line": 36,
+          "column": 20,
+          "index": 945
+        },
+        "end": {
+          "line": 36,
+          "column": 88,
+          "index": 1013
         }
       },
       "project": "",
@@ -2125,17 +2241,104 @@
           "text": "Favoris"
         }
       },
+      "filename": "src/features/favorites/favorite-widget.tsx",
+      "loc": {
+        "start": {
+          "line": 44,
+          "column": 12,
+          "index": 1291
+        },
+        "end": {
+          "line": 44,
+          "column": 67,
+          "index": 1346
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Title of the favorites screen",
+          "text": "Favoris"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "AahPUHaRW/ZSXdNY5b2fsQ==": {
+          "desc": "Loading message on the favorites screen",
+          "text": "Chargement des favoris…"
+        }
+      },
+      "filename": "src/features/favorites/favorite-widget.tsx",
+      "loc": {
+        "start": {
+          "line": 53,
+          "column": 14,
+          "index": 1653
+        },
+        "end": {
+          "line": 53,
+          "column": 95,
+          "index": 1734
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Loading message on the favorites screen",
+          "text": "Chargement des favoris…"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "nPKC3sbq96cb7p3XONNbmg==": {
+          "desc": "Empty state of the favorites screen",
+          "text": "Aucun favori pour l'instant. Enregistre un quartier depuis le chat ou la carte."
+        }
+      },
+      "filename": "src/features/favorites/favorite-widget.tsx",
+      "loc": {
+        "start": {
+          "line": 58,
+          "column": 14,
+          "index": 1894
+        },
+        "end": {
+          "line": 60,
+          "column": 20,
+          "index": 2059
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Empty state of the favorites screen",
+          "text": "Aucun favori pour l'instant. Enregistre un quartier depuis le chat ou la carte."
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "WkIvc4ogeZ4mRVI+Z02YjQ==": {
+          "desc": "Title of the favorites screen",
+          "text": "Favoris"
+        }
+      },
       "filename": "src/features/favorites/favorites-page.tsx",
       "loc": {
         "start": {
-          "line": 31,
+          "line": 32,
           "column": 8,
-          "index": 788
+          "index": 836
         },
         "end": {
-          "line": 31,
+          "line": 32,
           "column": 63,
-          "index": 843
+          "index": 891
         }
       },
       "project": "",
@@ -2157,14 +2360,14 @@
       "filename": "src/features/favorites/favorites-page.tsx",
       "loc": {
         "start": {
-          "line": 34,
+          "line": 35,
           "column": 8,
-          "index": 919
+          "index": 967
         },
         "end": {
-          "line": 37,
+          "line": 38,
           "column": 14,
-          "index": 1092
+          "index": 1140
         }
       },
       "project": "",
@@ -2186,14 +2389,14 @@
       "filename": "src/features/favorites/favorites-page.tsx",
       "loc": {
         "start": {
-          "line": 49,
+          "line": 50,
           "column": 12,
-          "index": 1459
+          "index": 1507
         },
         "end": {
-          "line": 52,
+          "line": 53,
           "column": 18,
-          "index": 1696
+          "index": 1744
         }
       },
       "project": "",
@@ -2215,14 +2418,14 @@
       "filename": "src/features/favorites/favorites-page.tsx",
       "loc": {
         "start": {
-          "line": 55,
+          "line": 56,
           "column": 12,
-          "index": 1762
+          "index": 1810
         },
         "end": {
-          "line": 55,
+          "line": 56,
           "column": 98,
-          "index": 1848
+          "index": 1896
         }
       },
       "project": "",
@@ -2244,14 +2447,14 @@
       "filename": "src/features/favorites/favorites-page.tsx",
       "loc": {
         "start": {
-          "line": 62,
+          "line": 63,
           "column": 10,
-          "index": 2002
+          "index": 2050
         },
         "end": {
-          "line": 62,
+          "line": 63,
           "column": 91,
-          "index": 2083
+          "index": 2131
         }
       },
       "project": "",
@@ -2273,14 +2476,14 @@
       "filename": "src/features/favorites/favorites-page.tsx",
       "loc": {
         "start": {
-          "line": 69,
+          "line": 70,
           "column": 12,
-          "index": 2335
+          "index": 2383
         },
         "end": {
-          "line": 71,
+          "line": 72,
           "column": 18,
-          "index": 2496
+          "index": 2544
         }
       },
       "project": "",
@@ -2302,14 +2505,14 @@
       "filename": "src/features/favorites/favorites-page.tsx",
       "loc": {
         "start": {
-          "line": 74,
+          "line": 75,
           "column": 12,
-          "index": 2584
+          "index": 2632
         },
         "end": {
-          "line": 76,
+          "line": 77,
           "column": 18,
-          "index": 2702
+          "index": 2750
         }
       },
       "project": "",
@@ -2318,93 +2521,6 @@
         "t": {
           "desc": "Button opening the map from the empty favorites screen",
           "text": "Explorer la carte"
-        }
-      }
-    },
-    {
-      "hashToLeaf": {
-        "xk6dTKVNGBkuNDZabjiqxQ==": {
-          "desc": "Remove favorite button while the request is running",
-          "text": "Retrait…"
-        }
-      },
-      "filename": "src/features/favorites/favorites-page.tsx",
-      "loc": {
-        "start": {
-          "line": 101,
-          "column": 18,
-          "index": 3674
-        },
-        "end": {
-          "line": 101,
-          "column": 96,
-          "index": 3752
-        }
-      },
-      "project": "",
-      "jsfbt": {
-        "m": [],
-        "t": {
-          "desc": "Remove favorite button while the request is running",
-          "text": "Retrait…"
-        }
-      }
-    },
-    {
-      "hashToLeaf": {
-        "eMoE8aF3C8LxikCYD9z7YQ==": {
-          "desc": "Remove favorite button",
-          "text": "Retirer"
-        }
-      },
-      "filename": "src/features/favorites/favorites-page.tsx",
-      "loc": {
-        "start": {
-          "line": 103,
-          "column": 18,
-          "index": 3793
-        },
-        "end": {
-          "line": 103,
-          "column": 66,
-          "index": 3841
-        }
-      },
-      "project": "",
-      "jsfbt": {
-        "m": [],
-        "t": {
-          "desc": "Remove favorite button",
-          "text": "Retirer"
-        }
-      }
-    },
-    {
-      "hashToLeaf": {
-        "vTWANkE/aUuYoXj3DVWGhQ==": {
-          "desc": "Button opening the map from a favorite row",
-          "text": "Voir sur la carte"
-        }
-      },
-      "filename": "src/features/favorites/favorites-page.tsx",
-      "loc": {
-        "start": {
-          "line": 107,
-          "column": 16,
-          "index": 3997
-        },
-        "end": {
-          "line": 107,
-          "column": 94,
-          "index": 4075
-        }
-      },
-      "project": "",
-      "jsfbt": {
-        "m": [],
-        "t": {
-          "desc": "Button opening the map from a favorite row",
-          "text": "Voir sur la carte"
         }
       }
     },
@@ -6275,14 +6391,14 @@
       "filename": "src/app/routes.tsx",
       "loc": {
         "start": {
-          "line": 128,
+          "line": 130,
           "column": 11,
-          "index": 3941
+          "index": 4144
         },
         "end": {
-          "line": 128,
+          "line": 130,
           "column": 82,
-          "index": 4012
+          "index": 4215
         }
       },
       "project": "",
@@ -6304,14 +6420,14 @@
       "filename": "src/app/routes.tsx",
       "loc": {
         "start": {
-          "line": 309,
+          "line": 285,
           "column": 27,
-          "index": 9888
+          "index": 8861
         },
         "end": {
-          "line": 312,
+          "line": 288,
           "column": 3,
-          "index": 9987
+          "index": 8960
         }
       },
       "project": "",
@@ -6333,14 +6449,14 @@
       "filename": "src/app/routes.tsx",
       "loc": {
         "start": {
-          "line": 314,
+          "line": 290,
           "column": 26,
-          "index": 10016
+          "index": 8989
         },
         "end": {
-          "line": 317,
+          "line": 293,
           "column": 3,
-          "index": 10130
+          "index": 9103
         }
       },
       "project": "",

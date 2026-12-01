@@ -13,6 +13,14 @@ Projet **étudiant, non commercial, non destiné à être maintenu à long terme
 
 **La carte est le produit.** On ne construit pas un dashboard : la carte est la lentille qui donne un sens à la donnée, les métriques et graphiques servent à expliquer ce qu'on voit dessus. L'application a trois vues (Chat, Carte, Données) qui partagent un seul état de critères ; chaque résultat se projette sur la carte (« Voir sur la carte »). Voir `docs/product-direction.md`.
 
+## État livré (novembre 2026 — le code fait foi)
+
+- **Carte et Données** sont les deux vues réellement alimentées par PostGIS : villes, géométries des mahalles, onze métriques publiées, filtres, tri, fiche de quartier et sélection partagée dans l'URL (`neighborhood`). Le chat reste une vitrine à données d'exemple ; CLEF, le matching, la comparaison, les isochrones, les tendances, les avis et les lieux ne sont pas encore des fonctionnalités livrées.
+- **Comptes** : inscription avec confirmation par courrier simulé, connexion/déconnexion par cookie `ne.session`, CSRF sur les écritures, profil `/me`, et administration des comptes (`/admin/users`) réservée au rôle `admin`.
+- **Favoris** : depuis la fiche d'un mahalle sélectionné sur la carte, « Enregistrer » écrit dans `localStorage` pour un visiteur anonyme, ou appelle `PUT /api/v1/me/favorites/neighborhood/{targetId}` pour un membre connecté. Les favoris locaux sont fusionnés dès qu'une session apparaît, y compris après un rechargement. L'étoile de l'en-tête ouvre un widget ancré qui liste les favoris : chacun peut être retiré ou rouvert sur la carte avec `?neighborhood=<id>` ; seule l'entrée « Favoris » du menu du compte mène à `/favorites`. Le `targetId` est l'`admin_area.id` du mahalle, le même identifiant que celui de la carte, des métriques et de la fiche détaillée ; il n'y a plus de catalogue de test figé.
+- **Persistance** : les favoris sont dans la table `"Favorite"` de la base applicative, avec `(UserId, TargetType, TargetId)` pour clé primaire et `CreatedAt`. Le nom et l'ilce affichés dans la liste sont résolus à la lecture depuis `admin_area` ; ils ne sont pas dupliqués dans la table.
+- **Contrat** : `backend/openapi/openapi.v1.json` décrit les endpoints réellement mappés (géographie, métriques, santé, auth, profil, favoris, administration). Les types frontend sont générés dans `frontend/src/generated/` ; `mise.toml` porte les raccourcis pratiques (`mise start`, `mise check`, `mise i18n`), `vp` restant obligatoire pour toute tâche frontend.
+
 ## Où lire quoi
 
 | Tu travailles sur… | Lis d'abord |
@@ -30,6 +38,8 @@ Projet **étudiant, non commercial, non destiné à être maintenu à long terme
 | Ordre de travail de l'ETL (étapes, contrôles, ce qu'il ne faut pas faire) | `docs/etl-work-order.md` |
 | Comptes, avis, suggestions de lieux, favoris, tendances d'audience | `docs/accounts.md` |
 | Stratégie de test, invariants, vérification formelle | `docs/verification.md` |
+
+Plusieurs documents listés ci-dessus décrivent la cible produit et ne sont pas présents dans le checkout (`docs/` est ignoré par Git) : `product.md`, `product-direction.md`, `matching.md`, `clef.md`, `infrastructure.md`, `isochrones.md`, `data.md`, `data-istanbul.md`, `etl-work-order.md`, `verification.md`. Pour l'état réel, lire le code, `README.md`, ce fichier, les `AGENTS.md` de sous-projets et `docs/accounts.md`.
 
 Si ce fichier et un sous-fichier se contredisent, le sous-fichier le plus proche du code modifié gagne. Signale la contradiction.
 

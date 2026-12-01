@@ -56,6 +56,7 @@ export function useRemoveAdminUserMutation() {
   return useMutation({
     mutationFn: async (userId: string) => {
       await deleteAdminUser(userId);
+
       return userId;
     },
     onSuccess: async () => {
@@ -74,11 +75,13 @@ export function useConfirmEmailMutation() {
 
 export async function syncLocalFavorites(): Promise<readonly string[] | null> {
   const localIds = readLocalFavoriteIds();
+
   if (localIds.length === 0) {
     return null;
   }
 
   let remoteIds: readonly string[];
+
   try {
     const remoteFavorites = await listFavorites();
     remoteIds = remoteFavorites.map((favorite) => favorite.targetId);
@@ -87,6 +90,7 @@ export async function syncLocalFavorites(): Promise<readonly string[] | null> {
   }
 
   const { uploadIds } = mergeFavoriteIds({ remoteIds, localIds });
+
   for (const targetId of uploadIds) {
     try {
       await putFavorite(targetId);
@@ -98,6 +102,7 @@ export async function syncLocalFavorites(): Promise<readonly string[] | null> {
   }
 
   writeLocalFavoriteIds([]);
+
   return remoteIds;
 }
 
@@ -106,10 +111,9 @@ export function useLoginMutation() {
 
   return useMutation({
     mutationFn: login,
-    onSuccess: async (session) => {
+    onSuccess: (session) => {
       queryClient.setQueryData(accountQueryKeys.session, session);
-      await syncLocalFavorites();
-      await queryClient.invalidateQueries({ queryKey: accountQueryKeys.favorites });
+      void queryClient.invalidateQueries({ queryKey: accountQueryKeys.favorites });
     },
   });
 }
@@ -132,6 +136,7 @@ export function useSaveFavoriteMutation() {
   return useMutation({
     mutationFn: async (targetId: string) => {
       await putFavorite(targetId);
+
       return targetId;
     },
     onSuccess: async () => {
@@ -146,6 +151,7 @@ export function useRemoveFavoriteMutation() {
   return useMutation({
     mutationFn: async (targetId: string) => {
       await deleteFavorite(targetId);
+
       return targetId;
     },
     onSuccess: async () => {
@@ -161,6 +167,7 @@ export function useFavoriteIds(session: AccountSession | null | undefined): {
   const favoritesQuery = useFavorites(session);
   const favorites = favoritesQuery.data ?? [];
   const favoriteIds = new Set(favorites.map((favorite) => favorite.targetId));
+
   return {
     favorites,
     isFavorite: (targetId: string) => favoriteIds.has(targetId),

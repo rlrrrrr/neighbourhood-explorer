@@ -4,6 +4,7 @@ using System.Text.Json;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using NeighbourhoodExplorer.Api.Features.Accounts.Contracts;
+using NeighbourhoodExplorer.Etl.Database;
 using Npgsql;
 using Testcontainers.PostgreSql;
 
@@ -15,11 +16,15 @@ public sealed class PostgresContainerFixture : IAsyncLifetime
         Environment.GetEnvironmentVariable("TEST_DATABASE_CONNECTION_STRING");
     private readonly PostgreSqlContainer? container =
         string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("TEST_DATABASE_CONNECTION_STRING"))
-            ? new PostgreSqlBuilder("postgres:16-alpine").Build()
+            ? new PostgreSqlBuilder("postgis/postgis:16-3.4").Build()
             : null;
 
     public string ConnectionString =>
         providedConnectionString ?? container!.GetConnectionString();
+
+    public string CaferagaNeighborhoodId { get; private set; } = string.Empty;
+
+    public string FenerbahceNeighborhoodId { get; private set; } = string.Empty;
 
     public async Task InitializeAsync()
     {
@@ -27,6 +32,42 @@ public sealed class PostgresContainerFixture : IAsyncLifetime
         {
             await container.StartAsync();
         }
+
+        await using var dataSource = NpgsqlDataSource.Create(ConnectionString);
+        await EtlSchema.EnsureAsync(dataSource, CancellationToken.None);
+
+        var sourceId = $"account-tests-{Guid.NewGuid():N}";
+        var provinceId = await InsertAreaAsync(
+            dataSource,
+            sourceId,
+            "province",
+            parentId: null,
+            "İstanbul",
+            "account-tests-province");
+        var districtId = await InsertAreaAsync(
+            dataSource,
+            sourceId,
+            "district",
+            provinceId,
+            "Kadıköy",
+            "account-tests-district");
+        var caferagaId = await InsertAreaAsync(
+            dataSource,
+            sourceId,
+            "neighborhood",
+            districtId,
+            "Caferağa",
+            "account-tests-caferaga");
+        var fenerbahceId = await InsertAreaAsync(
+            dataSource,
+            sourceId,
+            "neighborhood",
+            districtId,
+            "Fenerbahçe",
+            "account-tests-fenerbahce");
+
+        CaferagaNeighborhoodId = caferagaId.ToString(System.Globalization.CultureInfo.InvariantCulture);
+        FenerbahceNeighborhoodId = fenerbahceId.ToString(System.Globalization.CultureInfo.InvariantCulture);
     }
 
     public async Task DisposeAsync()
@@ -35,6 +76,35 @@ public sealed class PostgresContainerFixture : IAsyncLifetime
         {
             await container.DisposeAsync();
         }
+    }
+
+    private static async Task<long> InsertAreaAsync(
+        NpgsqlDataSource dataSource,
+        string sourceId,
+        string level,
+        long? parentId,
+        string name,
+        string sourceFeatureId)
+    {
+        await using var command = dataSource.CreateCommand("""
+            INSERT INTO admin_area (
+                parent_id, level, country_code, name, name_normalized,
+                geometry, centroid, source_id, source_feature_id)
+            VALUES (
+                @parent_id, @level, 'TR', @name, @name_normalized,
+                ST_GeomFromText('MULTIPOLYGON(((28 41,29 41,29 42,28 42,28 41)))', 4326),
+                ST_GeomFromText('POINT(28.5 41.5)', 4326),
+                @source_id, @source_feature_id)
+            RETURNING id
+            """);
+        command.Parameters.AddWithValue("parent_id", (object?)parentId ?? DBNull.Value);
+        command.Parameters.AddWithValue("level", level);
+        command.Parameters.AddWithValue("name", name);
+        command.Parameters.AddWithValue("name_normalized", name.ToLowerInvariant());
+        command.Parameters.AddWithValue("source_id", sourceId);
+        command.Parameters.AddWithValue("source_feature_id", sourceFeatureId);
+
+        return Convert.ToInt64(await command.ExecuteScalarAsync(CancellationToken.None));
     }
 }
 
@@ -67,21 +137,32 @@ public sealed class AccountsEndpointTests(PostgresContainerFixture database) : I
         Assert.NotNull(emptyFavorites);
         Assert.Empty(emptyFavorites.Items);
 
-        var putResponse = await PutAsync(client, "/api/v1/me/favorites/neighborhood/40512");
+        var caferagaPath = $"/api/v1/me/favorites/neighborhood/{database.CaferagaNeighborhoodId}";
+        var putResponse = await PutAsync(client, caferagaPath);
         Assert.Equal(HttpStatusCode.NoContent, putResponse.StatusCode);
-        var secondPutResponse = await PutAsync(client, "/api/v1/me/favorites/neighborhood/40512");
+        var secondPutResponse = await PutAsync(client, caferagaPath);
         Assert.Equal(HttpStatusCode.NoContent, secondPutResponse.StatusCode);
+
+        var fenerbahcePath = $"/api/v1/me/favorites/neighborhood/{database.FenerbahceNeighborhoodId}";
+        Assert.Equal(HttpStatusCode.NoContent, (await PutAsync(client, fenerbahcePath)).StatusCode);
 
         var favorites = await client.GetFromJsonAsync<FavoritesResponse>("/api/v1/me/favorites");
         Assert.NotNull(favorites);
-        var favorite = Assert.Single(favorites.Items);
-        Assert.Equal("Caferağa", favorite.Name);
+        Assert.Equal(2, favorites.Items.Count);
+        Assert.Contains(favorites.Items, item =>
+            item.TargetId == database.CaferagaNeighborhoodId
+            && item.Name == "Caferağa"
+            && item.District == "Kadıköy");
+        Assert.Contains(favorites.Items, item =>
+            item.TargetId == database.FenerbahceNeighborhoodId
+            && item.Name == "Fenerbahçe");
 
-        var deleteResponse = await DeleteAsync(client, "/api/v1/me/favorites/neighborhood/40512");
-        Assert.Equal(HttpStatusCode.NoContent, deleteResponse.StatusCode);
+        Assert.Equal(HttpStatusCode.NoContent, (await DeleteAsync(client, caferagaPath)).StatusCode);
         var afterDelete = await client.GetFromJsonAsync<FavoritesResponse>("/api/v1/me/favorites");
         Assert.NotNull(afterDelete);
-        Assert.Empty(afterDelete.Items);
+        var remaining = Assert.Single(afterDelete.Items);
+        Assert.Equal(database.FenerbahceNeighborhoodId, remaining.TargetId);
+        Assert.Equal("Fenerbahçe", remaining.Name);
     }
 
     [Fact]
@@ -132,7 +213,7 @@ public sealed class AccountsEndpointTests(PostgresContainerFixture database) : I
         await PostAsync(client, "/api/v1/auth/login", new { email, password = ValidPassword });
         await EnsureCsrfTokenAsync(client);
 
-        using var response = await PutAsync(client, "/api/v1/me/favorites/neighborhood/99999999");
+        using var response = await PutAsync(client, "/api/v1/me/favorites/neighborhood/not-a-neighborhood-id");
 
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
         using var body = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
@@ -218,7 +299,9 @@ public sealed class AccountsEndpointTests(PostgresContainerFixture database) : I
         using var forbiddenRemoval = await DeleteAsync(memberClient, $"/api/v1/admin/users/{memberProfile.UserId}");
         Assert.Equal(HttpStatusCode.Forbidden, forbiddenRemoval.StatusCode);
 
-        using var favorite = await PutAsync(memberClient, "/api/v1/me/favorites/neighborhood/40512");
+        using var favorite = await PutAsync(
+            memberClient,
+            $"/api/v1/me/favorites/neighborhood/{database.CaferagaNeighborhoodId}");
         Assert.Equal(HttpStatusCode.NoContent, favorite.StatusCode);
 
         var accounts = await adminClient.GetFromJsonAsync<AdminUsersResponse>("/api/v1/admin/users");

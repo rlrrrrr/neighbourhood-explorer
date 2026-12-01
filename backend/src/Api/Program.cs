@@ -125,7 +125,7 @@ if (databaseConnectionString is not null)
     builder.Services.AddSingleton<AdminAccounts>();
     builder.Services.AddScoped<AccountEmailDelivery>();
     builder.Services.AddScoped<IEmailSender, FakeEmailSender>();
-    builder.Services.AddSingleton<ITargetCatalog, FixtureTargetCatalog>();
+    builder.Services.AddSingleton<ITargetCatalog, AdminAreaTargetCatalog>();
     builder.Services.AddScoped<AntiforgeryFilter>();
 }
 

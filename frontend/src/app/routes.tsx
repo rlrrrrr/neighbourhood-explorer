@@ -29,11 +29,9 @@ import { toAccountLocale } from "../features/accounts/account-locale";
 import {
   useAdminUsers,
   useConfirmEmailMutation,
-  useFavorites,
   useLoginMutation,
   useRegisterMutation,
   useRemoveAdminUserMutation,
-  useRemoveFavoriteMutation,
   useSession,
 } from "../features/accounts/account-queries";
 import { ConfirmEmailPage, type ConfirmEmailStatus } from "../features/accounts/confirm-email-page";
@@ -41,6 +39,8 @@ import { LoginPage } from "../features/accounts/login-page";
 import { SignupPage } from "../features/accounts/signup-page";
 import { FavoritesPage } from "../features/favorites/favorites-page";
 import { FavoriteWidget } from "../features/favorites/favorite-widget";
+import { useFavoritesState } from "../features/favorites/use-favorites-state";
+import { useLocalFavoritesSync } from "../features/favorites/use-local-favorites-sync";
 import { AdminUsersPage } from "../features/administration/admin-users-page";
 
 const MapView = lazy(() =>
@@ -82,6 +82,8 @@ export function AppLayout() {
   const location = useLocation();
   const openView = useOpenView();
   const view = viewForPath(location.pathname);
+  const sessionQuery = useSession();
+  useLocalFavoritesSync(sessionQuery.data);
   useDocumentMeta(view);
 
   return (
@@ -184,6 +186,7 @@ export function LoginRoute() {
         try {
           await loginMutation.mutateAsync(input);
           await navigate({ to: "/" });
+
           return { status: "success" };
         } catch (error) {
           return accountActionResultFromError(error);
@@ -205,6 +208,7 @@ export function SignupRoute() {
       onSubmit={async (input): Promise<AccountActionResult> => {
         try {
           await registerMutation.mutateAsync(input);
+
           return { status: "success" };
         } catch (error) {
           return accountActionResultFromError(error);
@@ -218,20 +222,24 @@ export function SignupRoute() {
 export function ConfirmEmailRoute() {
   const navigate = useNavigate();
   const { mutate, isError, isSuccess, error } = useConfirmEmailMutation();
+
   const [credentials] = useState(() =>
     confirmationCredentialsFromSearch(typeof window === "undefined" ? "" : window.location.search),
   );
+
   const hasRequestedConfirmation = useRef(false);
 
   useEffect(() => {
     if (credentials === null || hasRequestedConfirmation.current) {
       return;
     }
+
     hasRequestedConfirmation.current = true;
     mutate(credentials);
   }, [credentials, mutate]);
 
   let status: ConfirmEmailStatus = { status: "verifying" };
+
   if (credentials === null) {
     status = { status: "error", code: "invalid_token", errors: [] };
   } else if (isSuccess) {
@@ -245,39 +253,7 @@ export function ConfirmEmailRoute() {
 }
 
 export function FavoritesRoute() {
-  const navigate = useNavigate();
-  const sessionQuery = useSession();
-  const session = sessionQuery.data ?? null;
-  const favoritesQuery = useFavorites(session);
-  const removeFavoriteMutation = useRemoveFavoriteMutation();
-
-  const failure = favoritesQuery.error ?? removeFavoriteMutation.error;
-  const errorMessage = failure ? accountErrorMessage(accountActionResultFromError(failure)) : null;
-
-  return (
-    <FavoritesPage
-      signedIn={session !== null}
-      isLoading={sessionQuery.isPending || (session !== null && favoritesQuery.isPending)}
-      items={favoritesQuery.data ?? []}
-      removingId={
-        removeFavoriteMutation.isPending ? (removeFavoriteMutation.variables ?? null) : null
-      }
-      errorMessage={errorMessage}
-      onRemove={(targetId) => removeFavoriteMutation.mutate(targetId)}
-      onShowOnMap={(targetId) => {
-        const neighborhoodId = Number(targetId);
-        void navigate({
-          to: "/map",
-          search: (previous) =>
-            Number.isSafeInteger(neighborhoodId) && neighborhoodId > 0
-              ? searchWithNeighborhood(previous, neighborhoodId)
-              : previous,
-        });
-      }}
-      onSignIn={() => void navigate({ to: "/login" })}
-      onExploreMap={() => void navigate({ to: "/map" })}
-    />
-  );
+  return <FavoritesPage {...useFavoritesState()} />;
 }
 
 export function AdminUsersRoute() {
