@@ -120,7 +120,9 @@ Règles transverses :
 | `POST /api/v1/preferences/parse` | **Optionnel** : texte libre (fr/en) `{cityId,text,locale}` → préférences validées, quartier de référence, ajustements, avertissements |
 | `GET /api/v1/neighborhoods/{id}/isochrone?minutes=&mode=` | Isochrone précalculée + comptage de POI |
 | `POST /api/v1/isochrones` | Isochrone pour un point arbitraire (cache + quota) |
-| `GET /api/v1/trending?period=7d` | Tendances (croissance, jamais un classement de popularité ; `trends-v1`) |
+| `GET /api/v1/trending` | Tendances des quartiers classés selon leurs avis (`reviews-v1`) |
+| `GET /api/v1/neighborhoods/{id}/reviews`, `PUT`, `DELETE /{reviewId}` | Avis publics par quartier, publication (membre connecté, CSRF), suppression (auteur ou `admin`, CSRF) |
+| `DELETE /api/v1/admin/reviews/{reviewId}` | Suppression d'un avis par un administrateur (`admin`, CSRF) |
 | `POST /api/v1/events` | Événement anonyme (avec consentement) |
 | `GET /api/v1/health` | Santé (base, version des données, `ai: disabled \| warming \| ready \| unavailable \| unauthorized`) |
 | `GET /api/v1/admin/users?limit=` | Liste des comptes (rôle `admin`, 100 par défaut, 200 au plus, plus récents d'abord) |

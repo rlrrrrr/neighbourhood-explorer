@@ -26,6 +26,7 @@ import type { NeighborhoodMetricsState } from "./use-neighborhood-metrics";
 import { buildNeighborhoodMetricRows } from "./neighborhood-metric-rows";
 import { NeighborhoodMetricsPanel } from "./neighborhood-metrics-panel";
 import { LensPanel } from "./lens-panel";
+import { MapReviewsPanel } from "../reviews/map-reviews-panel";
 
 const CITY_MAP_ZOOM = 10;
 
@@ -76,6 +77,7 @@ export function MapViewContent({
 }: MapViewContentProps) {
   const [showPanel, setShowPanel] = useState(true);
   const [showLens, setShowLens] = useState(false);
+  const [showReviews, setShowReviews] = useState(false);
   const mapRef = useRef<MapRef | null>(null);
   const { locale } = useLocaleContext();
 
@@ -197,9 +199,23 @@ export function MapViewContent({
           size="sm"
           variant={showLens ? "primary" : "outline"}
           aria-pressed={showLens}
-          onClick={() => setShowLens((open) => !open)}
+          onClick={() => {
+            setShowLens((open) => !open);
+            setShowReviews(false);
+          }}
         >
           <fbt desc="Toggle showing the lens panel">La lentille</fbt>
+        </Button>
+        <Button
+          size="sm"
+          variant={showReviews ? "primary" : "outline"}
+          aria-pressed={showReviews}
+          onClick={() => {
+            setShowReviews((open) => !open);
+            setShowLens(false);
+          }}
+        >
+          <fbt desc="Toggle showing the reviews panel">Avis</fbt>
         </Button>
       </div>
 
@@ -208,7 +224,7 @@ export function MapViewContent({
         inert={!showPanel}
         className={cn(
           "anchored-panel anchored-panel-origin-start material-panel grain absolute start-4 top-16 z-20 max-h-[calc(100%-6rem)] w-72 overflow-y-auto rounded-2xl p-3 shadow-elevated",
-          showLens && "max-sm:hidden",
+          (showLens || showReviews) && "max-sm:hidden",
         )}
         aria-label={panelTitle}
       >
@@ -327,6 +343,23 @@ export function MapViewContent({
         onSelectMetric={onMetricChange}
         open={showLens}
         onClose={() => setShowLens(false)}
+      />
+
+      <MapReviewsPanel
+        open={showReviews}
+        onClose={() => setShowReviews(false)}
+        selectedNeighborhood={
+          selectedFeature !== undefined
+            ? {
+                id: selectedFeature.properties.id,
+                name: selectedFeature.properties.name,
+                districtName: selectedFeature.properties.districtName,
+              }
+            : null
+        }
+        metricName={metricName}
+        criteria={criteria}
+        metrics={data?.metrics ?? []}
       />
 
       <div className="pointer-events-none absolute bottom-0 left-0 z-10 flex max-w-[min(100%,28rem)] flex-col gap-2 p-3 sm:p-4">

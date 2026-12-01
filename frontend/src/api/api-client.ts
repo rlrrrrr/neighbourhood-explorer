@@ -40,6 +40,7 @@ export class ApiError extends Error {
 
 function apiBaseUrl(): string {
   const configuredUrl = import.meta.env.VITE_API_URL;
+
   return (configuredUrl ?? "").replace(/\/$/, "");
 }
 
@@ -76,6 +77,7 @@ export function getCsrfToken(): Promise<string> {
       throw error;
     });
   }
+
   return csrfTokenRequest;
 }
 
@@ -87,7 +89,7 @@ async function readPayload(response: Response): Promise<unknown> {
   }
 }
 
-async function apiRequest({
+export async function apiRequest({
   path,
   method = "GET",
   body,
@@ -99,9 +101,11 @@ async function apiRequest({
   csrf?: boolean;
 }): Promise<unknown> {
   const headers: Record<string, string> = { Accept: "application/json" };
+
   if (body !== undefined) {
     headers["Content-Type"] = "application/json";
   }
+
   if (csrf) {
     headers["X-CSRF-TOKEN"] = await getCsrfToken();
   }
@@ -121,6 +125,7 @@ async function apiRequest({
 
   if (!response.ok) {
     const problem = apiErrorSchema.safeParse(payload);
+
     if (problem.success) {
       throw new ApiError({
         code: problem.data.code,
@@ -128,6 +133,7 @@ async function apiRequest({
         status: response.status,
       });
     }
+
     throw new ApiError({ code: "unexpected_error", errors: [], status: response.status });
   }
 
@@ -137,23 +143,27 @@ async function apiRequest({
 export async function getSession(): Promise<AccountSession | null> {
   try {
     const payload = await apiRequest({ path: "/api/v1/me" });
+
     return meResponseSchema.parse(payload);
   } catch (error) {
     if (error instanceof ApiError && error.status === 401) {
       return null;
     }
+
     throw error;
   }
 }
 
 export async function registerAccount(input: RegisterInput): Promise<void> {
   const body = registerInputSchema.parse(input);
+
   const payload = await apiRequest({
     path: "/api/v1/auth/register",
     method: "POST",
     body,
     csrf: true,
   });
+
   registerResponseSchema.parse(payload);
 }
 
@@ -169,14 +179,17 @@ export async function confirmEmailAddress(input: ConfirmEmailInput): Promise<voi
 
 export async function login(input: LoginInput): Promise<AccountSession> {
   const body = loginInputSchema.parse(input);
+
   const payload = await apiRequest({
     path: "/api/v1/auth/login",
     method: "POST",
     body,
     csrf: true,
   });
+
   const session = meResponseSchema.parse(payload);
   invalidateCsrfToken();
+
   return session;
 }
 
@@ -187,6 +200,7 @@ export async function logout(): Promise<void> {
 
 export async function listFavorites(): Promise<readonly FavoriteItem[]> {
   const payload = await apiRequest({ path: "/api/v1/me/favorites" });
+
   return favoritesResponseSchema.parse(payload).items;
 }
 
@@ -208,6 +222,7 @@ export async function deleteFavorite(targetId: string): Promise<void> {
 
 export async function listAdminUsers(): Promise<readonly AdminUser[]> {
   const payload = await apiRequest({ path: "/api/v1/admin/users" });
+
   return adminUsersResponseSchema.parse(payload).items;
 }
 

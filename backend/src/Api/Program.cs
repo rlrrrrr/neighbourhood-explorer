@@ -8,6 +8,8 @@ using NeighbourhoodExplorer.Api;
 using NeighbourhoodExplorer.Api.Features.Accounts;
 using NeighbourhoodExplorer.Api.Features.Geography;
 using NeighbourhoodExplorer.Api.Features.Metrics;
+using NeighbourhoodExplorer.Api.Features.Reviews;
+using NeighbourhoodExplorer.Api.Features.Trending;
 using Npgsql;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -208,6 +210,8 @@ app.MapGeographyEndpoints();
 if (databaseConnectionString is not null)
 {
     app.MapAccountsEndpoints();
+    app.MapReviewsEndpoints();
+    app.MapTrendingEndpoints();
 }
 
 app.Run();

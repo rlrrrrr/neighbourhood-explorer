@@ -77,6 +77,7 @@ describe("app shell", () => {
         <HomeView onNavigate={() => {}} />
       </AppShell>,
     );
+
     const header = markup.slice(markup.indexOf("<header"), markup.indexOf("</header>"));
 
     expect(header).toContain('aria-label="Favoris"');

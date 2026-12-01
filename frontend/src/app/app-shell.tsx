@@ -8,7 +8,7 @@ import type { ViewName } from "./url-state";
 
 type NavigationView = Exclude<ViewName, "home">;
 
-const NAV_VIEWS: readonly NavigationView[] = ["chat", "map", "data"];
+const NAV_VIEWS: readonly NavigationView[] = ["chat", "map", "data", "trending"];
 
 interface AppShellProps {
   view: ViewName;
@@ -26,6 +26,8 @@ function navigationLabel(view: NavigationView): TranslatedString {
       return fbt("Carte", "Navigation label for the map view");
     case "data":
       return fbt("Données", "Navigation label for the data view");
+    case "trending":
+      return fbt("Tendances", "Navigation label for the trending view");
   }
 }
 

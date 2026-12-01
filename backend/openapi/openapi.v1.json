@@ -432,6 +432,210 @@
         }
       }
     },
+    "/api/v1/admin/reviews/{reviewId}": {
+      "delete": {
+        "operationId": "adminDeleteReview",
+        "summary": "Supprimer un avis (admin)",
+        "security": [{ "cookieAuth": [] }],
+        "parameters": [
+          {
+            "name": "reviewId",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer", "format": "int64" }
+          },
+          { "$ref": "#/components/parameters/CsrfToken" }
+        ],
+        "responses": {
+          "204": { "description": "Review deleted" },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ApiError" }
+              }
+            }
+          },
+          "403": {
+            "description": "Signed in without the admin role",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ApiError" }
+              }
+            }
+          },
+          "404": {
+            "description": "Review not found",
+            "content": {
+              "application/problem+json": {
+                "schema": { "$ref": "#/components/schemas/ProblemDetails" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/neighborhoods/{id}/reviews": {
+      "get": {
+        "operationId": "listNeighborhoodReviews",
+        "summary": "Avis d'un quartier",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer", "format": "int64" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Visible reviews for the neighborhood",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/NeighborhoodReviewsResponse" }
+              }
+            }
+          },
+          "404": {
+            "description": "Neighborhood not found",
+            "content": {
+              "application/problem+json": {
+                "schema": { "$ref": "#/components/schemas/ProblemDetails" }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "operationId": "upsertNeighborhoodReview",
+        "summary": "Publier ou modifier son avis sur un quartier",
+        "security": [{ "cookieAuth": [] }],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer", "format": "int64" }
+          },
+          { "$ref": "#/components/parameters/CsrfToken" }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/UpsertReviewRequest" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Saved review",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ReviewResponse" }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation failed",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ApiError" }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ApiError" }
+              }
+            }
+          },
+          "404": {
+            "description": "Neighborhood not found",
+            "content": {
+              "application/problem+json": {
+                "schema": { "$ref": "#/components/schemas/ProblemDetails" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/neighborhoods/{id}/reviews/{reviewId}": {
+      "delete": {
+        "operationId": "deleteNeighborhoodReview",
+        "summary": "Supprimer un avis sur un quartier",
+        "security": [{ "cookieAuth": [] }],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer", "format": "int64" }
+          },
+          {
+            "name": "reviewId",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer", "format": "int64" }
+          },
+          { "$ref": "#/components/parameters/CsrfToken" }
+        ],
+        "responses": {
+          "204": { "description": "Review deleted" },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ApiError" }
+              }
+            }
+          },
+          "403": {
+            "description": "Not the author or an admin",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ApiError" }
+              }
+            }
+          },
+          "404": {
+            "description": "Review not found",
+            "content": {
+              "application/problem+json": {
+                "schema": { "$ref": "#/components/schemas/ProblemDetails" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/trending": {
+      "get": {
+        "operationId": "getTrendingNeighborhoods",
+        "summary": "Quartiers tendances selon les avis",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "integer", "minimum": 1, "maximum": 200 }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Ranked neighborhoods based on reviews",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/TrendingResponse" }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/cities": {
       "get": {
         "operationId": "getCities",
@@ -1171,6 +1375,88 @@
             "type": "array",
             "items": { "$ref": "#/components/schemas/AdminUserResponse" }
           }
+        }
+      },
+      "ReviewResponse": {
+        "type": "object",
+        "required": [
+          "id",
+          "targetId",
+          "authorDisplayName",
+          "rating",
+          "tags",
+          "body",
+          "createdAt",
+          "updatedAt",
+          "isMine"
+        ],
+        "properties": {
+          "id": { "type": "integer", "format": "int64" },
+          "targetId": { "type": "string" },
+          "authorDisplayName": { "type": "string" },
+          "rating": { "type": "integer", "minimum": 1, "maximum": 5 },
+          "tags": { "type": "array", "items": { "type": "string" } },
+          "body": { "type": "string" },
+          "createdAt": { "type": "string", "format": "date-time" },
+          "updatedAt": { "type": "string", "format": "date-time" },
+          "isMine": { "type": "boolean" }
+        }
+      },
+      "NeighborhoodReviewsResponse": {
+        "type": "object",
+        "required": ["targetId", "totalCount", "averageRating", "reviews"],
+        "properties": {
+          "targetId": { "type": "string" },
+          "totalCount": { "type": "integer" },
+          "averageRating": { "type": ["number", "null"] },
+          "reviews": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/ReviewResponse" }
+          }
+        }
+      },
+      "UpsertReviewRequest": {
+        "type": "object",
+        "required": ["rating", "body"],
+        "properties": {
+          "rating": { "type": "integer", "minimum": 1, "maximum": 5 },
+          "tags": {
+            "type": ["array", "null"],
+            "items": { "type": "string" }
+          },
+          "body": { "type": "string", "minLength": 1, "maxLength": 280 }
+        }
+      },
+      "TrendingNeighborhoodResponse": {
+        "type": "object",
+        "required": [
+          "neighborhoodId",
+          "name",
+          "districtName",
+          "reviewCount",
+          "averageRating",
+          "score",
+          "latestReviewAt"
+        ],
+        "properties": {
+          "neighborhoodId": { "type": "integer", "format": "int64" },
+          "name": { "type": "string" },
+          "districtName": { "type": "string" },
+          "reviewCount": { "type": "integer" },
+          "averageRating": { "type": "number" },
+          "score": { "type": "number" },
+          "latestReviewAt": { "type": "string", "format": "date-time" }
+        }
+      },
+      "TrendingResponse": {
+        "type": "object",
+        "required": ["items", "methodVersion"],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/TrendingNeighborhoodResponse" }
+          },
+          "methodVersion": { "type": "string" }
         }
       },
       "ProblemDetails": {

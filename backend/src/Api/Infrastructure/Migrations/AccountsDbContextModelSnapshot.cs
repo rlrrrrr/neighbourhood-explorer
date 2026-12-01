@@ -278,6 +278,68 @@ namespace NeighbourhoodExplorer.Api.Infrastructure.Migrations
                         });
                 });
 
+            modelBuilder.Entity("NeighbourhoodExplorer.Api.Features.Reviews.Review", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<string>("Body")
+                        .IsRequired()
+                        .HasMaxLength(280)
+                        .HasColumnType("character varying(280)");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<bool>("IsVisible")
+                        .HasColumnType("boolean");
+
+                    b.Property<int>("Rating")
+                        .HasColumnType("integer");
+
+                    b.PrimitiveCollection<string[]>("Tags")
+                        .IsRequired()
+                        .HasColumnType("text[]");
+
+                    b.Property<string>("TargetId")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)");
+
+                    b.Property<string>("TargetType")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId", "TargetType", "TargetId")
+                        .IsUnique();
+
+                    b.HasIndex("TargetType", "TargetId", "IsVisible", "UpdatedAt");
+
+                    b.ToTable("Review", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_Review_Body_Length", "char_length(\"Body\") BETWEEN 1 AND 280");
+
+                            t.HasCheckConstraint("CK_Review_Rating", "\"Rating\" BETWEEN 1 AND 5");
+
+                            t.HasCheckConstraint("CK_Review_Tags_Count", "cardinality(\"Tags\") <= 3");
+
+                            t.HasCheckConstraint("CK_Review_TargetType", "\"TargetType\" IN ('neighborhood', 'place')");
+                        });
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
                 {
                     b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole", null)
@@ -343,6 +405,15 @@ namespace NeighbourhoodExplorer.Api.Infrastructure.Migrations
                     b.HasOne("NeighbourhoodExplorer.Api.Features.Accounts.ApplicationUser", null)
                         .WithOne()
                         .HasForeignKey("NeighbourhoodExplorer.Api.Features.Accounts.UserProfile", "UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("NeighbourhoodExplorer.Api.Features.Reviews.Review", b =>
+                {
+                    b.HasOne("NeighbourhoodExplorer.Api.Features.Accounts.ApplicationUser", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });

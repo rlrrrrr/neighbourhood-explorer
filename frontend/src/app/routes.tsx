@@ -42,6 +42,7 @@ import { FavoriteWidget } from "../features/favorites/favorite-widget";
 import { useFavoritesState } from "../features/favorites/use-favorites-state";
 import { useLocalFavoritesSync } from "../features/favorites/use-local-favorites-sync";
 import { AdminUsersPage } from "../features/administration/admin-users-page";
+import { TrendingPage } from "../features/trending-view/trending-page";
 
 const MapView = lazy(() =>
   import("../features/map-view/map-view").then((module) => ({ default: module.MapView })),
@@ -254,6 +255,12 @@ export function ConfirmEmailRoute() {
 
 export function FavoritesRoute() {
   return <FavoritesPage {...useFavoritesState()} />;
+}
+
+export function TrendingRoute() {
+  const openMapAt = useOpenMapAt();
+
+  return <TrendingPage onShowOnMap={openMapAt} />;
 }
 
 export function AdminUsersRoute() {
