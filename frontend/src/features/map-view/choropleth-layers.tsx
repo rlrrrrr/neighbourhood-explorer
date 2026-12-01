@@ -50,12 +50,14 @@ export function ChoroplethLayers({
   selectedCollection,
   colors,
   onSelectNeighborhood,
+  describeHover,
 }: {
   collection: ChoroplethFeatureCollection;
   metricKey: string;
   selectedCollection: ChoroplethFeatureCollection | null;
   colors: ChoroplethColors;
   onSelectNeighborhood: (neighborhoodId: number) => void;
+  describeHover?: (properties: ChoroplethProperties) => string;
 }) {
   const { map, mapLib, isLoaded } = useMap();
   const isReady = map !== null && isLoaded;
@@ -136,7 +138,8 @@ export function ChoroplethLayers({
 
     tooltipRef.current = tooltip;
 
-    const label = `${event.feature.properties.name} · ${event.feature.properties.districtName}`;
+    const { properties } = event.feature;
+    const label = describeHover?.(properties) ?? `${properties.name} · ${properties.districtName}`;
 
     if (tooltipLabelRef.current !== label) {
       const content = document.createElement("span");

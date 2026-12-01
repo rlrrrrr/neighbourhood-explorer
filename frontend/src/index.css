@@ -1,6 +1,7 @@
 @import "@fontsource-variable/geist";
 @import "tailwindcss";
 @import "./design-tokens/themes.css";
+@import "./design-tokens/brand.css";
 
 @theme {
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -100,6 +101,183 @@ body::before {
   mask-size: 100% 100%;
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
+}
+
+/* Motifs d'ornement, toujours en arrière-plan : le dessin sert de masque. */
+.motif-ornament {
+  position: absolute;
+  pointer-events: none;
+  background-color: var(--ornament);
+  opacity: var(--ornament-opacity);
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+.motif-carnation {
+  -webkit-mask-image: url("/assets/motifs/carnation.webp");
+  mask-image: url("/assets/motifs/carnation.webp");
+}
+
+.motif-sprig {
+  -webkit-mask-image: url("/assets/motifs/sprig.webp");
+  mask-image: url("/assets/motifs/sprig.webp");
+}
+
+.motif-leaf-curved {
+  -webkit-mask-image: url("/assets/motifs/leaf-curved.webp");
+  mask-image: url("/assets/motifs/leaf-curved.webp");
+}
+
+/* Le ciel derrière la carte inclinée : doux en haut, il rejoint le fond au pied de la page. */
+.home-sky {
+  background-image: linear-gradient(
+    to bottom,
+    var(--sky-top) 0%,
+    var(--sky-horizon) 42%,
+    var(--bg) 78%
+  );
+}
+
+/* Le réseau de rues flotte : il naît du ciel et se dissout avant le bord. Seul le dessin
+   est masqué, l'attribution reste lisible. */
+.home-backdrop .maplibregl-canvas {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 28%,
+    rgb(0 0 0 / 0.3) 45%,
+    #000 66%,
+    #000 84%,
+    transparent 99%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 28%,
+    rgb(0 0 0 / 0.3) 45%,
+    #000 66%,
+    #000 84%,
+    transparent 99%
+  );
+}
+
+.home-backdrop .maplibregl-ctrl.maplibregl-ctrl-attrib {
+  background-color: var(--surface);
+  color: var(--text-secondary);
+}
+
+.home-backdrop .maplibregl-ctrl-attrib a {
+  color: inherit;
+}
+
+/* Carte à plat du concept : la mer et les terres se dissolvent dans le papier de la page,
+   sans cadre. Les commandes et l'infobulle restent nettes. */
+.home-concept-map .maplibregl-canvas-container {
+  position: absolute;
+  inset: 0;
+  background-color: var(--map-sea);
+  -webkit-mask-image:
+    linear-gradient(to bottom, transparent, #000 20%, #000 78%, transparent),
+    linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+  mask-image:
+    linear-gradient(to bottom, transparent, #000 20%, #000 78%, transparent),
+    linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+/* Les limites des quartiers restent en réserve, à peine tracées. */
+.home-concept-map .maplibregl-map {
+  --border: color-mix(in srgb, var(--map-seam) 45%, transparent);
+}
+
+/* L'aide aux gestes tient dans une étiquette plutôt que de voiler toute la carte. */
+.home-concept-map .maplibregl-cooperative-gesture-screen {
+  align-items: flex-end;
+  padding: 0 1rem 5rem;
+  background: transparent;
+}
+
+.home-concept-map .maplibregl-desktop-message,
+.home-concept-map .maplibregl-mobile-message {
+  border-radius: 999px;
+  background-color: var(--surface);
+  box-shadow: var(--elevated);
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  color: var(--text);
+}
+
+.home-district-name {
+  display: block;
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text);
+  text-shadow:
+    0 0 2px var(--surface),
+    0 0 4px var(--surface),
+    0 0 6px var(--surface);
+}
+
+/* Sur petit écran, la forme de la ville se lit mieux sans les noms et avec des limites
+   plus légères. */
+@media (max-width: 639px) {
+  .home-concept-map .maplibregl-map {
+    --border: color-mix(in srgb, var(--map-seam) 30%, transparent);
+  }
+
+  .home-district-name {
+    display: none;
+  }
+}
+
+/* L'image du pied de page naît du fond : son ciel se dissout dans le papier, où se pose
+   le texte, et son bord inférieur s'efface de même. */
+.home-footer-art {
+  filter: var(--footer-photo-filter);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 18%,
+    rgb(0 0 0 / 0.22) 32%,
+    rgb(0 0 0 / 0.75) 48%,
+    #000 62%,
+    #000 93%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 18%,
+    rgb(0 0 0 / 0.22) 32%,
+    rgb(0 0 0 / 0.75) 48%,
+    #000 62%,
+    #000 93%,
+    transparent
+  );
+}
+
+/* Exemple de conversation : chaque message monte à son tour. */
+.home-reveal {
+  animation: home-reveal 360ms var(--ease-out) both;
+}
+
+@keyframes home-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-reveal {
+    animation: none;
+  }
+}
+
+.home-prompt {
+  box-shadow: var(--prompt-shadow);
 }
 
 /* Valeur manquante : la couleur seule ne la distingue pas d'un cran de la rampe. */

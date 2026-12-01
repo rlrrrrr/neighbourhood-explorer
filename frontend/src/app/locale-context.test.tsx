@@ -1,7 +1,9 @@
 import { renderToStaticMarkup } from "react-dom/server";
+import { QueryClientProvider } from "@tanstack/react-query";
 import { setupLocaleContext } from "fbtee";
 import { describe, expect, it } from "vite-plus/test";
 import { AppShell } from "./app-shell";
+import { createQueryClient } from "./query-client";
 import { HomeView } from "../features/home-view/home-view";
 import { AVAILABLE_LANGUAGES, SOURCE_LANGUAGE, loadLocale } from "./locale-runtime";
 
@@ -16,9 +18,11 @@ async function renderWithClientLocale(clientLocale: string): Promise<string> {
   await preloadLocale();
 
   return renderToStaticMarkup(
-    <AppShell view="home" onNavigate={() => {}}>
-      <HomeView onNavigate={() => {}} />
-    </AppShell>,
+    <QueryClientProvider client={createQueryClient()}>
+      <AppShell view="home" onNavigate={() => {}}>
+        <HomeView onNavigate={() => {}} onPrompt={() => {}} onOpenNeighborhood={() => {}} />
+      </AppShell>
+    </QueryClientProvider>,
   );
 }
 

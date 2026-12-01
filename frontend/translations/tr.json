@@ -2541,6 +2541,424 @@
         }
       ],
       "types": []
+    },
+    "OFHAMQ0y+zIeBJLKhrGSxQ==": {
+      "description": "Button sending the description typed on the home page",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Ara",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "xJngpK6bPNNU9+bcNthxjg==": {
+      "description": "Label of the button switching the home page to light mode",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Açık moda geç",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "NPxeQ96HnMDOYhNb1qoRnw==": {
+      "description": "Label of the button switching the home page to dark mode",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Koyu moda geç",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "MoVM2BgN15xcOupJv+LwkA==": {
+      "description": "Suggested search criterion on the home page",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Denize yakın",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "KllETospkYZeu+jOxtQWcA==": {
+      "description": "Suggested search criterion on the home page",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Kafeler",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "wETmEc5c52ky8tUkkbN4nQ==": {
+      "description": "Suggested search criterion on the home page",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Sakin",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "a3kNWWYAklb7E8HOni5hEQ==": {
+      "description": "Label above the chat section of the home page",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Sohbet",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "QzppvkXkqo3nrOEfFM9lkQ==": {
+      "description": "Title of the chat section of the home page",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Kendi kelimelerinle anlat.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "Xtan7jO/8y1+tKhK4QouRA==": {
+      "description": "Label marking the conversation as an example",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Örnek",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "sr5GrEFnj0pSc3n5/sijgQ==": {
+      "description": "Button replaying the example conversation",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Tekrar oynat",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "/FwQVmiATFfNmVVLnYD/7Q==": {
+      "description": "Example message typed by a user on the home page",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Denize yürüyebilmek ve kafeler bulmak istiyorum.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "5fzOmKGs2XgA9OwKQJDQ4Q==": {
+      "description": "Example reply shown on the home page",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "İki ölçüt not ediyorum: denize yakınlık ve kafeler.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "P1XT+TjDA8twONfuc5lbjA==": {
+      "description": "Input adding a search criterion",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Bir ölçüt ekle",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "CmFz7mtg6u3UknUVVke+LQ==": {
+      "description": "Button sending a search criterion from the home page",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Gönder",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "9riXpDsKM2+Qe9EhJfw38A==": {
+      "description": "Low end of the map legend on the home page",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Az",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "4C5ayxcIZXRAsK/whJzNiQ==": {
+      "description": "High end of the map legend on the home page",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Çok",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "BItdMFyGcfg1kYqqCLWVDg==": {
+      "description": "Legend entry of neighbourhoods without a value on the home page",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Değer yok",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "TaKL6PLVEBR6ujBwItC4kg==": {
+      "description": "Label of the unit of the metric shown on the home page",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Birim",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "jAregsr6mrufFoJ8GQIwng==": {
+      "description": "Label of the source of the metric shown on the home page",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Kaynak",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "P+XynJ2fPbXgxPEnZYkGjw==": {
+      "description": "Label above the map section of the home page",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Harita",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "9wfC6pWzkcmLy5lPq41uMw==": {
+      "description": "Title of the map section of the home page",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Şehir, mahalle mahalle.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "LtBeWWWjZZOp6ZDALcL3LQ==": {
+      "description": "Explanation of metrics on the home page",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Bir gösterge seç: her mahalle, birimi ve kaynağıyla birlikte değerinin tonunu alır.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "mZ9N0UPtJwzgl879X2Y7Ig==": {
+      "description": "Accessibility label of the metric choice",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Gösterilen gösterge",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "sFSVB2wWle263AijwM5cbQ==": {
+      "description": "Shown when the home page map data cannot be loaded",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Mahalle haritası şu anda kullanılamıyor.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "e1ge9f7aZ7xkEEwLcFcJwA==": {
+      "description": "Button reloading the home page map data",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Tekrar dene",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "QtlScBfA8EiSjaOZPxVEVw==": {
+      "description": "Button opening the map view from the home page",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Haritayı aç",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "asSgaND1ZjZpLhAS8f9PPg==": {
+      "description": "Data attributions in the home page footer",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Veriler: © OpenStreetMap katkıda bulunanları (ODbL), WorldPop (CC BY 4.0), ESA WorldCover 2021 (CC BY 4.0), TÜİK, İBB Açık Veri. Altlık harita: OpenFreeMap.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "p9eGQbQ/26XY6WO9GQoseQ==": {
+      "description": "Placeholder for the miniature credits, to be completed",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Minyatürler: [adlar, koleksiyonlar ve haklar tamamlanacak]",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "vT82VUfWN2jdNFUsoj/tNw==": {
+      "description": "Label above the neighbourhood names on the home page",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Mahalleler",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "sFjxlZhAvQcJustittWUFA==": {
+      "description": "What OpenStreetMap provides",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Sokaklar, mekânlar ve sınırlar",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "BzmaG90ZgD0aXlQ35Um3EQ==": {
+      "description": "What OpenFreeMap provides",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Altlık harita",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "fMJyMBAHk6GFDqSsufFIKg==": {
+      "description": "What WorldPop provides",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Nüfus dağılımı",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "a/uehUfQKnrsDZCecs8C9g==": {
+      "description": "What the Turkish statistics office provides",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "İlçelere göre resmî nüfus",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "q/wxZEMy3vKnyiE4oka6pA==": {
+      "description": "What ESA WorldCover provides",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Arazi örtüsü",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "qZuojuN3Nokn37Zg6WLTlg==": {
+      "description": "What the Istanbul open data portal provides",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Ulaşım ve binalar",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "KPWe9uLHHVVSFNmw5RpehQ==": {
+      "description": "Label above the data section of the home page",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Veriler",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "fZJLydEhCd0YQ5FMEr4Hwg==": {
+      "description": "Title of the data section of the home page",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Nereden geliyor.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "UCz3UMCalR00YYbs+2ZjMA==": {
+      "description": "Button opening the data view from the home page",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Verileri gör",
+          "variations": {}
+        }
+      ],
+      "types": []
     }
   }
 }

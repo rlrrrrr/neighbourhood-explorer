@@ -21,6 +21,7 @@ import {
   shortLicense,
 } from "../metrics/metric-presentation";
 import { buildLegendStops, LEGEND_SWATCH_CLASSES } from "./choropleth-legend";
+import { basemapStyles } from "./basemap";
 import type { MapDataState } from "./use-map-data";
 import type { NeighborhoodMetricsState } from "./use-neighborhood-metrics";
 import { buildNeighborhoodMetricRows } from "./neighborhood-metric-rows";
@@ -28,16 +29,6 @@ import { NeighborhoodMetricsPanel } from "./neighborhood-metrics-panel";
 import { LensPanel } from "./lens-panel";
 
 const CITY_MAP_ZOOM = 10;
-
-const basemapStyleUrl = import.meta.env.VITE_BASEMAP_STYLE_URL;
-const basemapDarkStyleUrl = import.meta.env.VITE_BASEMAP_DARK_STYLE_URL;
-
-const basemapStyles = basemapStyleUrl
-  ? {
-      light: basemapStyleUrl,
-      dark: basemapDarkStyleUrl ?? basemapStyleUrl,
-    }
-  : undefined;
 
 interface MapViewContentProps {
   cityName: string;

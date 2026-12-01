@@ -11,7 +11,7 @@ function renderShell(view: "home" | "map") {
     <QueryClientProvider client={createQueryClient()}>
       <AppShell view={view} onNavigate={() => {}}>
         {view === "home" ? (
-          <HomeView onNavigate={() => {}} />
+          <HomeView onNavigate={() => {}} onPrompt={() => {}} onOpenNeighborhood={() => {}} />
         ) : (
           <MapView
             criteria={{ weights: [] }}
@@ -28,7 +28,7 @@ function renderShell(view: "home" | "map") {
 }
 
 describe("app shell", () => {
-  it("renders the home view with navigation and theme switch", () => {
+  it("renders the home view with navigation and appearance toggle", () => {
     const markup = renderShell("home");
 
     expect(markup).toContain("Neighbourhood Explorer");
@@ -36,16 +36,33 @@ describe("app shell", () => {
     expect(markup).toContain("Chat");
     expect(markup).toContain("Carte");
     expect(markup).toContain("Données");
-    expect(markup).toContain("Moda");
+    expect(markup).toContain("Passer au mode sombre");
+    expect(markup).not.toContain("Güneş");
   });
 
-  it("keeps one primary call to action and the three entry cards", () => {
+  it("applies the home brand and keeps the app themes on the other views", () => {
+    expect(renderShell("home")).toContain("data-brand");
+
+    const mapMarkup = renderShell("map");
+    expect(mapMarkup).not.toContain("data-brand");
+    expect(mapMarkup).toContain("Moda");
+  });
+
+  it("asks for a description in a single field on the home page", () => {
+    const markup = renderShell("home");
+
+    expect(markup).toContain("Décris le quartier que tu cherches");
+    expect(markup.match(/<textarea/g)).toHaveLength(1);
+    expect(markup).not.toContain("<select");
+  });
+
+  it("keeps one hero call to action and presents the three views", () => {
     const markup = renderShell("home");
 
     expect(markup).toContain("Explorer la carte");
     expect(markup.match(/Explorer la carte/g)).toHaveLength(1);
     expect(markup).toContain("Écris ce que tu cherches");
-    expect(markup).toContain("Les quartiers colorés");
+    expect(markup).toContain("La ville, quartier par quartier.");
     expect(markup).toContain("Valeurs brutes, unités et sources");
   });
 

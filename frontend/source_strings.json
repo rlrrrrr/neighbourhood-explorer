@@ -765,14 +765,14 @@
       "filename": "src/features/map-view/map-view-content.tsx",
       "loc": {
         "start": {
-          "line": 80,
+          "line": 71,
           "column": 19,
-          "index": 2627
+          "index": 2384
         },
         "end": {
-          "line": 80,
+          "line": 71,
           "column": 96,
-          "index": 2704
+          "index": 2461
         }
       },
       "project": "",
@@ -794,14 +794,14 @@
       "filename": "src/features/map-view/map-view-content.tsx",
       "loc": {
         "start": {
-          "line": 81,
+          "line": 72,
           "column": 21,
-          "index": 2727
+          "index": 2484
         },
         "end": {
-          "line": 81,
+          "line": 72,
           "column": 84,
-          "index": 2790
+          "index": 2547
         }
       },
       "project": "",
@@ -823,14 +823,14 @@
       "filename": "src/features/map-view/map-view-content.tsx",
       "loc": {
         "start": {
-          "line": 82,
+          "line": 73,
           "column": 23,
-          "index": 2815
+          "index": 2572
         },
         "end": {
-          "line": 82,
+          "line": 73,
           "column": 94,
-          "index": 2886
+          "index": 2643
         }
       },
       "project": "",
@@ -852,14 +852,14 @@
       "filename": "src/features/map-view/map-view-content.tsx",
       "loc": {
         "start": {
-          "line": 84,
+          "line": 75,
           "column": 21,
-          "index": 2910
+          "index": 2667
         },
         "end": {
-          "line": 87,
+          "line": 78,
           "column": 3,
-          "index": 3023
+          "index": 2780
         }
       },
       "project": "",
@@ -881,14 +881,14 @@
       "filename": "src/features/map-view/map-view-content.tsx",
       "loc": {
         "start": {
-          "line": 192,
+          "line": 183,
           "column": 10,
-          "index": 6157
+          "index": 5914
         },
         "end": {
-          "line": 192,
+          "line": 183,
           "column": 76,
-          "index": 6223
+          "index": 5980
         }
       },
       "project": "",
@@ -910,14 +910,14 @@
       "filename": "src/features/map-view/map-view-content.tsx",
       "loc": {
         "start": {
-          "line": 200,
+          "line": 191,
           "column": 10,
-          "index": 6440
+          "index": 6197
         },
         "end": {
-          "line": 200,
+          "line": 191,
           "column": 69,
-          "index": 6499
+          "index": 6256
         }
       },
       "project": "",
@@ -939,14 +939,14 @@
       "filename": "src/features/map-view/map-view-content.tsx",
       "loc": {
         "start": {
-          "line": 223,
+          "line": 214,
           "column": 14,
-          "index": 7374
+          "index": 7131
         },
         "end": {
-          "line": 223,
+          "line": 214,
           "column": 68,
-          "index": 7428
+          "index": 7185
         }
       },
       "project": "",
@@ -968,14 +968,14 @@
       "filename": "src/features/map-view/map-view-content.tsx",
       "loc": {
         "start": {
-          "line": 234,
+          "line": 225,
           "column": 14,
-          "index": 7702
+          "index": 7459
         },
         "end": {
-          "line": 234,
+          "line": 225,
           "column": 89,
-          "index": 7777
+          "index": 7534
         }
       },
       "project": "",
@@ -997,14 +997,14 @@
       "filename": "src/features/map-view/map-view-content.tsx",
       "loc": {
         "start": {
-          "line": 248,
+          "line": 239,
           "column": 18,
-          "index": 8553
+          "index": 8310
         },
         "end": {
-          "line": 248,
+          "line": 239,
           "column": 95,
-          "index": 8630
+          "index": 8387
         }
       },
       "project": "",
@@ -1026,14 +1026,14 @@
       "filename": "src/features/map-view/map-view-content.tsx",
       "loc": {
         "start": {
-          "line": 263,
+          "line": 254,
           "column": 14,
-          "index": 9452
+          "index": 9209
         },
         "end": {
-          "line": 265,
+          "line": 256,
           "column": 20,
-          "index": 9582
+          "index": 9339
         }
       },
       "project": "",
@@ -1055,14 +1055,14 @@
       "filename": "src/features/map-view/map-view-content.tsx",
       "loc": {
         "start": {
-          "line": 281,
+          "line": 272,
           "column": 16,
-          "index": 10195
+          "index": 9952
         },
         "end": {
-          "line": 283,
+          "line": 274,
           "column": 22,
-          "index": 10364
+          "index": 10121
         }
       },
       "project": "",
@@ -1084,14 +1084,14 @@
       "filename": "src/features/map-view/map-view-content.tsx",
       "loc": {
         "start": {
-          "line": 288,
+          "line": 279,
           "column": 16,
-          "index": 10583
+          "index": 10340
         },
         "end": {
-          "line": 290,
+          "line": 281,
           "column": 22,
-          "index": 10709
+          "index": 10466
         }
       },
       "project": "",
@@ -1113,14 +1113,14 @@
       "filename": "src/features/map-view/map-view-content.tsx",
       "loc": {
         "start": {
-          "line": 297,
+          "line": 288,
           "column": 16,
-          "index": 11059
+          "index": 10816
         },
         "end": {
-          "line": 297,
+          "line": 288,
           "column": 90,
-          "index": 11133
+          "index": 10890
         }
       },
       "project": "",
@@ -1142,14 +1142,14 @@
       "filename": "src/features/map-view/map-view-content.tsx",
       "loc": {
         "start": {
-          "line": 301,
+          "line": 292,
           "column": 16,
-          "index": 11257
+          "index": 11014
         },
         "end": {
-          "line": 301,
+          "line": 292,
           "column": 89,
-          "index": 11330
+          "index": 11087
         }
       },
       "project": "",
@@ -1171,14 +1171,14 @@
       "filename": "src/features/map-view/map-view-content.tsx",
       "loc": {
         "start": {
-          "line": 377,
+          "line": 368,
           "column": 12,
-          "index": 14262
+          "index": 14019
         },
         "end": {
-          "line": 377,
+          "line": 368,
           "column": 87,
-          "index": 14337
+          "index": 14094
         }
       },
       "project": "",
@@ -1598,6 +1598,731 @@
     },
     {
       "hashToLeaf": {
+        "MoVM2BgN15xcOupJv+LwkA==": {
+          "desc": "Suggested search criterion on the home page",
+          "text": "Proche de la mer"
+        }
+      },
+      "filename": "src/features/home-view/chat-section.tsx",
+      "loc": {
+        "start": {
+          "line": 11,
+          "column": 17,
+          "index": 347
+        },
+        "end": {
+          "line": 11,
+          "column": 87,
+          "index": 417
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Suggested search criterion on the home page",
+          "text": "Proche de la mer"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "KllETospkYZeu+jOxtQWcA==": {
+          "desc": "Suggested search criterion on the home page",
+          "text": "Cafés"
+        }
+      },
+      "filename": "src/features/home-view/chat-section.tsx",
+      "loc": {
+        "start": {
+          "line": 13,
+          "column": 31,
+          "index": 455
+        },
+        "end": {
+          "line": 13,
+          "column": 90,
+          "index": 514
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Suggested search criterion on the home page",
+          "text": "Cafés"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "wETmEc5c52ky8tUkkbN4nQ==": {
+          "desc": "Suggested search criterion on the home page",
+          "text": "Au calme"
+        }
+      },
+      "filename": "src/features/home-view/chat-section.tsx",
+      "loc": {
+        "start": {
+          "line": 14,
+          "column": 31,
+          "index": 549
+        },
+        "end": {
+          "line": 14,
+          "column": 93,
+          "index": 611
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Suggested search criterion on the home page",
+          "text": "Au calme"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "a3kNWWYAklb7E8HOni5hEQ==": {
+          "desc": "Label above the chat section of the home page",
+          "text": "Le chat"
+        }
+      },
+      "filename": "src/features/home-view/chat-section.tsx",
+      "loc": {
+        "start": {
+          "line": 38,
+          "column": 17,
+          "index": 1331
+        },
+        "end": {
+          "line": 38,
+          "column": 88,
+          "index": 1402
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Label above the chat section of the home page",
+          "text": "Le chat"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "QzppvkXkqo3nrOEfFM9lkQ==": {
+          "desc": "Title of the chat section of the home page",
+          "text": "Dis-le avec tes mots."
+        }
+      },
+      "filename": "src/features/home-view/chat-section.tsx",
+      "loc": {
+        "start": {
+          "line": 39,
+          "column": 17,
+          "index": 1421
+        },
+        "end": {
+          "line": 39,
+          "column": 99,
+          "index": 1503
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Title of the chat section of the home page",
+          "text": "Dis-le avec tes mots."
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "Xtan7jO/8y1+tKhK4QouRA==": {
+          "desc": "Label marking the conversation as an example",
+          "text": "Exemple"
+        }
+      },
+      "filename": "src/features/home-view/chat-section.tsx",
+      "loc": {
+        "start": {
+          "line": 46,
+          "column": 12,
+          "index": 1763
+        },
+        "end": {
+          "line": 46,
+          "column": 82,
+          "index": 1833
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Label marking the conversation as an example",
+          "text": "Exemple"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "sr5GrEFnj0pSc3n5/sijgQ==": {
+          "desc": "Button replaying the example conversation",
+          "text": "Rejouer"
+        }
+      },
+      "filename": "src/features/home-view/chat-section.tsx",
+      "loc": {
+        "start": {
+          "line": 50,
+          "column": 12,
+          "index": 2021
+        },
+        "end": {
+          "line": 50,
+          "column": 79,
+          "index": 2088
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Button replaying the example conversation",
+          "text": "Rejouer"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "/FwQVmiATFfNmVVLnYD/7Q==": {
+          "desc": "Example message typed by a user on the home page",
+          "text": "Je veux marcher jusqu'à la mer et trouver des cafés."
+        }
+      },
+      "filename": "src/features/home-view/chat-section.tsx",
+      "loc": {
+        "start": {
+          "line": 55,
+          "column": 12,
+          "index": 2338
+        },
+        "end": {
+          "line": 57,
+          "column": 18,
+          "index": 2485
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Example message typed by a user on the home page",
+          "text": "Je veux marcher jusqu'à la mer et trouver des cafés."
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "5fzOmKGs2XgA9OwKQJDQ4Q==": {
+          "desc": "Example reply shown on the home page",
+          "text": "Je retiens deux critères : la proximité de la mer et les cafés."
+        }
+      },
+      "filename": "src/features/home-view/chat-section.tsx",
+      "loc": {
+        "start": {
+          "line": 63,
+          "column": 12,
+          "index": 2690
+        },
+        "end": {
+          "line": 65,
+          "column": 18,
+          "index": 2836
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Example reply shown on the home page",
+          "text": "Je retiens deux critères : la proximité de la mer et les cafés."
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "P1XT+TjDA8twONfuc5lbjA==": {
+          "desc": "Input adding a search criterion",
+          "text": "Ajoute un critère"
+        }
+      },
+      "filename": "src/features/home-view/chat-section.tsx",
+      "loc": {
+        "start": {
+          "line": 86,
+          "column": 24,
+          "index": 3576
+        },
+        "end": {
+          "line": 86,
+          "column": 83,
+          "index": 3635
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Input adding a search criterion",
+          "text": "Ajoute un critère"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "P1XT+TjDA8twONfuc5lbjA==": {
+          "desc": "Input adding a search criterion",
+          "text": "Ajoute un critère"
+        }
+      },
+      "filename": "src/features/home-view/chat-section.tsx",
+      "loc": {
+        "start": {
+          "line": 87,
+          "column": 25,
+          "index": 3662
+        },
+        "end": {
+          "line": 87,
+          "column": 84,
+          "index": 3721
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Input adding a search criterion",
+          "text": "Ajoute un critère"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "CmFz7mtg6u3UknUVVke+LQ==": {
+          "desc": "Button sending a search criterion from the home page",
+          "text": "Envoyer"
+        }
+      },
+      "filename": "src/features/home-view/chat-section.tsx",
+      "loc": {
+        "start": {
+          "line": 91,
+          "column": 13,
+          "index": 4016
+        },
+        "end": {
+          "line": 91,
+          "column": 83,
+          "index": 4086
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Button sending a search criterion from the home page",
+          "text": "Envoyer"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "9riXpDsKM2+Qe9EhJfw38A==": {
+          "desc": "Low end of the map legend on the home page",
+          "text": "Moins"
+        }
+      },
+      "filename": "src/features/home-view/concept-legend.tsx",
+      "loc": {
+        "start": {
+          "line": 41,
+          "column": 14,
+          "index": 1617
+        },
+        "end": {
+          "line": 41,
+          "column": 80,
+          "index": 1683
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Low end of the map legend on the home page",
+          "text": "Moins"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "4C5ayxcIZXRAsK/whJzNiQ==": {
+          "desc": "High end of the map legend on the home page",
+          "text": "Plus"
+        }
+      },
+      "filename": "src/features/home-view/concept-legend.tsx",
+      "loc": {
+        "start": {
+          "line": 47,
+          "column": 14,
+          "index": 1914
+        },
+        "end": {
+          "line": 47,
+          "column": 80,
+          "index": 1980
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "High end of the map legend on the home page",
+          "text": "Plus"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "BItdMFyGcfg1kYqqCLWVDg==": {
+          "desc": "Legend entry of neighbourhoods without a value on the home page",
+          "text": "Valeur indisponible"
+        }
+      },
+      "filename": "src/features/home-view/concept-legend.tsx",
+      "loc": {
+        "start": {
+          "line": 55,
+          "column": 12,
+          "index": 2341
+        },
+        "end": {
+          "line": 57,
+          "column": 18,
+          "index": 2470
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Legend entry of neighbourhoods without a value on the home page",
+          "text": "Valeur indisponible"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "TaKL6PLVEBR6ujBwItC4kg==": {
+          "desc": "Label of the unit of the metric shown on the home page",
+          "text": "Unité"
+        }
+      },
+      "filename": "src/features/home-view/concept-legend.tsx",
+      "loc": {
+        "start": {
+          "line": 65,
+          "column": 12,
+          "index": 2759
+        },
+        "end": {
+          "line": 65,
+          "column": 90,
+          "index": 2837
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Label of the unit of the metric shown on the home page",
+          "text": "Unité"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "jAregsr6mrufFoJ8GQIwng==": {
+          "desc": "Label of the source of the metric shown on the home page",
+          "text": "Source"
+        }
+      },
+      "filename": "src/features/home-view/concept-legend.tsx",
+      "loc": {
+        "start": {
+          "line": 69,
+          "column": 12,
+          "index": 2955
+        },
+        "end": {
+          "line": 69,
+          "column": 93,
+          "index": 3036
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Label of the source of the metric shown on the home page",
+          "text": "Source"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "P+XynJ2fPbXgxPEnZYkGjw==": {
+          "desc": "Label above the map section of the home page",
+          "text": "La carte"
+        }
+      },
+      "filename": "src/features/home-view/concept-section.tsx",
+      "loc": {
+        "start": {
+          "line": 27,
+          "column": 17,
+          "index": 1212
+        },
+        "end": {
+          "line": 27,
+          "column": 88,
+          "index": 1283
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Label above the map section of the home page",
+          "text": "La carte"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "9wfC6pWzkcmLy5lPq41uMw==": {
+          "desc": "Title of the map section of the home page",
+          "text": "La ville, quartier par quartier."
+        }
+      },
+      "filename": "src/features/home-view/concept-section.tsx",
+      "loc": {
+        "start": {
+          "line": 29,
+          "column": 12,
+          "index": 1315
+        },
+        "end": {
+          "line": 31,
+          "column": 18,
+          "index": 1435
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Title of the map section of the home page",
+          "text": "La ville, quartier par quartier."
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "0dukMej1a6AF98+c+G6IQg==": {
+          "desc": "Subline of the home page",
+          "text": "Une carte, tes critères, des données ouvertes — pour explorer les mahalles de Turquie sans score universel."
+        }
+      },
+      "filename": "src/features/home-view/concept-section.tsx",
+      "loc": {
+        "start": {
+          "line": 36,
+          "column": 12,
+          "index": 1555
+        },
+        "end": {
+          "line": 39,
+          "column": 18,
+          "index": 1747
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Subline of the home page",
+          "text": "Une carte, tes critères, des données ouvertes — pour explorer les mahalles de Turquie sans score universel."
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "LtBeWWWjZZOp6ZDALcL3LQ==": {
+          "desc": "Explanation of metrics on the home page",
+          "text": "Choisis une métrique : chaque quartier prend la teinte de sa valeur, avec son unité et sa source."
+        }
+      },
+      "filename": "src/features/home-view/concept-section.tsx",
+      "loc": {
+        "start": {
+          "line": 42,
+          "column": 12,
+          "index": 1811
+        },
+        "end": {
+          "line": 45,
+          "column": 18,
+          "index": 2008
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Explanation of metrics on the home page",
+          "text": "Choisis une métrique : chaque quartier prend la teinte de sa valeur, avec son unité et sa source."
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "mZ9N0UPtJwzgl879X2Y7Ig==": {
+          "desc": "Accessibility label of the metric choice",
+          "text": "Métrique affichée"
+        }
+      },
+      "filename": "src/features/home-view/concept-section.tsx",
+      "loc": {
+        "start": {
+          "line": 53,
+          "column": 22,
+          "index": 2137
+        },
+        "end": {
+          "line": 53,
+          "column": 90,
+          "index": 2205
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Accessibility label of the metric choice",
+          "text": "Métrique affichée"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "sFSVB2wWle263AijwM5cbQ==": {
+          "desc": "Shown when the home page map data cannot be loaded",
+          "text": "La carte des quartiers est indisponible pour le moment."
+        }
+      },
+      "filename": "src/features/home-view/concept-section.tsx",
+      "loc": {
+        "start": {
+          "line": 93,
+          "column": 14,
+          "index": 3647
+        },
+        "end": {
+          "line": 95,
+          "column": 20,
+          "index": 3803
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Shown when the home page map data cannot be loaded",
+          "text": "La carte des quartiers est indisponible pour le moment."
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "e1ge9f7aZ7xkEEwLcFcJwA==": {
+          "desc": "Button reloading the home page map data",
+          "text": "Réessayer"
+        }
+      },
+      "filename": "src/features/home-view/concept-section.tsx",
+      "loc": {
+        "start": {
+          "line": 98,
+          "column": 14,
+          "index": 3891
+        },
+        "end": {
+          "line": 98,
+          "column": 81,
+          "index": 3958
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Button reloading the home page map data",
+          "text": "Réessayer"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "QtlScBfA8EiSjaOZPxVEVw==": {
+          "desc": "Button opening the map view from the home page",
+          "text": "Ouvrir la carte"
+        }
+      },
+      "filename": "src/features/home-view/concept-section.tsx",
+      "loc": {
+        "start": {
+          "line": 110,
+          "column": 8,
+          "index": 4252
+        },
+        "end": {
+          "line": 110,
+          "column": 88,
+          "index": 4332
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Button opening the map view from the home page",
+          "text": "Ouvrir la carte"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
         "hmj++EBiWQmV8NTY2zy/0g==": {
           "desc": "Title of the chat entry card on the home page",
           "text": "Chat"
@@ -1772,22 +2497,225 @@
     },
     {
       "hashToLeaf": {
+        "isOK3HU85VpYUjq2jS9XTg==": {
+          "desc": "Headline of the home page",
+          "text": "Trouve le quartier qui te ressemble."
+        }
+      },
+      "filename": "src/features/home-view/hero-section.tsx",
+      "loc": {
+        "start": {
+          "line": 34,
+          "column": 10,
+          "index": 1391
+        },
+        "end": {
+          "line": 34,
+          "column": 90,
+          "index": 1471
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Headline of the home page",
+          "text": "Trouve le quartier qui te ressemble."
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "6Jcj3bSdJYpLZodU6hcQgQ==": {
+          "desc": "Call to action opening the map view",
+          "text": "Explorer la carte"
+        }
+      },
+      "filename": "src/features/home-view/hero-section.tsx",
+      "loc": {
+        "start": {
+          "line": 40,
+          "column": 10,
+          "index": 1712
+        },
+        "end": {
+          "line": 40,
+          "column": 81,
+          "index": 1783
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Call to action opening the map view",
+          "text": "Explorer la carte"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "asSgaND1ZjZpLhAS8f9PPg==": {
+          "desc": "Data attributions in the home page footer",
+          "text": "Données : © les contributeurs d'OpenStreetMap (ODbL), WorldPop (CC BY 4.0), ESA WorldCover 2021 (CC BY 4.0), TÜİK, İBB Open Data. Fond de carte : OpenFreeMap."
+        }
+      },
+      "filename": "src/features/home-view/home-footer.tsx",
+      "loc": {
+        "start": {
+          "line": 6,
+          "column": 10,
+          "index": 223
+        },
+        "end": {
+          "line": 9,
+          "column": 16,
+          "index": 477
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Data attributions in the home page footer",
+          "text": "Données : © les contributeurs d'OpenStreetMap (ODbL), WorldPop (CC BY 4.0), ESA WorldCover 2021 (CC BY 4.0), TÜİK, İBB Open Data. Fond de carte : OpenFreeMap."
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "p9eGQbQ/26XY6WO9GQoseQ==": {
+          "desc": "Placeholder for the miniature credits, to be completed",
+          "text": "Miniatures : [titres, collections et droits à compléter]"
+        }
+      },
+      "filename": "src/features/home-view/home-footer.tsx",
+      "loc": {
+        "start": {
+          "line": 12,
+          "column": 10,
+          "index": 535
+        },
+        "end": {
+          "line": 14,
+          "column": 16,
+          "index": 688
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Placeholder for the miniature credits, to be completed",
+          "text": "Miniatures : [titres, collections et droits à compléter]"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "5wPEsJbU9GcH6560K/tSvQ==": {
+          "desc": "Title of the chat view, above the input",
+          "text": "Décris le quartier que tu cherches"
+        }
+      },
+      "filename": "src/features/home-view/home-prompt.tsx",
+      "loc": {
+        "start": {
+          "line": 33,
+          "column": 8,
+          "index": 1023
+        },
+        "end": {
+          "line": 33,
+          "column": 100,
+          "index": 1115
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Title of the chat view, above the input",
+          "text": "Décris le quartier que tu cherches"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "KbUJEGx+mAOVwyxXOw8Ggw==": {
+          "desc": "Placeholder of the chat input, with an example search",
+          "text": "Ex. un quartier calme avec des cafés, près du métro"
+        }
+      },
+      "filename": "src/features/home-view/home-prompt.tsx",
+      "loc": {
+        "start": {
+          "line": 44,
+          "column": 23,
+          "index": 1598
+        },
+        "end": {
+          "line": 47,
+          "column": 11,
+          "index": 1750
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Placeholder of the chat input, with an example search",
+          "text": "Ex. un quartier calme avec des cafés, près du métro"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "OFHAMQ0y+zIeBJLKhrGSxQ==": {
+          "desc": "Button sending the description typed on the home page",
+          "text": "Chercher"
+        }
+      },
+      "filename": "src/features/home-view/home-prompt.tsx",
+      "loc": {
+        "start": {
+          "line": 53,
+          "column": 12,
+          "index": 2185
+        },
+        "end": {
+          "line": 53,
+          "column": 92,
+          "index": 2265
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Button sending the description typed on the home page",
+          "text": "Chercher"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
         "KBHUqy+CZ1/3kPlQKHva0g==": {
           "desc": "Alt text of the Ayasofya photo on the home page",
           "text": "Ayasofya encadrée par des fleurs roses, sous un ciel bleu"
         }
       },
-      "filename": "src/features/home-view/home-view.tsx",
+      "filename": "src/features/home-view/neighborhoods-section.tsx",
       "loc": {
         "start": {
-          "line": 16,
+          "line": 19,
           "column": 6,
-          "index": 466
+          "index": 388
         },
         "end": {
-          "line": 19,
+          "line": 22,
           "column": 7,
-          "index": 606
+          "index": 528
         }
       },
       "project": "",
@@ -1806,17 +2734,17 @@
           "text": "Ayasofya"
         }
       },
-      "filename": "src/features/home-view/home-view.tsx",
+      "filename": "src/features/home-view/neighborhoods-section.tsx",
       "loc": {
         "start": {
-          "line": 20,
+          "line": 23,
           "column": 19,
-          "index": 627
+          "index": 549
         },
         "end": {
-          "line": 20,
+          "line": 23,
           "column": 84,
-          "index": 692
+          "index": 614
         }
       },
       "project": "",
@@ -1835,17 +2763,17 @@
           "text": "Le portail du palais de Dolmabahçe ouvre une vue sur le Bosphore"
         }
       },
-      "filename": "src/features/home-view/home-view.tsx",
+      "filename": "src/features/home-view/neighborhoods-section.tsx",
       "loc": {
         "start": {
-          "line": 27,
+          "line": 30,
           "column": 6,
-          "index": 836
+          "index": 758
         },
         "end": {
-          "line": 30,
+          "line": 33,
           "column": 7,
-          "index": 985
+          "index": 907
         }
       },
       "project": "",
@@ -1864,17 +2792,17 @@
           "text": "Dolmabahçe"
         }
       },
-      "filename": "src/features/home-view/home-view.tsx",
+      "filename": "src/features/home-view/neighborhoods-section.tsx",
       "loc": {
         "start": {
-          "line": 31,
+          "line": 34,
           "column": 19,
-          "index": 1006
+          "index": 928
         },
         "end": {
-          "line": 31,
+          "line": 34,
           "column": 88,
-          "index": 1075
+          "index": 997
         }
       },
       "project": "",
@@ -1893,17 +2821,17 @@
           "text": "Panorama du Bosphore et de son pont, depuis les hauteurs"
         }
       },
-      "filename": "src/features/home-view/home-view.tsx",
+      "filename": "src/features/home-view/neighborhoods-section.tsx",
       "loc": {
         "start": {
-          "line": 38,
+          "line": 41,
           "column": 6,
-          "index": 1222
+          "index": 1144
         },
         "end": {
-          "line": 41,
+          "line": 44,
           "column": 7,
-          "index": 1361
+          "index": 1283
         }
       },
       "project": "",
@@ -1922,17 +2850,17 @@
           "text": "Au-dessus du Bosphore"
         }
       },
-      "filename": "src/features/home-view/home-view.tsx",
+      "filename": "src/features/home-view/neighborhoods-section.tsx",
       "loc": {
         "start": {
-          "line": 42,
+          "line": 45,
           "column": 19,
-          "index": 1382
+          "index": 1304
         },
         "end": {
-          "line": 42,
+          "line": 45,
           "column": 97,
-          "index": 1460
+          "index": 1382
         }
       },
       "project": "",
@@ -1946,88 +2874,291 @@
     },
     {
       "hashToLeaf": {
-        "isOK3HU85VpYUjq2jS9XTg==": {
-          "desc": "Headline of the home page",
-          "text": "Trouve le quartier qui te ressemble."
+        "vT82VUfWN2jdNFUsoj/tNw==": {
+          "desc": "Label above the neighbourhood names on the home page",
+          "text": "Les quartiers"
         }
       },
-      "filename": "src/features/home-view/home-view.tsx",
+      "filename": "src/features/home-view/neighborhoods-section.tsx",
       "loc": {
         "start": {
-          "line": 52,
+          "line": 53,
           "column": 8,
-          "index": 1849
+          "index": 1610
         },
         "end": {
-          "line": 52,
-          "column": 88,
-          "index": 1929
+          "line": 53,
+          "column": 92,
+          "index": 1694
         }
       },
       "project": "",
       "jsfbt": {
         "m": [],
         "t": {
-          "desc": "Headline of the home page",
-          "text": "Trouve le quartier qui te ressemble."
+          "desc": "Label above the neighbourhood names on the home page",
+          "text": "Les quartiers"
         }
       }
     },
     {
       "hashToLeaf": {
-        "0dukMej1a6AF98+c+G6IQg==": {
-          "desc": "Subline of the home page",
-          "text": "Une carte, tes critères, des données ouvertes — pour explorer les mahalles de Turquie sans score universel."
+        "sFjxlZhAvQcJustittWUFA==": {
+          "desc": "What OpenStreetMap provides",
+          "text": "Rues, lieux et limites"
         }
       },
-      "filename": "src/features/home-view/home-view.tsx",
+      "filename": "src/features/home-view/sources-section.tsx",
       "loc": {
         "start": {
-          "line": 55,
-          "column": 8,
-          "index": 2039
+          "line": 11,
+          "column": 16,
+          "index": 374
         },
         "end": {
-          "line": 58,
-          "column": 14,
-          "index": 2219
+          "line": 11,
+          "column": 76,
+          "index": 434
         }
       },
       "project": "",
       "jsfbt": {
         "m": [],
         "t": {
-          "desc": "Subline of the home page",
-          "text": "Une carte, tes critères, des données ouvertes — pour explorer les mahalles de Turquie sans score universel."
+          "desc": "What OpenStreetMap provides",
+          "text": "Rues, lieux et limites"
         }
       }
     },
     {
       "hashToLeaf": {
-        "6Jcj3bSdJYpLZodU6hcQgQ==": {
-          "desc": "Call to action opening the map view",
-          "text": "Explorer la carte"
+        "BzmaG90ZgD0aXlQ35Um3EQ==": {
+          "desc": "What OpenFreeMap provides",
+          "text": "Fond de carte"
         }
       },
-      "filename": "src/features/home-view/home-view.tsx",
+      "filename": "src/features/home-view/sources-section.tsx",
       "loc": {
         "start": {
-          "line": 62,
-          "column": 10,
-          "index": 2368
+          "line": 16,
+          "column": 16,
+          "index": 523
         },
         "end": {
-          "line": 62,
-          "column": 81,
-          "index": 2439
+          "line": 16,
+          "column": 65,
+          "index": 572
         }
       },
       "project": "",
       "jsfbt": {
         "m": [],
         "t": {
-          "desc": "Call to action opening the map view",
-          "text": "Explorer la carte"
+          "desc": "What OpenFreeMap provides",
+          "text": "Fond de carte"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "fMJyMBAHk6GFDqSsufFIKg==": {
+          "desc": "What WorldPop provides",
+          "text": "Répartition de la population"
+        }
+      },
+      "filename": "src/features/home-view/sources-section.tsx",
+      "loc": {
+        "start": {
+          "line": 21,
+          "column": 16,
+          "index": 659
+        },
+        "end": {
+          "line": 21,
+          "column": 77,
+          "index": 720
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "What WorldPop provides",
+          "text": "Répartition de la population"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "a/uehUfQKnrsDZCecs8C9g==": {
+          "desc": "What the Turkish statistics office provides",
+          "text": "Population officielle par district"
+        }
+      },
+      "filename": "src/features/home-view/sources-section.tsx",
+      "loc": {
+        "start": {
+          "line": 27,
+          "column": 6,
+          "index": 808
+        },
+        "end": {
+          "line": 27,
+          "column": 94,
+          "index": 896
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "What the Turkish statistics office provides",
+          "text": "Population officielle par district"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "q/wxZEMy3vKnyiE4oka6pA==": {
+          "desc": "What ESA WorldCover provides",
+          "text": "Occupation du sol"
+        }
+      },
+      "filename": "src/features/home-view/sources-section.tsx",
+      "loc": {
+        "start": {
+          "line": 32,
+          "column": 16,
+          "index": 991
+        },
+        "end": {
+          "line": 32,
+          "column": 72,
+          "index": 1047
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "What ESA WorldCover provides",
+          "text": "Occupation du sol"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "qZuojuN3Nokn37Zg6WLTlg==": {
+          "desc": "What the Istanbul open data portal provides",
+          "text": "Transports et bâtiments"
+        }
+      },
+      "filename": "src/features/home-view/sources-section.tsx",
+      "loc": {
+        "start": {
+          "line": 37,
+          "column": 16,
+          "index": 1138
+        },
+        "end": {
+          "line": 37,
+          "column": 93,
+          "index": 1215
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "What the Istanbul open data portal provides",
+          "text": "Transports et bâtiments"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "KPWe9uLHHVVSFNmw5RpehQ==": {
+          "desc": "Label above the data section of the home page",
+          "text": "Les données"
+        }
+      },
+      "filename": "src/features/home-view/sources-section.tsx",
+      "loc": {
+        "start": {
+          "line": 51,
+          "column": 19,
+          "index": 1696
+        },
+        "end": {
+          "line": 51,
+          "column": 94,
+          "index": 1771
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Label above the data section of the home page",
+          "text": "Les données"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "fZJLydEhCd0YQ5FMEr4Hwg==": {
+          "desc": "Title of the data section of the home page",
+          "text": "D'où ça vient."
+        }
+      },
+      "filename": "src/features/home-view/sources-section.tsx",
+      "loc": {
+        "start": {
+          "line": 52,
+          "column": 19,
+          "index": 1792
+        },
+        "end": {
+          "line": 52,
+          "column": 94,
+          "index": 1867
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Title of the data section of the home page",
+          "text": "D'où ça vient."
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "UCz3UMCalR00YYbs+2ZjMA==": {
+          "desc": "Button opening the data view from the home page",
+          "text": "Voir les données"
+        }
+      },
+      "filename": "src/features/home-view/sources-section.tsx",
+      "loc": {
+        "start": {
+          "line": 56,
+          "column": 12,
+          "index": 2068
+        },
+        "end": {
+          "line": 56,
+          "column": 94,
+          "index": 2150
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Button opening the data view from the home page",
+          "text": "Voir les données"
         }
       }
     },
@@ -3665,14 +4796,14 @@
       "filename": "src/features/chat-view/chat-view.tsx",
       "loc": {
         "start": {
-          "line": 26,
+          "line": 27,
           "column": 13,
-          "index": 923
+          "index": 949
         },
         "end": {
-          "line": 26,
+          "line": 27,
           "column": 84,
-          "index": 994
+          "index": 1020
         }
       },
       "project": "",
@@ -3694,14 +4825,14 @@
       "filename": "src/features/chat-view/chat-view.tsx",
       "loc": {
         "start": {
-          "line": 31,
+          "line": 32,
           "column": 13,
-          "index": 1075
+          "index": 1101
         },
         "end": {
-          "line": 31,
+          "line": 32,
           "column": 83,
-          "index": 1145
+          "index": 1171
         }
       },
       "project": "",
@@ -3723,14 +4854,14 @@
       "filename": "src/features/chat-view/chat-view.tsx",
       "loc": {
         "start": {
-          "line": 36,
+          "line": 37,
           "column": 13,
-          "index": 1226
+          "index": 1252
         },
         "end": {
-          "line": 36,
+          "line": 37,
           "column": 79,
-          "index": 1292
+          "index": 1318
         }
       },
       "project": "",
@@ -3752,14 +4883,14 @@
       "filename": "src/features/chat-view/chat-view.tsx",
       "loc": {
         "start": {
-          "line": 50,
+          "line": 58,
           "column": 22,
-          "index": 1651
+          "index": 1752
         },
         "end": {
-          "line": 53,
+          "line": 61,
           "column": 3,
-          "index": 1745
+          "index": 1846
         }
       },
       "project": "",
@@ -3781,14 +4912,14 @@
       "filename": "src/features/chat-view/chat-view.tsx",
       "loc": {
         "start": {
-          "line": 58,
+          "line": 66,
           "column": 8,
-          "index": 1924
+          "index": 2025
         },
         "end": {
-          "line": 58,
+          "line": 66,
           "column": 100,
-          "index": 2016
+          "index": 2117
         }
       },
       "project": "",
@@ -3810,14 +4941,14 @@
       "filename": "src/features/chat-view/chat-view.tsx",
       "loc": {
         "start": {
-          "line": 68,
+          "line": 76,
           "column": 10,
-          "index": 2337
+          "index": 2438
         },
         "end": {
-          "line": 70,
+          "line": 78,
           "column": 16,
-          "index": 2513
+          "index": 2614
         }
       },
       "project": "",
@@ -3839,14 +4970,14 @@
       "filename": "src/features/chat-view/chat-view.tsx",
       "loc": {
         "start": {
-          "line": 85,
+          "line": 93,
           "column": 10,
-          "index": 2928
+          "index": 3029
         },
         "end": {
-          "line": 87,
+          "line": 95,
           "column": 16,
-          "index": 3047
+          "index": 3148
         }
       },
       "project": "",
@@ -3868,14 +4999,14 @@
       "filename": "src/features/chat-view/chat-view.tsx",
       "loc": {
         "start": {
-          "line": 124,
+          "line": 132,
           "column": 18,
-          "index": 4431
+          "index": 4532
         },
         "end": {
-          "line": 124,
+          "line": 132,
           "column": 92,
-          "index": 4505
+          "index": 4606
         }
       },
       "project": "",
@@ -3897,14 +5028,14 @@
       "filename": "src/features/chat-view/chat-view.tsx",
       "loc": {
         "start": {
-          "line": 143,
+          "line": 151,
           "column": 14,
-          "index": 5265
+          "index": 5366
         },
         "end": {
-          "line": 143,
+          "line": 151,
           "column": 97,
-          "index": 5348
+          "index": 5449
         }
       },
       "project": "",
@@ -5898,14 +7029,14 @@
       "filename": "src/app/app-shell.tsx",
       "loc": {
         "start": {
-          "line": 23,
+          "line": 24,
           "column": 13,
-          "index": 754
+          "index": 810
         },
         "end": {
-          "line": 23,
+          "line": 24,
           "column": 62,
-          "index": 803
+          "index": 859
         }
       },
       "project": "",
@@ -5927,14 +7058,14 @@
       "filename": "src/app/app-shell.tsx",
       "loc": {
         "start": {
-          "line": 25,
+          "line": 26,
           "column": 13,
-          "index": 834
+          "index": 890
         },
         "end": {
-          "line": 25,
+          "line": 26,
           "column": 62,
-          "index": 883
+          "index": 939
         }
       },
       "project": "",
@@ -5956,14 +7087,14 @@
       "filename": "src/app/app-shell.tsx",
       "loc": {
         "start": {
-          "line": 27,
+          "line": 28,
           "column": 13,
-          "index": 915
+          "index": 971
         },
         "end": {
-          "line": 27,
+          "line": 28,
           "column": 65,
-          "index": 967
+          "index": 1023
         }
       },
       "project": "",
@@ -5985,14 +7116,14 @@
       "filename": "src/app/app-shell.tsx",
       "loc": {
         "start": {
-          "line": 45,
+          "line": 49,
           "column": 8,
-          "index": 1541
+          "index": 1660
         },
         "end": {
-          "line": 45,
+          "line": 49,
           "column": 72,
-          "index": 1605
+          "index": 1724
         }
       },
       "project": "",
@@ -6014,14 +7145,14 @@
       "filename": "src/app/app-shell.tsx",
       "loc": {
         "start": {
-          "line": 54,
+          "line": 58,
           "column": 12,
-          "index": 2186
+          "index": 2333
         },
         "end": {
-          "line": 54,
+          "line": 58,
           "column": 85,
-          "index": 2259
+          "index": 2406
         }
       },
       "project": "",
@@ -6043,14 +7174,14 @@
       "filename": "src/app/app-shell.tsx",
       "loc": {
         "start": {
-          "line": 57,
+          "line": 61,
           "column": 24,
-          "index": 2319
+          "index": 2466
         },
         "end": {
-          "line": 57,
+          "line": 61,
           "column": 99,
-          "index": 2394
+          "index": 2541
         }
       },
       "project": "",
@@ -6059,6 +7190,64 @@
         "t": {
           "desc": "Accessibility label for the main navigation",
           "text": "Navigation principale"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "xJngpK6bPNNU9+bcNthxjg==": {
+          "desc": "Label of the button switching the home page to light mode",
+          "text": "Passer au mode clair"
+        }
+      },
+      "filename": "src/app/appearance-toggle.tsx",
+      "loc": {
+        "start": {
+          "line": 16,
+          "column": 6,
+          "index": 366
+        },
+        "end": {
+          "line": 16,
+          "column": 94,
+          "index": 454
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Label of the button switching the home page to light mode",
+          "text": "Passer au mode clair"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "NPxeQ96HnMDOYhNb1qoRnw==": {
+          "desc": "Label of the button switching the home page to dark mode",
+          "text": "Passer au mode sombre"
+        }
+      },
+      "filename": "src/app/appearance-toggle.tsx",
+      "loc": {
+        "start": {
+          "line": 17,
+          "column": 6,
+          "index": 461
+        },
+        "end": {
+          "line": 17,
+          "column": 94,
+          "index": 549
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Label of the button switching the home page to dark mode",
+          "text": "Passer au mode sombre"
         }
       }
     },
@@ -6246,14 +7435,14 @@
       "filename": "src/app/routes.tsx",
       "loc": {
         "start": {
-          "line": 122,
+          "line": 142,
           "column": 11,
-          "index": 3805
+          "index": 4301
         },
         "end": {
-          "line": 122,
+          "line": 142,
           "column": 82,
-          "index": 3876
+          "index": 4372
         }
       },
       "project": "",
@@ -6275,14 +7464,14 @@
       "filename": "src/app/routes.tsx",
       "loc": {
         "start": {
-          "line": 303,
+          "line": 323,
           "column": 27,
-          "index": 9752
+          "index": 10248
         },
         "end": {
-          "line": 306,
+          "line": 326,
           "column": 3,
-          "index": 9851
+          "index": 10347
         }
       },
       "project": "",
@@ -6304,14 +7493,14 @@
       "filename": "src/app/routes.tsx",
       "loc": {
         "start": {
-          "line": 308,
+          "line": 328,
           "column": 26,
-          "index": 9880
+          "index": 10376
         },
         "end": {
-          "line": 311,
+          "line": 331,
           "column": 3,
-          "index": 9994
+          "index": 10490
         }
       },
       "project": "",

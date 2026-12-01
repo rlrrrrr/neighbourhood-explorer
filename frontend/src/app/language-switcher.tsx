@@ -21,7 +21,7 @@ export function LanguageSwitcher() {
           <span aria-hidden="true" className="font-mono text-xs">
             {selectedLanguage.toUpperCase()}
           </span>
-          {AVAILABLE_LANGUAGES.get(selectedLanguage)}
+          <span className="max-sm:sr-only">{AVAILABLE_LANGUAGES.get(selectedLanguage)}</span>
         </>
       }
     >

@@ -1,0 +1,83 @@
+/* Identité de la page d'accueil (rebranding). Elle remplace les thèmes de l'application
+   tant que la page d'accueil est affichée ; seul le choix clair ou sombre est conservé. */
+:root:has([data-brand]) {
+  --bg: #f8f4ea;
+  --text: #000831;
+  --text-secondary: #4c4d68;
+  --surface: #fffdf7;
+  --border: #d8cfb8;
+  --highlight: #cbe9e1;
+  --highlight-text: #000831;
+  --action: #202d85;
+  --action-text: #ffffff;
+  --info: #202d85;
+  --panel-bg: rgb(248 244 234 / 0.92);
+  --elevated: 0 1px 2px rgb(0 8 49 / 0.08), 0 12px 28px rgb(0 8 49 / 0.12);
+  --elevated-hover: 0 2px 4px rgb(0 8 49 / 0.1), 0 18px 40px rgb(0 8 49 / 0.16);
+  --prompt-shadow:
+    0 1px 2px rgb(0 8 49 / 0.12), 0 8px 18px -6px rgb(0 8 49 / 0.2),
+    0 32px 56px -16px rgb(0 8 49 / 0.35), 0 70px 90px -40px rgb(0 8 49 / 0.45);
+  --map-land: #f1e9d4;
+  --map-water: #8fcfc6;
+  --map-green: #d5e0bd;
+  --map-road: #b9a67a;
+  --map-road-major: #202d85;
+  --map-road-minor: #5b6390;
+  --map-building: #ddcfae;
+  --map-boundary: #202d85;
+  --map-shadow: #00334a;
+  --map-sea: #dcebe8;
+  --map-seam: #fffdf7;
+  --sky-top: #c9dcec;
+  --sky-horizon: #e9ece6;
+  --ramp-1: #d9e4f2;
+  --ramp-2: #adc2e2;
+  --ramp-3: #7893c8;
+  --ramp-4: #475fa6;
+  --ramp-5: #202d85;
+  --no-data: #b9b2a0;
+  --ornament: #202d85;
+  --ornament-opacity: 0.08;
+  --footer-photo-filter: saturate(1.08);
+}
+
+:root:is([data-theme="fener"], [data-theme="sis"], [data-theme="gece"]):has([data-brand]) {
+  --bg: #0c0807;
+  --text: #e8ddcb;
+  --text-secondary: #b39d96;
+  --surface: #1c1210;
+  --border: #46302a;
+  --highlight: #d4b6bc;
+  --highlight-text: #0c0807;
+  --action: #902831;
+  --action-text: #f7ecdd;
+  --info: #d4b6bc;
+  --panel-bg: rgb(12 8 7 / 0.92);
+  --elevated: 0 1px 2px rgb(0 0 0 / 0.5), 0 12px 28px rgb(0 0 0 / 0.55);
+  --elevated-hover: 0 2px 4px rgb(0 0 0 / 0.55), 0 18px 40px rgb(0 0 0 / 0.65);
+  --prompt-shadow:
+    0 1px 2px rgb(0 0 0 / 0.6), 0 8px 18px -6px rgb(0 0 0 / 0.7),
+    0 32px 56px -16px rgb(0 0 0 / 0.85), 0 70px 90px -40px rgb(0 0 0 / 0.95);
+  --map-land: #3b241e;
+  --map-water: #0a0605;
+  --map-green: #312619;
+  --map-road: #8e4046;
+  --map-road-major: #c0646a;
+  --map-road-minor: #7a463c;
+  --map-building: #503229;
+  --map-boundary: #e6c6cc;
+  --map-shadow: #b8404b;
+  --map-sea: #150e0d;
+  --map-seam: #0c0807;
+  --sky-top: #0c0807;
+  --sky-horizon: #24100f;
+  --ramp-1: #3a231d;
+  --ramp-2: #5c2b27;
+  --ramp-3: #862d34;
+  --ramp-4: #b2575f;
+  --ramp-5: #d4b6bc;
+  --no-data: #5b514d;
+  --ornament: #d4b6bc;
+  --ornament-opacity: 0.1;
+  --footer-photo-filter: brightness(0.5) saturate(0.75) sepia(0.25);
+}
