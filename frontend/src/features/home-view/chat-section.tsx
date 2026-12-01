@@ -98,7 +98,7 @@ export function ChatSection({ onPrompt }: { onPrompt: (text: string) => void }) 
               maxLength={500}
               aria-label={fbs("Ajoute un critère", "Input adding a search criterion")}
               placeholder={fbs("Ajoute un critère", "Input adding a search criterion")}
-              className="min-h-12 min-w-0 flex-1 rounded-full border border-border bg-surface px-5 text-base placeholder:text-text-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action"
+              className="min-h-12 min-w-0 flex-1 rounded-full border border-border bg-surface px-5 text-base placeholder:text-text-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             />
             <Button type="submit" size="lg">
               {fbt("Envoyer", "Button sending a search criterion from the home page")}

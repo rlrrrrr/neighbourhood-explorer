@@ -129,7 +129,7 @@ function MapButton({
       aria-label={label}
       title={label}
       onClick={onClick}
-      className="flex size-11 cursor-pointer items-center justify-center transition-colors duration-200 hover:bg-bg focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-action"
+      className="flex size-11 cursor-pointer items-center justify-center transition-colors duration-200 hover:bg-bg focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-accent"
     >
       {children}
     </button>

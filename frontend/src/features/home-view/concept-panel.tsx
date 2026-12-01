@@ -53,7 +53,7 @@ export function ConceptPanel({
                   "Fermer la fiche du quartier",
                   "Button clearing the selected neighbourhood on the home page",
                 )}
-                className="-m-2 flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full hover:bg-bg focus-visible:outline-2 focus-visible:outline-action"
+                className="-m-2 flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full hover:bg-bg focus-visible:outline-2 focus-visible:outline-accent"
               >
                 <X aria-hidden="true" className="size-4" />
               </button>

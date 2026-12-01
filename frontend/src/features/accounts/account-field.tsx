@@ -37,7 +37,7 @@ export function AccountField({
         value={value}
         aria-describedby={hintId}
         onChange={(event) => onChange(event.target.value)}
-        className="min-h-11 rounded-xl border border-border bg-bg px-3 py-2 text-sm text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action"
+        className="min-h-11 rounded-xl border border-border bg-bg px-3 py-2 text-sm text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
       />
       {hint && (
         <p id={hintId} className="text-xs text-text-secondary">

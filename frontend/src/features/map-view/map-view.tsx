@@ -1,5 +1,4 @@
 import { useLayoutEffect, useState } from "react";
-import { isDarkTheme } from "../../app/theme";
 import { useCity } from "../metrics/use-city";
 import type { Criteria } from "../criteria/criteria";
 import { readChoroplethColors, type ChoroplethColors } from "./choropleth-style";
@@ -68,7 +67,7 @@ export function MapView({
       neighborhoodMetrics={neighborhoodMetrics}
       onReloadNeighborhoodMetrics={reloadNeighborhoodMetrics}
       colors={colors}
-      documentTheme={isDarkTheme(themeName) ? "dark" : "light"}
+      documentTheme={themeName}
     />
   );
 }

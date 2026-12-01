@@ -15,7 +15,7 @@ interface HomeViewProps {
 
 export function HomeView({ onNavigate, onPrompt, onOpenNeighborhood }: HomeViewProps) {
   return (
-    <div className="flex-1 overflow-clip">
+    <div className="home-view flex-1 overflow-clip">
       <HeroSection onPrompt={onPrompt} onOpenMap={() => onNavigate("map")} />
       <ConceptSection onOpenMap={() => onNavigate("map")} onOpenNeighborhood={onOpenNeighborhood} />
       <MiniatureBand name="huntDetail" />

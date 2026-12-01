@@ -1,7 +1,7 @@
 import { useLayoutEffect, useMemo, useState } from "react";
 import { fbs } from "fbtee";
 import { Map, MapGeoJSON, useMap } from "../../components/ui/map";
-import { isDarkTheme, type ThemeName } from "../../app/theme";
+import type { ThemeName } from "../../app/theme";
 import {
   selectFeaturesById,
   type ChoroplethFeatureCollection,
@@ -59,7 +59,7 @@ export function ConceptMap(props: ConceptMapProps) {
   return (
     <Map
       blank
-      theme={isDarkTheme(themeName) ? "dark" : "light"}
+      theme={themeName}
       attributionControl={false}
       cooperativeGestures
       locale={gestureMessages()}

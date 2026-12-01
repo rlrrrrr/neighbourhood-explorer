@@ -76,7 +76,7 @@ export function NeighborhoodMetricsPanel({
                 "Filtrer les métriques",
                 "Placeholder of the field filtering the neighborhood metrics by name",
               )}
-              className="min-h-9 w-full rounded-lg border border-border bg-bg px-2 text-xs text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action"
+              className="min-h-9 w-full rounded-lg border border-border bg-bg px-2 text-xs text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             />
           </label>
           <p role="status" className="mt-1 text-[10px] text-text-secondary">

@@ -120,7 +120,7 @@ export function ChatView({
             key={result.name}
             className={
               index === 0
-                ? "grain rounded-2xl bg-surface p-5 shadow-elevated ring-2 ring-action/60"
+                ? "grain rounded-2xl bg-surface p-5 shadow-elevated ring-2 ring-accent/60"
                 : "grain rounded-2xl bg-surface p-5 shadow-elevated"
             }
           >

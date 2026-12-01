@@ -59,7 +59,7 @@ export function SourcesSection({ onOpenData }: { onOpenData: () => void }) {
                 href={source.url}
                 target="_blank"
                 rel="noreferrer"
-                className="group flex items-center justify-between gap-6 py-5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action"
+                className="group flex items-center justify-between gap-6 py-5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
                 <span
                   dir="ltr"

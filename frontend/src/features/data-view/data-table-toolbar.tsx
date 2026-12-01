@@ -65,7 +65,7 @@ export function DataTableToolbar({
             onChange={(event) =>
               onSortChange(selectedMetricSort({ metricKey: event.target.value, metrics }))
             }
-            className="h-9 w-full appearance-none rounded-lg border border-border bg-surface ps-3 pe-9 text-sm text-text transition-[border-color] duration-[160ms] ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action max-sm:h-11 [&:open]:border-action"
+            className="h-9 w-full appearance-none rounded-lg border border-border bg-surface ps-3 pe-9 text-sm text-text transition-[border-color] duration-[160ms] ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent max-sm:h-11 [&:open]:border-accent"
           >
             <option value="">
               <fbt desc="Alphabetical order option in the data table metric selector">
@@ -130,7 +130,7 @@ function ToolbarToggle({
       aria-pressed={pressed}
       onClick={onToggle}
       className={cn(
-        "inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full px-4 text-sm font-semibold text-text-secondary transition-colors duration-150 ease-out hover:bg-surface/60 hover:text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action sm:min-h-9",
+        "inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full px-4 text-sm font-semibold text-text-secondary transition-colors duration-150 ease-out hover:bg-surface/60 hover:text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:min-h-9",
         pressed && "bg-action/[0.06] text-text ring-1 ring-border/60 ring-inset",
       )}
     >

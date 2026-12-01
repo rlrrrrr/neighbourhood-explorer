@@ -37,15 +37,12 @@ describe("app shell", () => {
     expect(markup).toContain("Carte");
     expect(markup).toContain("Données");
     expect(markup).toContain("Passer au mode sombre");
-    expect(markup).not.toContain("Güneş");
   });
 
-  it("applies the home brand and keeps the app themes on the other views", () => {
-    expect(renderShell("home")).toContain("data-brand");
-
-    const mapMarkup = renderShell("map");
-    expect(mapMarkup).not.toContain("data-brand");
-    expect(mapMarkup).toContain("Moda");
+  it("offers the same light and dark toggle on every view", () => {
+    for (const view of ["home", "map"] as const) {
+      expect(renderShell(view).match(/Passer au mode sombre/g)).toHaveLength(1);
+    }
   });
 
   it("asks for a description in a single field on the home page", () => {

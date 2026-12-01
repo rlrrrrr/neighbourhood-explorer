@@ -32,7 +32,7 @@ export function HomePrompt({ onPrompt }: { onPrompt: (text: string) => void }) {
       <label htmlFor="home-prompt" className="block text-base text-text-secondary sm:text-lg">
         <fbt desc="Title of the chat view, above the input">Décris le quartier que tu cherches</fbt>
       </label>
-      <div className="home-prompt mt-5 flex items-center gap-2 rounded-[2rem] border border-border bg-surface p-2 text-start focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-action">
+      <div className="home-prompt mt-5 flex items-center gap-2 rounded-[2rem] border border-border bg-surface p-2 text-start focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent">
         <textarea
           ref={inputRef}
           id="home-prompt"

@@ -233,7 +233,7 @@ export function MapViewContent({
                     onSelectNeighborhood(Number(event.target.value));
                   }
                 }}
-                className="min-h-11 w-full appearance-none rounded-xl border border-border bg-surface px-3 pe-10 text-sm text-text transition-[border-color] duration-[160ms] ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action motion-reduce:transition-none [&:open]:border-action"
+                className="min-h-11 w-full appearance-none rounded-xl border border-border bg-surface px-3 pe-10 text-sm text-text transition-[border-color] duration-[160ms] ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-reduce:transition-none [&:open]:border-accent"
               >
                 <option value="">
                   <fbt desc="Empty option in the neighborhood picker">Choisir un quartier</fbt>

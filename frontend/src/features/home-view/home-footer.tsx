@@ -66,7 +66,7 @@ export function HomeFooter({ onNavigate }: { onNavigate: (view: EntryView) => vo
             </FooterColumn>
             <FooterColumn title={<fbt desc="Footer column listing credits">Crédits</fbt>}>
               <FooterLink href="https://www.openstreetmap.org/copyright">
-                © OpenStreetMap
+                <bdi dir="ltr">© OpenStreetMap</bdi>
               </FooterLink>
               <FooterLink href="https://openfreemap.org/">OpenFreeMap</FooterLink>
               <li className="inline-flex min-h-9 items-center text-sm opacity-85">
