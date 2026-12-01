@@ -3696,12 +3696,12 @@
         "start": {
           "line": 32,
           "column": 14,
-          "index": 1189
+          "index": 1190
         },
         "end": {
           "line": 32,
           "column": 92,
-          "index": 1267
+          "index": 1268
         }
       },
       "project": "",
@@ -3725,12 +3725,12 @@
         "start": {
           "line": 34,
           "column": 14,
-          "index": 1300
+          "index": 1301
         },
         "end": {
           "line": 34,
           "column": 62,
-          "index": 1348
+          "index": 1349
         }
       },
       "project": "",
@@ -3754,12 +3754,12 @@
         "start": {
           "line": 38,
           "column": 12,
-          "index": 1488
+          "index": 1489
         },
         "end": {
           "line": 38,
           "column": 90,
-          "index": 1566
+          "index": 1567
         }
       },
       "project": "",
@@ -3839,14 +3839,14 @@
       "filename": "src/features/favorites/favorite-widget.tsx",
       "loc": {
         "start": {
-          "line": 44,
+          "line": 45,
           "column": 12,
-          "index": 1291
+          "index": 1494
         },
         "end": {
-          "line": 44,
+          "line": 45,
           "column": 67,
-          "index": 1346
+          "index": 1549
         }
       },
       "project": "",
@@ -3868,14 +3868,14 @@
       "filename": "src/features/favorites/favorite-widget.tsx",
       "loc": {
         "start": {
-          "line": 53,
+          "line": 54,
           "column": 14,
-          "index": 1653
+          "index": 1856
         },
         "end": {
-          "line": 53,
+          "line": 54,
           "column": 95,
-          "index": 1734
+          "index": 1937
         }
       },
       "project": "",
@@ -3897,14 +3897,14 @@
       "filename": "src/features/favorites/favorite-widget.tsx",
       "loc": {
         "start": {
-          "line": 58,
+          "line": 59,
           "column": 14,
-          "index": 1894
+          "index": 2097
         },
         "end": {
-          "line": 60,
+          "line": 61,
           "column": 20,
-          "index": 2059
+          "index": 2262
         }
       },
       "project": "",
@@ -6681,14 +6681,14 @@
       "filename": "src/features/accounts/account-menu.tsx",
       "loc": {
         "start": {
-          "line": 34,
+          "line": 35,
           "column": 8,
-          "index": 869
+          "index": 906
         },
         "end": {
-          "line": 34,
+          "line": 35,
           "column": 75,
-          "index": 936
+          "index": 973
         }
       },
       "project": "",
@@ -6710,14 +6710,14 @@
       "filename": "src/features/accounts/account-menu.tsx",
       "loc": {
         "start": {
-          "line": 42,
+          "line": 43,
           "column": 17,
-          "index": 1033
+          "index": 1070
         },
         "end": {
-          "line": 42,
+          "line": 43,
           "column": 70,
-          "index": 1086
+          "index": 1123
         }
       },
       "project": "",
@@ -6739,14 +6739,14 @@
       "filename": "src/features/accounts/account-menu.tsx",
       "loc": {
         "start": {
-          "line": 58,
+          "line": 64,
           "column": 12,
-          "index": 1551
+          "index": 1711
         },
         "end": {
-          "line": 58,
+          "line": 64,
           "column": 85,
-          "index": 1624
+          "index": 1784
         }
       },
       "project": "",
@@ -6768,14 +6768,14 @@
       "filename": "src/features/accounts/account-menu.tsx",
       "loc": {
         "start": {
-          "line": 70,
+          "line": 76,
           "column": 14,
-          "index": 1932
+          "index": 2092
         },
         "end": {
-          "line": 72,
+          "line": 78,
           "column": 20,
-          "index": 2057
+          "index": 2217
         }
       },
       "project": "",
@@ -6797,14 +6797,14 @@
       "filename": "src/features/accounts/account-menu.tsx",
       "loc": {
         "start": {
-          "line": 86,
+          "line": 92,
           "column": 14,
-          "index": 2384
+          "index": 2544
         },
         "end": {
-          "line": 86,
+          "line": 92,
           "column": 99,
-          "index": 2469
+          "index": 2629
         }
       },
       "project": "",
@@ -6826,14 +6826,14 @@
       "filename": "src/features/accounts/account-menu.tsx",
       "loc": {
         "start": {
-          "line": 88,
+          "line": 94,
           "column": 14,
-          "index": 2502
+          "index": 2662
         },
         "end": {
-          "line": 88,
+          "line": 94,
           "column": 88,
-          "index": 2576
+          "index": 2736
         }
       },
       "project": "",
