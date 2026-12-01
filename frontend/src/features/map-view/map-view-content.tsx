@@ -159,7 +159,13 @@ export function MapViewContent({
             loading={state.status === "loading"}
             className="neighborhood-map h-full w-full"
           >
-            <MapControls position="top-right" showZoom showCompass={false} />
+            {/* En arabe, les onglets passent à droite : le zoom prend le bord opposé. */}
+            <MapControls
+              position="top-right"
+              showZoom
+              showCompass={false}
+              className="rtl:right-auto rtl:left-2"
+            />
             {data !== null && colors !== null ? (
               <ChoroplethLayers
                 collection={data.collection}

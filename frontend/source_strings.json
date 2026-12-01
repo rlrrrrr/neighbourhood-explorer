@@ -881,14 +881,14 @@
       "filename": "src/features/map-view/map-view-content.tsx",
       "loc": {
         "start": {
-          "line": 183,
+          "line": 189,
           "column": 10,
-          "index": 5914
+          "index": 6111
         },
         "end": {
-          "line": 183,
+          "line": 189,
           "column": 76,
-          "index": 5980
+          "index": 6177
         }
       },
       "project": "",
@@ -910,14 +910,14 @@
       "filename": "src/features/map-view/map-view-content.tsx",
       "loc": {
         "start": {
-          "line": 191,
+          "line": 197,
           "column": 10,
-          "index": 6197
+          "index": 6394
         },
         "end": {
-          "line": 191,
+          "line": 197,
           "column": 69,
-          "index": 6256
+          "index": 6453
         }
       },
       "project": "",
@@ -939,14 +939,14 @@
       "filename": "src/features/map-view/map-view-content.tsx",
       "loc": {
         "start": {
-          "line": 214,
+          "line": 220,
           "column": 14,
-          "index": 7131
+          "index": 7328
         },
         "end": {
-          "line": 214,
+          "line": 220,
           "column": 68,
-          "index": 7185
+          "index": 7382
         }
       },
       "project": "",
@@ -968,14 +968,14 @@
       "filename": "src/features/map-view/map-view-content.tsx",
       "loc": {
         "start": {
-          "line": 225,
+          "line": 231,
           "column": 14,
-          "index": 7459
+          "index": 7656
         },
         "end": {
-          "line": 225,
+          "line": 231,
           "column": 89,
-          "index": 7534
+          "index": 7731
         }
       },
       "project": "",
@@ -997,14 +997,14 @@
       "filename": "src/features/map-view/map-view-content.tsx",
       "loc": {
         "start": {
-          "line": 239,
+          "line": 245,
           "column": 18,
-          "index": 8310
+          "index": 8507
         },
         "end": {
-          "line": 239,
+          "line": 245,
           "column": 95,
-          "index": 8387
+          "index": 8584
         }
       },
       "project": "",
@@ -1026,14 +1026,14 @@
       "filename": "src/features/map-view/map-view-content.tsx",
       "loc": {
         "start": {
-          "line": 254,
+          "line": 260,
           "column": 14,
-          "index": 9209
+          "index": 9406
         },
         "end": {
-          "line": 256,
+          "line": 262,
           "column": 20,
-          "index": 9339
+          "index": 9536
         }
       },
       "project": "",
@@ -1055,14 +1055,14 @@
       "filename": "src/features/map-view/map-view-content.tsx",
       "loc": {
         "start": {
-          "line": 272,
+          "line": 278,
           "column": 16,
-          "index": 9952
+          "index": 10149
         },
         "end": {
-          "line": 274,
+          "line": 280,
           "column": 22,
-          "index": 10121
+          "index": 10318
         }
       },
       "project": "",
@@ -1084,14 +1084,14 @@
       "filename": "src/features/map-view/map-view-content.tsx",
       "loc": {
         "start": {
-          "line": 279,
+          "line": 285,
           "column": 16,
-          "index": 10340
+          "index": 10537
         },
         "end": {
-          "line": 281,
+          "line": 287,
           "column": 22,
-          "index": 10466
+          "index": 10663
         }
       },
       "project": "",
@@ -1113,14 +1113,14 @@
       "filename": "src/features/map-view/map-view-content.tsx",
       "loc": {
         "start": {
-          "line": 288,
+          "line": 294,
           "column": 16,
-          "index": 10816
+          "index": 11013
         },
         "end": {
-          "line": 288,
+          "line": 294,
           "column": 90,
-          "index": 10890
+          "index": 11087
         }
       },
       "project": "",
@@ -1142,14 +1142,14 @@
       "filename": "src/features/map-view/map-view-content.tsx",
       "loc": {
         "start": {
-          "line": 292,
+          "line": 298,
           "column": 16,
-          "index": 11014
+          "index": 11211
         },
         "end": {
-          "line": 292,
+          "line": 298,
           "column": 89,
-          "index": 11087
+          "index": 11284
         }
       },
       "project": "",
@@ -1171,14 +1171,14 @@
       "filename": "src/features/map-view/map-view-content.tsx",
       "loc": {
         "start": {
-          "line": 368,
+          "line": 374,
           "column": 12,
-          "index": 14019
+          "index": 14216
         },
         "end": {
-          "line": 368,
+          "line": 374,
           "column": 87,
-          "index": 14094
+          "index": 14291
         }
       },
       "project": "",
@@ -3058,12 +3058,12 @@
         "start": {
           "line": 73,
           "column": 16,
-          "index": 3717
+          "index": 3738
         },
         "end": {
           "line": 75,
           "column": 22,
-          "index": 3850
+          "index": 3871
         }
       },
       "project": "",
@@ -3087,12 +3087,12 @@
         "start": {
           "line": 83,
           "column": 10,
-          "index": 4077
+          "index": 4098
         },
         "end": {
           "line": 86,
           "column": 16,
-          "index": 4331
+          "index": 4352
         }
       },
       "project": "",
@@ -3116,12 +3116,12 @@
         "start": {
           "line": 89,
           "column": 10,
-          "index": 4389
+          "index": 4410
         },
         "end": {
           "line": 91,
           "column": 16,
-          "index": 4542
+          "index": 4563
         }
       },
       "project": "",
