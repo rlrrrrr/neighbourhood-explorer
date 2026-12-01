@@ -11,14 +11,14 @@
       "filename": "src/features/trending-view/trending-page.tsx",
       "loc": {
         "start": {
-          "line": 59,
+          "line": 60,
           "column": 12,
-          "index": 2023
+          "index": 2019
         },
         "end": {
-          "line": 61,
+          "line": 63,
           "column": 18,
-          "index": 2197
+          "index": 2212
         }
       },
       "project": "",
@@ -42,12 +42,12 @@
         "start": {
           "line": 76,
           "column": 12,
-          "index": 2801
+          "index": 2788
         },
         "end": {
           "line": 78,
           "column": 18,
-          "index": 2935
+          "index": 2922
         }
       },
       "project": "",
@@ -69,14 +69,14 @@
       "filename": "src/features/trending-view/trending-page.tsx",
       "loc": {
         "start": {
-          "line": 88,
+          "line": 84,
           "column": 10,
-          "index": 3166
+          "index": 3114
         },
         "end": {
-          "line": 90,
+          "line": 86,
           "column": 16,
-          "index": 3282
+          "index": 3230
         }
       },
       "project": "",
@@ -98,14 +98,14 @@
       "filename": "src/features/trending-view/trending-page.tsx",
       "loc": {
         "start": {
-          "line": 107,
+          "line": 104,
           "column": 8,
-          "index": 3737
+          "index": 3686
         },
         "end": {
-          "line": 107,
+          "line": 104,
           "column": 72,
-          "index": 3801
+          "index": 3750
         }
       },
       "project": "",
@@ -127,14 +127,14 @@
       "filename": "src/features/trending-view/trending-page.tsx",
       "loc": {
         "start": {
-          "line": 110,
+          "line": 107,
           "column": 8,
-          "index": 3889
+          "index": 3838
         },
         "end": {
-          "line": 113,
+          "line": 110,
           "column": 14,
-          "index": 4134
+          "index": 4083
         }
       },
       "project": "",
@@ -156,14 +156,14 @@
       "filename": "src/features/trending-view/trending-page.tsx",
       "loc": {
         "start": {
-          "line": 118,
+          "line": 115,
           "column": 10,
-          "index": 4263
+          "index": 4212
         },
         "end": {
-          "line": 118,
+          "line": 115,
           "column": 90,
-          "index": 4343
+          "index": 4292
         }
       },
       "project": "",
@@ -185,14 +185,14 @@
       "filename": "src/features/trending-view/trending-page.tsx",
       "loc": {
         "start": {
-          "line": 125,
+          "line": 122,
           "column": 12,
-          "index": 4554
+          "index": 4503
         },
         "end": {
-          "line": 127,
+          "line": 124,
           "column": 18,
-          "index": 4691
+          "index": 4640
         }
       },
       "project": "",
@@ -214,14 +214,14 @@
       "filename": "src/features/trending-view/trending-page.tsx",
       "loc": {
         "start": {
-          "line": 135,
+          "line": 132,
           "column": 12,
-          "index": 4887
+          "index": 4836
         },
         "end": {
-          "line": 135,
+          "line": 132,
           "column": 76,
-          "index": 4951
+          "index": 4900
         }
       },
       "project": "",
@@ -243,14 +243,14 @@
       "filename": "src/features/trending-view/trending-page.tsx",
       "loc": {
         "start": {
-          "line": 143,
+          "line": 140,
           "column": 12,
-          "index": 5215
+          "index": 5164
         },
         "end": {
-          "line": 146,
+          "line": 143,
           "column": 18,
-          "index": 5439
+          "index": 5388
         }
       },
       "project": "",
@@ -335,9 +335,9 @@
           "index": 3257
         },
         "end": {
-          "line": 86,
+          "line": 87,
           "column": 22,
-          "index": 3464
+          "index": 3482
         }
       },
       "project": "",
@@ -359,14 +359,14 @@
       "filename": "src/features/reviews/neighborhood-reviews-content.tsx",
       "loc": {
         "start": {
-          "line": 68,
+          "line": 69,
           "column": 22,
-          "index": 1712
+          "index": 1713
         },
         "end": {
-          "line": 68,
+          "line": 69,
           "column": 89,
-          "index": 1779
+          "index": 1780
         }
       },
       "project": "",
@@ -388,14 +388,14 @@
       "filename": "src/features/reviews/neighborhood-reviews-content.tsx",
       "loc": {
         "start": {
-          "line": 80,
+          "line": 81,
           "column": 16,
-          "index": 2322
+          "index": 2323
         },
         "end": {
-          "line": 80,
+          "line": 81,
           "column": 87,
-          "index": 2393
+          "index": 2394
         }
       },
       "project": "",
@@ -417,14 +417,14 @@
       "filename": "src/features/reviews/neighborhood-reviews-content.tsx",
       "loc": {
         "start": {
-          "line": 87,
+          "line": 88,
           "column": 14,
-          "index": 2622
+          "index": 2623
         },
         "end": {
-          "line": 89,
+          "line": 90,
           "column": 20,
-          "index": 2761
+          "index": 2762
         }
       },
       "project": "",
@@ -446,14 +446,14 @@
       "filename": "src/features/reviews/neighborhood-reviews-content.tsx",
       "loc": {
         "start": {
-          "line": 183,
+          "line": 186,
           "column": 8,
-          "index": 6123
+          "index": 6108
         },
         "end": {
-          "line": 183,
-          "column": 106,
-          "index": 6221
+          "line": 189,
+          "column": 9,
+          "index": 6237
         }
       },
       "project": "",
@@ -475,14 +475,14 @@
       "filename": "src/features/reviews/neighborhood-reviews-content.tsx",
       "loc": {
         "start": {
-          "line": 200,
+          "line": 208,
           "column": 8,
-          "index": 6510
+          "index": 6528
         },
         "end": {
-          "line": 200,
-          "column": 104,
-          "index": 6606
+          "line": 211,
+          "column": 9,
+          "index": 6655
         }
       },
       "project": "",
@@ -504,14 +504,14 @@
       "filename": "src/features/reviews/neighborhood-reviews-content.tsx",
       "loc": {
         "start": {
-          "line": 221,
+          "line": 232,
           "column": 16,
-          "index": 7401
+          "index": 7450
         },
         "end": {
-          "line": 223,
+          "line": 234,
           "column": 22,
-          "index": 7555
+          "index": 7604
         }
       },
       "project": "",
@@ -533,14 +533,14 @@
       "filename": "src/features/reviews/neighborhood-reviews-content.tsx",
       "loc": {
         "start": {
-          "line": 233,
+          "line": 244,
           "column": 16,
-          "index": 7880
+          "index": 7929
         },
         "end": {
-          "line": 235,
+          "line": 246,
           "column": 22,
-          "index": 8016
+          "index": 8065
         }
       },
       "project": "",
@@ -562,14 +562,14 @@
       "filename": "src/features/reviews/neighborhood-reviews-content.tsx",
       "loc": {
         "start": {
-          "line": 259,
+          "line": 270,
           "column": 18,
-          "index": 9148
+          "index": 9197
         },
         "end": {
-          "line": 261,
+          "line": 272,
           "column": 24,
-          "index": 9275
+          "index": 9324
         }
       },
       "project": "",
@@ -591,14 +591,14 @@
       "filename": "src/features/reviews/neighborhood-reviews-content.tsx",
       "loc": {
         "start": {
-          "line": 274,
+          "line": 288,
           "column": 16,
-          "index": 9702
+          "index": 9780
         },
         "end": {
-          "line": 274,
+          "line": 288,
           "column": 95,
-          "index": 9781
+          "index": 9859
         }
       },
       "project": "",
@@ -620,14 +620,14 @@
       "filename": "src/features/reviews/neighborhood-reviews-content.tsx",
       "loc": {
         "start": {
-          "line": 276,
+          "line": 290,
           "column": 16,
-          "index": 9818
+          "index": 9896
         },
         "end": {
-          "line": 276,
+          "line": 290,
           "column": 83,
-          "index": 9885
+          "index": 9963
         }
       },
       "project": "",
@@ -649,14 +649,14 @@
       "filename": "src/features/reviews/neighborhood-reviews-content.tsx",
       "loc": {
         "start": {
-          "line": 282,
+          "line": 296,
           "column": 26,
-          "index": 10048
+          "index": 10126
         },
         "end": {
-          "line": 282,
+          "line": 296,
           "column": 62,
-          "index": 10084
+          "index": 10162
         }
       },
       "project": "",
@@ -678,14 +678,14 @@
       "filename": "src/features/reviews/neighborhood-reviews-content.tsx",
       "loc": {
         "start": {
-          "line": 330,
+          "line": 343,
           "column": 25,
-          "index": 11894
+          "index": 11935
         },
         "end": {
-          "line": 333,
+          "line": 346,
           "column": 13,
-          "index": 12033
+          "index": 12074
         }
       },
       "project": "",
@@ -707,14 +707,14 @@
       "filename": "src/features/reviews/neighborhood-reviews-content.tsx",
       "loc": {
         "start": {
-          "line": 343,
+          "line": 356,
           "column": 16,
-          "index": 12587
+          "index": 12628
         },
         "end": {
-          "line": 343,
+          "line": 356,
           "column": 89,
-          "index": 12660
+          "index": 12701
         }
       },
       "project": "",
@@ -736,14 +736,14 @@
       "filename": "src/features/reviews/neighborhood-reviews-content.tsx",
       "loc": {
         "start": {
-          "line": 345,
+          "line": 358,
           "column": 16,
-          "index": 12697
+          "index": 12738
         },
         "end": {
-          "line": 345,
+          "line": 358,
           "column": 76,
-          "index": 12757
+          "index": 12798
         }
       },
       "project": "",
@@ -765,14 +765,14 @@
       "filename": "src/features/reviews/neighborhood-reviews-content.tsx",
       "loc": {
         "start": {
-          "line": 357,
+          "line": 370,
           "column": 10,
-          "index": 13085
+          "index": 13126
         },
         "end": {
-          "line": 359,
+          "line": 372,
           "column": 16,
-          "index": 13242
+          "index": 13283
         }
       },
       "project": "",
@@ -794,14 +794,14 @@
       "filename": "src/features/reviews/neighborhood-reviews-content.tsx",
       "loc": {
         "start": {
-          "line": 361,
+          "line": 374,
           "column": 12,
-          "index": 13356
+          "index": 13397
         },
         "end": {
-          "line": 361,
+          "line": 374,
           "column": 81,
-          "index": 13425
+          "index": 13466
         }
       },
       "project": "",
@@ -823,14 +823,14 @@
       "filename": "src/features/reviews/neighborhood-reviews-content.tsx",
       "loc": {
         "start": {
-          "line": 368,
+          "line": 381,
           "column": 10,
-          "index": 13579
+          "index": 13620
         },
         "end": {
-          "line": 368,
+          "line": 381,
           "column": 85,
-          "index": 13654
+          "index": 13695
         }
       },
       "project": "",
@@ -852,14 +852,14 @@
       "filename": "src/features/reviews/neighborhood-reviews-content.tsx",
       "loc": {
         "start": {
-          "line": 375,
+          "line": 388,
           "column": 12,
-          "index": 13836
+          "index": 13877
         },
         "end": {
-          "line": 377,
+          "line": 390,
           "column": 18,
-          "index": 13966
+          "index": 14007
         }
       },
       "project": "",
@@ -881,14 +881,14 @@
       "filename": "src/features/reviews/neighborhood-reviews-content.tsx",
       "loc": {
         "start": {
-          "line": 385,
+          "line": 398,
           "column": 12,
-          "index": 14161
+          "index": 14202
         },
         "end": {
-          "line": 385,
+          "line": 398,
           "column": 61,
-          "index": 14210
+          "index": 14251
         }
       },
       "project": "",
@@ -910,14 +910,14 @@
       "filename": "src/features/reviews/neighborhood-reviews-content.tsx",
       "loc": {
         "start": {
-          "line": 393,
+          "line": 406,
           "column": 12,
-          "index": 14449
+          "index": 14490
         },
         "end": {
-          "line": 395,
+          "line": 408,
           "column": 18,
-          "index": 14604
+          "index": 14645
         }
       },
       "project": "",
@@ -939,14 +939,14 @@
       "filename": "src/features/reviews/neighborhood-reviews-content.tsx",
       "loc": {
         "start": {
-          "line": 397,
+          "line": 410,
           "column": 12,
-          "index": 14633
+          "index": 14674
         },
         "end": {
-          "line": 399,
+          "line": 412,
           "column": 18,
-          "index": 14766
+          "index": 14807
         }
       },
       "project": "",
@@ -3607,14 +3607,14 @@
       "filename": "src/features/data-view/data-table-columns.tsx",
       "loc": {
         "start": {
-          "line": 115,
+          "line": 116,
           "column": 29,
-          "index": 4032
+          "index": 4033
         },
         "end": {
-          "line": 115,
-          "column": 101,
-          "index": 4104
+          "line": 119,
+          "column": 9,
+          "index": 4136
         }
       },
       "project": "",
@@ -4361,14 +4361,14 @@
       "filename": "src/features/data-view/data-table-view.tsx",
       "loc": {
         "start": {
-          "line": 335,
+          "line": 337,
           "column": 10,
-          "index": 11062
+          "index": 11064
         },
         "end": {
-          "line": 337,
+          "line": 339,
           "column": 16,
-          "index": 11201
+          "index": 11203
         }
       },
       "project": "",
@@ -4390,14 +4390,14 @@
       "filename": "src/features/data-view/data-table-view.tsx",
       "loc": {
         "start": {
-          "line": 364,
+          "line": 366,
           "column": 14,
-          "index": 12140
+          "index": 12142
         },
         "end": {
-          "line": 366,
+          "line": 368,
           "column": 20,
-          "index": 12311
+          "index": 12313
         }
       },
       "project": "",
@@ -4419,14 +4419,14 @@
       "filename": "src/features/data-view/data-table-view.tsx",
       "loc": {
         "start": {
-          "line": 374,
+          "line": 376,
           "column": 18,
-          "index": 12600
+          "index": 12602
         },
         "end": {
-          "line": 374,
+          "line": 376,
           "column": 84,
-          "index": 12666
+          "index": 12668
         }
       },
       "project": "",
@@ -4448,14 +4448,14 @@
       "filename": "src/features/data-view/data-table-view.tsx",
       "loc": {
         "start": {
-          "line": 448,
+          "line": 450,
           "column": 30,
-          "index": 16290
+          "index": 16292
         },
         "end": {
-          "line": 450,
+          "line": 452,
           "column": 36,
-          "index": 16470
+          "index": 16472
         }
       },
       "project": "",
@@ -4477,14 +4477,14 @@
       "filename": "src/features/data-view/data-table-view.tsx",
       "loc": {
         "start": {
-          "line": 460,
+          "line": 462,
           "column": 32,
-          "index": 16994
+          "index": 16996
         },
         "end": {
-          "line": 462,
+          "line": 464,
           "column": 38,
-          "index": 17147
+          "index": 17149
         }
       },
       "project": "",
@@ -4506,14 +4506,14 @@
       "filename": "src/features/data-view/data-table-view.tsx",
       "loc": {
         "start": {
-          "line": 513,
+          "line": 515,
           "column": 30,
-          "index": 19403
+          "index": 19405
         },
         "end": {
-          "line": 515,
+          "line": 517,
           "column": 36,
-          "index": 19589
+          "index": 19591
         }
       },
       "project": "",
@@ -4535,14 +4535,14 @@
       "filename": "src/features/data-view/data-table-view.tsx",
       "loc": {
         "start": {
-          "line": 537,
+          "line": 539,
           "column": 34,
-          "index": 20813
+          "index": 20815
         },
         "end": {
-          "line": 539,
+          "line": 541,
           "column": 40,
-          "index": 20955
+          "index": 20957
         }
       },
       "project": "",
@@ -4564,14 +4564,14 @@
       "filename": "src/features/data-view/data-table-view.tsx",
       "loc": {
         "start": {
-          "line": 616,
+          "line": 618,
           "column": 10,
-          "index": 24460
+          "index": 24462
         },
         "end": {
-          "line": 618,
+          "line": 620,
           "column": 16,
-          "index": 24624
+          "index": 24626
         }
       },
       "project": "",
@@ -4593,14 +4593,14 @@
       "filename": "src/features/data-view/data-table-view.tsx",
       "loc": {
         "start": {
-          "line": 638,
+          "line": 640,
           "column": 22,
-          "index": 25269
+          "index": 25271
         },
         "end": {
-          "line": 638,
+          "line": 640,
           "column": 97,
-          "index": 25344
+          "index": 25346
         }
       },
       "project": "",
@@ -4622,14 +4622,14 @@
       "filename": "src/features/data-view/data-table-view.tsx",
       "loc": {
         "start": {
-          "line": 643,
+          "line": 645,
           "column": 14,
-          "index": 25676
+          "index": 25678
         },
         "end": {
-          "line": 643,
+          "line": 645,
           "column": 95,
-          "index": 25757
+          "index": 25759
         }
       },
       "project": "",
@@ -4651,14 +4651,14 @@
       "filename": "src/features/data-view/data-table-view.tsx",
       "loc": {
         "start": {
-          "line": 647,
+          "line": 649,
           "column": 26,
-          "index": 25850
+          "index": 25852
         },
         "end": {
-          "line": 647,
+          "line": 649,
           "column": 96,
-          "index": 25920
+          "index": 25922
         }
       },
       "project": "",

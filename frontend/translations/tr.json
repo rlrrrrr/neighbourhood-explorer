@@ -2552,6 +2552,457 @@
         }
       ],
       "types": []
+    },
+    "KFso6ZXpT/0XjZL2isEDvA==": {
+      "description": "Latest review date on trending card",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Son yorum: {date}",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "qcwj8HFCCYA8pqT7+fjyfQ==": {
+      "description": "Trending score label",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Puan: {score}",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "rzv5IEDomoKMe6X+xePsbw==": {
+      "description": "Button opening the neighborhood on the map from trending",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Haritada gör",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "PPvK967pR9cp7/3VslmqmA==": {
+      "description": "Title of the trending page",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Öne çıkan mahalleler",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "ybD4WpTXL2mGoDna7LW7ZQ==": {
+      "description": "Subtitle of the trending page explaining that ranking is based on community reviews",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Mahalleler topluluk yorumlarına göre sıralanır. En yüksek puan alanlar başa çıkar.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "p1oAj07+bkoAg8aZxA2Gag==": {
+      "description": "Loading message on the trending page",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Trendler yükleniyor…",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "Hkj3M/NfB3gZ04XzbfA6uA==": {
+      "description": "Error message when trending neighborhoods fail to load",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Trendler yüklenemedi.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "mb2sF2OZM+MYSC/j3hJn+A==": {
+      "description": "Retry loading trending neighborhoods",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Yeniden dene",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "q1Dkk/ocPbLFPa+rfaoxdA==": {
+      "description": "Empty state on trending page when no neighborhood has reviews yet",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Henüz hiçbir mahalle yorum almadı. İlk yorumu bırakmak için haritayı veya verileri aç.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "/bF5wjocuai9JROL8PF54A==": {
+      "description": "Title of the reviews panel on the map",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Yorumlar",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "SiiqPou2CtwDVoccBK4y6A==": {
+      "description": "Close button of the reviews panel",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Yorum panelini kapat",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "QQCETYw9ulp4DZmXiq3TNw==": {
+      "description": "Hint shown in the map reviews panel when no neighborhood is selected",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Yorumları okumak ve yazmak için haritada veya listeden bir mahalle seç.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "xsJzvpfxCJ1ITOqcFdvpbw==": {
+      "description": "Accessible label for removing a review",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Bu yorumu sil",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "jvOrwkLPxV0JIR/RJRDXcg==": {
+      "description": "Badge shown on the current user's own review",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Yorumum",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "YtGEDP0G59jbSP7M2xOV9w==": {
+      "description": "Screen reader rating text",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "5 üzerinden {rating} puan",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "oSu/N6cseVkAAHrzkTwfIA==": {
+      "description": "Validation message when review body is empty",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Göndermeden önce kısa bir yorum yaz.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "JBZ/DqmTgV2g6h7hYGmPjA==": {
+      "description": "Error shown when saving a review fails",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Yorum şu anda kaydedilemedi.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "sgYkULYbiOe7FvSpjnnZNA==": {
+      "description": "Count of reviews for an area",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "{count} yorum",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "L5i//k108b582R+hZ1SB/Q==": {
+      "description": "Label before the active lens metric in the reviews panel",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Lens metriği:",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "n0WO+famo1b4FbU9SIQQkg==": {
+      "description": "Toggle filtering reviews by active lens criteria",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Kriterlere göre filtrele",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "bjEcgjDfkK6eNgmaZUamzg==": {
+      "description": "Heading when editing user's existing review",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Yorumunu düzenle",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "gdg/5R8LmDmnB0TOCRynCg==": {
+      "description": "Heading when posting a new review",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Yorum bırak",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "5W6m/f0Z8pquP8TBiFthmA==": {
+      "description": "Rating out of 5",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "5 üzerinden puan",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "6ImprzBhJP4DttUZiomAbw==": {
+      "description": "Placeholder for review textarea",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Bu mahalleyle ilgili deneyimini paylaş (en fazla 280 karakter)…",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "98ZH4tYm9oKSIt2KWhherg==": {
+      "description": "Submit button updating an existing review",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Güncelle",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "JcIFNf4EWBRlHqkBG4c9VA==": {
+      "description": "Submit button posting a new review",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Yayınla",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "1PRBx9jz/yZrvZ+ZJPYfrw==": {
+      "description": "Prompt for anonymous visitors to sign in before posting a review",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Bu mahalleye yorum yazmak için giriş yap.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "OBx28h1FvrjA3nVecgTsdQ==": {
+      "description": "Sign in link inside the reviews prompt",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Giriş yap",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "04PQVcYFJhS79FvmmgceMg==": {
+      "description": "Loading indicator while reviews load",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Yorumlar yükleniyor…",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "idMWSznYrY47FfNBSbyk9Q==": {
+      "description": "Error shown when reviews fail to load",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Yorumlar şu anda yüklenemedi.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "QcAem0lM14LObcA+AavG0A==": {
+      "description": "Retry loading reviews",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Yeniden dene",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "ilT/R2PRrMdCpmLGc+1iDQ==": {
+      "description": "Empty state when no review matches active lens criteria",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Lens kriterleriyle eşleşen yorum yok.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "g+waUebJbO5heWdAFXV1dQ==": {
+      "description": "Empty state when an area has no reviews yet",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Bu mahalle için henüz yorum yok.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "3bjYZoZb+ZNlJLjle8yHow==": {
+      "description": "Toggle showing the reviews panel",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Yorumlar",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "GlVEuENnWOQf6CVzauM3+w==": {
+      "description": "Button opening the reviews panel from a data row",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Yorumları gör",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "6o/5o+Hu2fgDJBYgMtTMjQ==": {
+      "description": "Accessible title of the data page reviews drawer",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Mahalle yorumları",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "yXrXSvaXiWKsnUe9d0OMBg==": {
+      "description": "Heading of the reviews drawer on the data page",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Mahalle yorumları",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "H3Ja/j5ACy4lO2mSWKKDkw==": {
+      "description": "Close button of the data page reviews drawer",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Yorumları kapat",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "a6c0JCbmapFeHbCFwFUL9A==": {
+      "description": "Navigation label for the trending view",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Trendler",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "Fg5HI5A+K2H0N8jZzMqWrA==": {
+      "description": "Browser tab title of the trending page",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Trendler",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "OIbelKmwy2R7r7cYbZctoQ==": {
+      "description": "Meta description of the trending view",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Topluluk yorumlarına göre en yüksek puan alan mahalleleri keşfet.",
+          "variations": {}
+        }
+      ],
+      "types": []
     }
   }
 }
