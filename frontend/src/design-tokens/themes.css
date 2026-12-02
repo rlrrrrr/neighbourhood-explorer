@@ -43,6 +43,11 @@
   --no-data: #b9b2a0;
   --ornament: #202d85;
   --ornament-opacity: 0.08;
+  --ornament-line: #202d85;
+  --ornament-line-opacity: 0.3;
+  --ornament-hover: #2a8f9a;
+  --ornament-hover-opacity: 0.1;
+  --ornament-hover-line-opacity: 0.55;
   --footer-photo-filter: saturate(1.08);
 }
 
@@ -87,5 +92,10 @@
   --no-data: #5b514d;
   --ornament: #d4b6bc;
   --ornament-opacity: 0.1;
+  --ornament-line: #d4b6bc;
+  --ornament-line-opacity: 0.34;
+  --ornament-hover: #eaa7b4;
+  --ornament-hover-opacity: 0.17;
+  --ornament-hover-line-opacity: 0.72;
   --footer-photo-filter: brightness(0.5) saturate(0.75) sepia(0.25);
 }

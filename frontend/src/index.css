@@ -102,33 +102,67 @@ body::before {
   mask-repeat: no-repeat;
 }
 
-/* Motifs d'ornement, toujours en arrière-plan : le dessin sert de masque. */
+/* Motifs d'ornement, toujours en arrière-plan : le dessin sert de masque. Deux couches :
+   un remplissage très léger et un contour fin (le même dessin, réduit à son bord).
+   Au survol de la section qui le porte, le motif prend une teinte discrète. */
 .motif-ornament {
   position: absolute;
   pointer-events: none;
-  background-color: var(--ornament);
-  opacity: var(--ornament-opacity);
+}
+
+.motif-ornament::before,
+.motif-ornament::after {
+  content: "";
+  position: absolute;
+  inset: 0;
   -webkit-mask-size: contain;
   mask-size: contain;
   -webkit-mask-position: center;
   mask-position: center;
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
+  transition:
+    background-color 500ms ease,
+    opacity 500ms ease;
+}
+
+.motif-ornament::before {
+  -webkit-mask-image: var(--motif-shape);
+  mask-image: var(--motif-shape);
+  background-color: var(--ornament);
+  opacity: var(--ornament-opacity);
+}
+
+.motif-ornament::after {
+  -webkit-mask-image: var(--motif-outline);
+  mask-image: var(--motif-outline);
+  background-color: var(--ornament-line);
+  opacity: var(--ornament-line-opacity);
+}
+
+:hover > .motif-ornament::before {
+  background-color: var(--ornament-hover);
+  opacity: var(--ornament-hover-opacity);
+}
+
+:hover > .motif-ornament::after {
+  background-color: var(--ornament-hover);
+  opacity: var(--ornament-hover-line-opacity);
 }
 
 .motif-carnation {
-  -webkit-mask-image: url("/assets/motifs/carnation.webp");
-  mask-image: url("/assets/motifs/carnation.webp");
+  --motif-shape: url("/assets/motifs/carnation.webp");
+  --motif-outline: url("/assets/motifs/carnation-outline.webp");
 }
 
 .motif-sprig {
-  -webkit-mask-image: url("/assets/motifs/sprig.webp");
-  mask-image: url("/assets/motifs/sprig.webp");
+  --motif-shape: url("/assets/motifs/sprig.webp");
+  --motif-outline: url("/assets/motifs/sprig-outline.webp");
 }
 
 .motif-leaf-curved {
-  -webkit-mask-image: url("/assets/motifs/leaf-curved.webp");
-  mask-image: url("/assets/motifs/leaf-curved.webp");
+  --motif-shape: url("/assets/motifs/leaf-curved.webp");
+  --motif-outline: url("/assets/motifs/leaf-curved-outline.webp");
 }
 
 /* Sur l'accueil, les bordures s'effacent pour laisser la page respirer. */
