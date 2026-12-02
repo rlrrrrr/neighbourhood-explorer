@@ -7,13 +7,16 @@ declare module "react" {
       "img-auto-parallax": DetailedHTMLProps<HTMLAttributes<HTMLElement>, HTMLElement> & {
         src?: string;
         alt?: string;
-        layer?: "image" | "foreground" | "flat" | "background";
-        cutoff?: number;
-        strength?: number;
-        smoothing?: number;
-        "focus-depth"?: number;
+        width?: number | string;
+        height?: number | string;
+        strength?: number | string;
+        smoothing?: number | string;
         idle?: "none" | "sway";
         trigger?: string;
+        "trigger-target"?: "self" | "document" | (string & {});
+        "focus-depth"?: number | string;
+        "focus-blur"?: number | string;
+        "focus-blur-on"?: "always" | "hover";
         disabled?: boolean;
         "cache-depth-map"?: "session" | "indexeddb" | "none";
       };

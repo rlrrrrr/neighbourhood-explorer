@@ -200,8 +200,8 @@ importers:
         specifier: 5.0.0
         version: 5.0.0(react@19.3.1)
       img-auto-parallax:
-        specifier: ^0.2.1
-        version: 0.2.1(supports-color@10.2.2)
+        specifier: 0.3.1
+        version: 0.3.1(supports-color@10.2.2)
       lucide-react:
         specifier: ^1.68.0
         version: 1.68.0(@types/react@19.3.0)(react@19.3.1)
@@ -2251,8 +2251,8 @@ packages:
     resolution: {integrity: sha512-hsBTNUqQTDwkWtcdYI2i06Y/nUBEsNEDJKjWdigLvegy8kDuJAS8uRlpkkcQpyEXL0Z/pjDy5HBmMjRCJ2gq+g==}
     engines: {node: '>= 4'}
 
-  img-auto-parallax@0.2.1:
-    resolution: {integrity: sha512-sKJ04wZNzE5RmApCU+gFU3KXe+DUrmyEexPJWV3+VmP+L4idZFCa3EGy41A1OJrfswv/TfcTWfPZATfLajJGSg==}
+  img-auto-parallax@0.3.1:
+    resolution: {integrity: sha512-CcVjG3gRzk/8pfMcjyrhxPCdiT0BEsgcYqClMc1iHUtuJZrfkqFcjPVOTb2DiAsJcJxrE9lqJh7kDCldLmgrqA==}
     engines: {node: '>=22'}
 
   import-in-the-middle@3.6.0:
@@ -4578,7 +4578,7 @@ snapshots:
 
   ignore@5.3.2: {}
 
-  img-auto-parallax@0.2.1(supports-color@10.2.2):
+  img-auto-parallax@0.3.1(supports-color@10.2.2):
     dependencies:
       onnxruntime-web: 1.31.1
       vgpu: 0.6.0(supports-color@10.2.2)
