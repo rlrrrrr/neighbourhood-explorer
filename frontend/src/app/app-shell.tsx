@@ -4,6 +4,7 @@ import { applyTheme, readCurrentTheme, type ThemeName } from "./theme";
 import { AppearanceToggle } from "./appearance-toggle";
 import { LanguageSwitcher } from "./language-switcher";
 import { Button } from "../components/ui/button";
+import { cn } from "../components/ui/cn";
 import type { ViewName } from "./url-state";
 
 type NavigationView = Exclude<ViewName, "home">;
@@ -38,6 +39,9 @@ export function AppShell({
 }: AppShellProps) {
   const [theme, setTheme] = useState<ThemeName>(readCurrentTheme);
 
+  // Sur l'accueil, la barre flotte sur la photo ; ailleurs elle reste dans le flux.
+  const floating = view === "home";
+
   const changeTheme = (nextTheme: ThemeName) => {
     applyTheme(nextTheme);
     setTheme(nextTheme);
@@ -51,8 +55,13 @@ export function AppShell({
       >
         <fbt desc="Skip link to the main content">Aller au contenu</fbt>
       </a>
-      <header className="grain material-panel sticky top-0 z-10">
-        <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-2 gap-y-2 px-3 py-2 sm:px-8 sm:py-3 lg:grid-cols-[auto_1fr_auto] lg:gap-4">
+      <header
+        className={cn(
+          "pointer-events-none top-0 z-30 px-3 pt-3 sm:px-6",
+          floating ? "fixed inset-x-0" : "sticky pb-3",
+        )}
+      >
+        <div className="grain material-panel pointer-events-auto mx-auto grid max-w-[76rem] grid-cols-[auto_minmax(0,1fr)] items-center gap-x-2 gap-y-2 rounded-[1.75rem] border border-(--border-soft) px-3 py-2 shadow-elevated sm:px-5 lg:grid-cols-[auto_1fr_auto] lg:gap-4">
           <button
             type="button"
             className="col-start-1 row-start-1 flex min-h-11 cursor-pointer items-center text-start text-sm leading-tight font-extrabold tracking-tight max-sm:w-min focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:min-h-9"
@@ -62,7 +71,7 @@ export function AppShell({
           </button>
           <nav
             aria-label={fbs("Navigation principale", "Accessibility label for the main navigation")}
-            className="col-span-2 col-start-1 row-start-2 flex justify-center gap-1 lg:col-span-1 lg:col-start-2 lg:row-start-1"
+            className="nav-pill col-span-2 col-start-1 row-start-2 flex justify-center gap-1 justify-self-center rounded-full p-1 lg:col-span-1 lg:col-start-2 lg:row-start-1"
           >
             {NAV_VIEWS.map((navigationView) => (
               <Button
