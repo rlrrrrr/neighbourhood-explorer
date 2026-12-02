@@ -134,7 +134,11 @@ body::before {
 .motif-ornament::after {
   -webkit-mask-image: var(--motif-outline);
   mask-image: var(--motif-outline);
-  background-color: color-mix(in srgb, var(--ornament-line) var(--ornament-line-strength), transparent);
+  background-color: color-mix(
+    in srgb,
+    var(--ornament-line) var(--ornament-line-strength),
+    transparent
+  );
   background-image:
     radial-gradient(
       9rem circle at var(--spec-x, -50%) var(--spec-y, -50%),
