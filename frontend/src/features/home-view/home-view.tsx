@@ -6,6 +6,7 @@ import { HomeFooter } from "./home-footer";
 import { MiniatureBand } from "./miniature-band";
 import { NeighborhoodsSection } from "./neighborhoods-section";
 import { SourcesSection } from "./sources-section";
+import { useSpecularHighlight } from "./use-specular-highlight";
 
 interface HomeViewProps {
   onNavigate: (view: EntryView) => void;
@@ -14,6 +15,8 @@ interface HomeViewProps {
 }
 
 export function HomeView({ onNavigate, onPrompt, onOpenNeighborhood }: HomeViewProps) {
+  useSpecularHighlight();
+
   return (
     <div className="home-view flex-1 overflow-clip">
       <HeroSection onPrompt={onPrompt} onOpenMap={() => onNavigate("map")} />

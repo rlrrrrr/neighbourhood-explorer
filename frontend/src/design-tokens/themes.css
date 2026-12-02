@@ -44,10 +44,8 @@
   --ornament: #202d85;
   --ornament-opacity: 0.08;
   --ornament-line: #202d85;
-  --ornament-line-opacity: 0.3;
-  --ornament-hover: #2a8f9a;
-  --ornament-hover-opacity: 0.1;
-  --ornament-hover-line-opacity: 0.55;
+  --ornament-line-strength: 34%;
+  --ornament-shine: #6f86ea;
   --footer-photo-filter: saturate(1.08);
 }
 
@@ -93,9 +91,7 @@
   --ornament: #d4b6bc;
   --ornament-opacity: 0.1;
   --ornament-line: #d4b6bc;
-  --ornament-line-opacity: 0.34;
-  --ornament-hover: #eaa7b4;
-  --ornament-hover-opacity: 0.17;
-  --ornament-hover-line-opacity: 0.72;
+  --ornament-line-strength: 38%;
+  --ornament-shine: #fff1f4;
   --footer-photo-filter: brightness(0.5) saturate(0.75) sepia(0.25);
 }

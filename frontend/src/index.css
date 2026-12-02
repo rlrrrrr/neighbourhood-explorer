@@ -103,8 +103,9 @@ body::before {
 }
 
 /* Motifs d'ornement, toujours en arrière-plan : le dessin sert de masque. Deux couches :
-   un remplissage très léger et un contour fin (le même dessin, réduit à son bord).
-   Au survol de la section qui le porte, le motif prend une teinte discrète. */
+   le remplissage très léger, à la couleur d'origine du motif, et un trait fin (le même dessin,
+   réduit à son bord) sur lequel passe un reflet spéculaire. Le reflet suit le pointeur
+   (--spec-x et --spec-y, posés par use-specular-highlight) et glisse doucement au repos. */
 .motif-ornament {
   position: absolute;
   pointer-events: none;
@@ -121,9 +122,6 @@ body::before {
   mask-position: center;
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
-  transition:
-    background-color 500ms ease,
-    opacity 500ms ease;
 }
 
 .motif-ornament::before {
@@ -136,18 +134,47 @@ body::before {
 .motif-ornament::after {
   -webkit-mask-image: var(--motif-outline);
   mask-image: var(--motif-outline);
-  background-color: var(--ornament-line);
-  opacity: var(--ornament-line-opacity);
+  background-color: color-mix(in srgb, var(--ornament-line) var(--ornament-line-strength), transparent);
+  background-image:
+    radial-gradient(
+      9rem circle at var(--spec-x, -50%) var(--spec-y, -50%),
+      var(--ornament-shine),
+      transparent 70%
+    ),
+    linear-gradient(
+      115deg,
+      transparent 42%,
+      color-mix(in srgb, var(--ornament-shine) 85%, transparent) 50%,
+      transparent 58%
+    );
+  background-size:
+    100% 100%,
+    300% 100%;
+  background-position:
+    0 0,
+    150% 0;
+  background-repeat: no-repeat;
+  animation: motif-glint 9s ease-in-out infinite;
 }
 
-:hover > .motif-ornament::before {
-  background-color: var(--ornament-hover);
-  opacity: var(--ornament-hover-opacity);
+@keyframes motif-glint {
+  0%,
+  55% {
+    background-position:
+      0 0,
+      150% 0;
+  }
+  100% {
+    background-position:
+      0 0,
+      -50% 0;
+  }
 }
 
-:hover > .motif-ornament::after {
-  background-color: var(--ornament-hover);
-  opacity: var(--ornament-hover-line-opacity);
+@media (prefers-reduced-motion: reduce) {
+  .motif-ornament::after {
+    animation: none;
+  }
 }
 
 .motif-carnation {
