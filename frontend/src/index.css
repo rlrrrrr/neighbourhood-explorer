@@ -136,6 +136,23 @@ body::before {
   --border: var(--border-soft);
 }
 
+/* La photo du hero est la même en clair et en sombre : le texte posé sur son ciel garde
+   donc les mêmes couleurs dans les deux thèmes. */
+.home-hero-ink {
+  color: #000831;
+  text-shadow: 0 1px 18px rgb(255 255 255 / 0.6);
+}
+
+.home-hero-ink-secondary {
+  color: #2f3150;
+  text-shadow: 0 1px 12px rgb(255 255 255 / 0.7);
+}
+
+/* La photo se fond dans le fond de la page, en clair comme en sombre. */
+.home-hero-fade {
+  background-image: linear-gradient(to bottom, transparent, var(--bg));
+}
+
 /* Le ciel derrière la carte inclinée : doux en haut, il rejoint le fond au pied de la page. */
 .home-sky {
   background-image: linear-gradient(
