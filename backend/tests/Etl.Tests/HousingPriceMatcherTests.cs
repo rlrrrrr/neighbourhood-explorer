@@ -1,5 +1,5 @@
+using NeighbourhoodExplorer.Etl.Aliases;
 using NeighbourhoodExplorer.Etl.Housing;
-using NeighbourhoodExplorer.Etl.Ibb;
 
 namespace NeighbourhoodExplorer.Etl.Tests;
 
@@ -23,8 +23,8 @@ public class HousingPriceMatcherTests
     public void Matches_a_known_alias_and_records_it()
     {
         var targets = Targets();
-        var aliases = IbbNeighborhoodAliasTable.From(
-            [new IbbNeighborhoodAlias("kadikoy", "piripasa", "piri pasa")]);
+        var aliases = NeighborhoodAliasTable.From(
+            [new NeighborhoodAlias("kadikoy", "piripasa", "piri pasa")]);
         var rows = new[] { Row("Kadıköy", "Piripaşa", 4000) };
 
         var result = HousingPriceMatcher.Match(rows, targets, aliases);
@@ -92,5 +92,5 @@ public class HousingPriceMatcherTests
         new(4, "baska ilce", "moda", "Başka İlçe Mahallesi"),
     ];
 
-    private static IbbNeighborhoodAliasTable NoAliases() => IbbNeighborhoodAliasTable.From([]);
+    private static NeighborhoodAliasTable NoAliases() => NeighborhoodAliasTable.From([]);
 }

@@ -1,4 +1,5 @@
 using System.Globalization;
+using NeighbourhoodExplorer.Etl.Aliases;
 using NeighbourhoodExplorer.Etl.Data;
 using NeighbourhoodExplorer.Etl.Database;
 using NeighbourhoodExplorer.Etl.Housing;
@@ -14,7 +15,7 @@ public sealed class HousingPricePipeline(
     NpgsqlDataSource dataSource,
     IEtlConsole console,
     TimeProvider timeProvider,
-    IbbNeighborhoodAliasTable aliases) : IEtlPipeline
+    NeighborhoodAliasTable aliases) : IEtlPipeline
 {
     public PipelineId Id => PipelineId.EndeksaHousingPrices;
 
@@ -53,7 +54,7 @@ public sealed class HousingPricePipeline(
             cancellationToken);
         RequireCount(file.RowCount, expectedRows, "lignes");
         RequireCount(
-            file.Rows.Select(row => IbbNameNormalizer.NormalizeDistrict(row.District)).Distinct().Count(),
+            file.Rows.Select(row => NeighborhoodNameNormalizer.NormalizeDistrict(row.District)).Distinct().Count(),
             expectedDistricts,
             "ilçe");
 
@@ -127,7 +128,7 @@ public sealed class HousingPricePipeline(
             observedAt,
             computedAt,
             file.RowCount,
-            file.Rows.Select(row => IbbNameNormalizer.NormalizeDistrict(row.District)).Distinct().Count(),
+            file.Rows.Select(row => NeighborhoodNameNormalizer.NormalizeDistrict(row.District)).Distinct().Count(),
             targets.Count,
             expectedRows,
             expectedDistricts,
@@ -205,8 +206,8 @@ public sealed class HousingPricePipeline(
             var neighborhood = reader.GetString(2);
             targets.Add(new HousingPriceTarget(
                 reader.GetInt64(0),
-                IbbNameNormalizer.NormalizeDistrict(district),
-                IbbNameNormalizer.NormalizeNeighborhood(neighborhood),
+                NeighborhoodNameNormalizer.NormalizeDistrict(district),
+                NeighborhoodNameNormalizer.NormalizeNeighborhood(neighborhood),
                 neighborhood));
         }
 

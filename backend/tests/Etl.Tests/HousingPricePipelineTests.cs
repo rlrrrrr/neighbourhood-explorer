@@ -1,6 +1,6 @@
+using NeighbourhoodExplorer.Etl.Aliases;
 using NeighbourhoodExplorer.Etl.Database;
 using NeighbourhoodExplorer.Etl.Housing;
-using NeighbourhoodExplorer.Etl.Ibb;
 using NeighbourhoodExplorer.Etl.Infrastructure;
 using NeighbourhoodExplorer.Etl.Manifests;
 using NeighbourhoodExplorer.Etl.Pipelines;
@@ -57,7 +57,7 @@ public sealed class HousingPricePipelineTests : IAsyncLifetime
             dataSource,
             new TextWriterEtlConsole(TextWriter.Null),
             TimeProvider.System,
-            IbbNeighborhoodAliasTable.From([]));
+            NeighborhoodAliasTable.From([]));
         var outcome = await pipeline.RunAsync(
             new EtlPipelineRequest(Manifest(), dataDirectory, null),
             CancellationToken.None);

@@ -1,3 +1,4 @@
+using NeighbourhoodExplorer.Etl.Aliases;
 using NeighbourhoodExplorer.Etl.Ibb;
 
 namespace NeighbourhoodExplorer.Etl.Housing;
@@ -34,7 +35,7 @@ public static class HousingPriceMatcher
     public static HousingPriceMatchResult Match(
         IReadOnlyList<HousingPriceRow> rows,
         IReadOnlyList<HousingPriceTarget> targets,
-        IbbNeighborhoodAliasTable aliases)
+        NeighborhoodAliasTable aliases)
     {
         var byKey = new Dictionary<(string District, string Neighborhood), HousingPriceTarget>();
         foreach (var target in targets.OrderBy(target => target.AdminAreaId))
@@ -52,8 +53,8 @@ public static class HousingPriceMatcher
 
         foreach (var row in rows)
         {
-            var district = IbbNameNormalizer.NormalizeDistrict(row.District);
-            var neighborhood = IbbNameNormalizer.NormalizeNeighborhood(row.Neighborhood);
+            var district = NeighborhoodNameNormalizer.NormalizeDistrict(row.District);
+            var neighborhood = NeighborhoodNameNormalizer.NormalizeNeighborhood(row.Neighborhood);
             var key = (district, neighborhood);
             HousingPriceTarget? target = null;
             string? method = null;
