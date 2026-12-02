@@ -42,7 +42,11 @@ export function HeroParallax() {
     src: ARCH_IMAGE,
     alt: "",
     cutoff: 0.55,
-    strength: 0.035,
+    // Décalage maximal entre les deux plans : assez petit pour que la zone de l'arche
+    // reconstituée derrière elle ne se voie pas, assez grand pour sentir la profondeur.
+    strength: 0.012,
+    smoothing: 420,
+    "focus-depth": 0.55,
     idle: reducedMotion ? ("none" as const) : ("sway" as const),
     trigger: "page-hover gyro",
     disabled: reducedMotion,

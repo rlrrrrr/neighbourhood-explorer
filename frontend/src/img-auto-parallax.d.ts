@@ -10,6 +10,8 @@ declare module "react" {
         layer?: "image" | "foreground" | "flat" | "background";
         cutoff?: number;
         strength?: number;
+        smoothing?: number;
+        "focus-depth"?: number;
         idle?: "none" | "sway";
         trigger?: string;
         disabled?: boolean;
