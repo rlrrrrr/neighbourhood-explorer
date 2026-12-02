@@ -64,9 +64,6 @@ export function AppShell({
 }: AppShellProps) {
   const [theme, setTheme] = useState<ThemeName>(readCurrentTheme);
 
-  // Sur l'accueil, la barre se fond dans la photo : pas de filet, un dégradé.
-  const immersive = view === "home";
-
   const changeTheme = (nextTheme: ThemeName) => {
     applyTheme(nextTheme);
     setTheme(nextTheme);
@@ -80,14 +77,7 @@ export function AppShell({
       >
         <fbt desc="Skip link to the main content">Aller au contenu</fbt>
       </a>
-      <header
-        className={cn(
-          "grain material-panel top-0 z-30",
-          immersive
-            ? "header-immersive fixed inset-x-0 pb-7"
-            : "sticky shadow-[0_1px_0_var(--border-soft)]",
-        )}
-      >
+      <header className="grain material-panel sticky top-0 z-30 shadow-[0_1px_0_var(--border-soft)]">
         <div className="mx-auto grid max-w-[76rem] grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 px-3 sm:px-6 lg:grid-cols-[auto_1fr_auto] lg:gap-x-6">
           <button
             type="button"

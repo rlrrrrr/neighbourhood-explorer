@@ -360,12 +360,6 @@ body::before {
   --nav-active: color-mix(in srgb, var(--text) 8%, transparent);
 }
 
-/* Barre de l'accueil : la matière s'efface vers le bas, la photo reprend sans séparation. */
-.header-immersive {
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%);
-}
-
 /* Matière flottante : fond translucide et flou séparent la surface, sans trait dur. */
 .material-panel {
   background-color: color-mix(in srgb, var(--panel-bg) 88%, transparent);
