@@ -27,8 +27,8 @@ function usePrefersReducedMotion() {
 
 /**
  * Fond du hero : une même photo posée deux fois, avec une profondeur estimée sur l'appareil.
- * Le plan lointain (ville, détroit, ciel) est derrière le texte, l'arche est devant et bouge
- * davantage. Sans WebGPU, ou si le modèle ne se charge pas, la photo reste fixe.
+ * Le plan lointain (ville, détroit, ciel) est derrière le texte et bouge ; l'arche est devant
+ * et reste fixe. Sans WebGPU, ou si le modèle ne se charge pas, la photo reste fixe.
  * L'image est décorative et identique en clair et en sombre.
  */
 export function HeroParallax() {
@@ -42,25 +42,35 @@ export function HeroParallax() {
     src: ARCH_IMAGE,
     alt: "",
     cutoff: 0.55,
-    // Décalage maximal entre les deux plans : assez petit pour que la zone de l'arche
-    // reconstituée derrière elle ne se voie pas, assez grand pour sentir la profondeur.
-    strength: 0.012,
-    smoothing: 420,
-    "focus-depth": 0.55,
-    idle: reducedMotion ? ("none" as const) : ("sway" as const),
-    trigger: "page-hover gyro",
-    disabled: reducedMotion,
     "cache-depth-map": "indexeddb" as const,
     className: "absolute inset-0 block size-full object-cover object-[50%_62%]",
   };
 
   return (
     <>
+      {/* Seul le fond (ville, détroit, ciel) bouge. Le plan de netteté est calé sur l'arche,
+          donc tout le décalage va au fond et reste faible. */}
       <div aria-hidden="true" className="absolute inset-0 z-0">
-        <img-auto-parallax {...shared} layer="background" />
+        <img-auto-parallax
+          {...shared}
+          layer="background"
+          strength={0.014}
+          smoothing={420}
+          focus-depth={1}
+          idle={reducedMotion ? "none" : "sway"}
+          trigger="page-hover gyro"
+          disabled={reducedMotion}
+        />
       </div>
+      {/* L'arche reste immobile : sans décalage, sa découpe ne peut pas se dédoubler. */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-20">
-        <img-auto-parallax {...shared} layer="foreground" />
+        <img-auto-parallax
+          {...shared}
+          layer="foreground"
+          strength={0}
+          idle="none"
+          trigger="manual"
+        />
       </div>
       <div
         aria-hidden="true"
