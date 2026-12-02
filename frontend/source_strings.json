@@ -119,6 +119,35 @@
     },
     {
       "hashToLeaf": {
+        "H54pyCIMLveItjYmC+A0nQ==": {
+          "desc": "Unit of sale price per square metre in US dollars",
+          "text": "USD/m²"
+        }
+      },
+      "filename": "src/features/metrics/metric-presentation.ts",
+      "loc": {
+        "start": {
+          "line": 9,
+          "column": 18,
+          "index": 372
+        },
+        "end": {
+          "line": 9,
+          "column": 84,
+          "index": 438
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Unit of sale price per square metre in US dollars",
+          "text": "USD/m²"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
         "9AlhLd3XmlzsdpTPRDOiJA==": {
           "desc": "Metric category: shops, cafés, culture and nightlife",
           "text": "Vie locale"
@@ -127,14 +156,14 @@
       "filename": "src/features/metrics/metric-presentation.ts",
       "loc": {
         "start": {
-          "line": 12,
+          "line": 13,
           "column": 19,
-          "index": 454
+          "index": 540
         },
         "end": {
-          "line": 12,
+          "line": 13,
           "column": 92,
-          "index": 527
+          "index": 613
         }
       },
       "project": "",
@@ -156,14 +185,14 @@
       "filename": "src/features/metrics/metric-presentation.ts",
       "loc": {
         "start": {
-          "line": 13,
+          "line": 14,
           "column": 19,
-          "index": 548
+          "index": 634
         },
         "end": {
-          "line": 13,
+          "line": 14,
           "column": 77,
-          "index": 606
+          "index": 692
         }
       },
       "project": "",
@@ -185,14 +214,14 @@
       "filename": "src/features/metrics/metric-presentation.ts",
       "loc": {
         "start": {
-          "line": 14,
+          "line": 15,
           "column": 21,
-          "index": 629
+          "index": 715
         },
         "end": {
-          "line": 14,
+          "line": 15,
           "column": 86,
-          "index": 694
+          "index": 780
         }
       },
       "project": "",
@@ -214,14 +243,14 @@
       "filename": "src/features/metrics/metric-presentation.ts",
       "loc": {
         "start": {
-          "line": 15,
+          "line": 16,
           "column": 16,
-          "index": 712
+          "index": 798
         },
         "end": {
-          "line": 15,
+          "line": 16,
           "column": 59,
-          "index": 755
+          "index": 841
         }
       },
       "project": "",
@@ -243,14 +272,14 @@
       "filename": "src/features/metrics/metric-presentation.ts",
       "loc": {
         "start": {
-          "line": 16,
+          "line": 17,
           "column": 15,
-          "index": 772
+          "index": 858
         },
         "end": {
-          "line": 16,
+          "line": 17,
           "column": 79,
-          "index": 836
+          "index": 922
         }
       },
       "project": "",
@@ -272,14 +301,14 @@
       "filename": "src/features/metrics/metric-presentation.ts",
       "loc": {
         "start": {
-          "line": 17,
+          "line": 18,
           "column": 16,
-          "index": 854
+          "index": 940
         },
         "end": {
-          "line": 17,
+          "line": 18,
           "column": 64,
-          "index": 902
+          "index": 988
         }
       },
       "project": "",
@@ -301,14 +330,14 @@
       "filename": "src/features/metrics/metric-presentation.ts",
       "loc": {
         "start": {
-          "line": 18,
+          "line": 19,
           "column": 18,
-          "index": 922
+          "index": 1008
         },
         "end": {
-          "line": 18,
+          "line": 19,
           "column": 79,
-          "index": 983
+          "index": 1069
         }
       },
       "project": "",
@@ -322,6 +351,35 @@
     },
     {
       "hashToLeaf": {
+        "Sh7Or0Aoe6wE6KnSTvNh/w==": {
+          "desc": "Metric category: housing and prices",
+          "text": "Logement"
+        }
+      },
+      "filename": "src/features/metrics/metric-presentation.ts",
+      "loc": {
+        "start": {
+          "line": 20,
+          "column": 17,
+          "index": 1088
+        },
+        "end": {
+          "line": 20,
+          "column": 71,
+          "index": 1142
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Metric category: housing and prices",
+          "text": "Logement"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
         "zpNqc/6xR9dNVY7rewwUVg==": {
           "desc": "Quality label for a value inherited from the district",
           "text": "Valeur du district"
@@ -330,14 +388,14 @@
       "filename": "src/features/metrics/metric-presentation.ts",
       "loc": {
         "start": {
-          "line": 64,
+          "line": 66,
           "column": 13,
-          "index": 2225
+          "index": 2384
         },
         "end": {
-          "line": 64,
+          "line": 66,
           "column": 95,
-          "index": 2307
+          "index": 2466
         }
       },
       "project": "",
@@ -359,14 +417,14 @@
       "filename": "src/features/metrics/metric-presentation.ts",
       "loc": {
         "start": {
-          "line": 66,
+          "line": 68,
           "column": 13,
-          "index": 2344
+          "index": 2503
         },
         "end": {
-          "line": 66,
+          "line": 68,
           "column": 70,
-          "index": 2401
+          "index": 2560
         }
       },
       "project": "",
@@ -388,14 +446,14 @@
       "filename": "src/features/metrics/metric-presentation.ts",
       "loc": {
         "start": {
-          "line": 68,
+          "line": 70,
           "column": 13,
-          "index": 2434
+          "index": 2593
         },
         "end": {
-          "line": 68,
+          "line": 70,
           "column": 70,
-          "index": 2491
+          "index": 2650
         }
       },
       "project": "",
@@ -417,14 +475,14 @@
       "filename": "src/features/metrics/metric-presentation.ts",
       "loc": {
         "start": {
-          "line": 70,
+          "line": 72,
           "column": 13,
-          "index": 2531
+          "index": 2690
         },
         "end": {
-          "line": 70,
+          "line": 72,
           "column": 84,
-          "index": 2602
+          "index": 2761
         }
       },
       "project": "",
@@ -446,14 +504,14 @@
       "filename": "src/features/metrics/metric-presentation.ts",
       "loc": {
         "start": {
-          "line": 72,
+          "line": 74,
           "column": 13,
-          "index": 2632
+          "index": 2791
         },
         "end": {
-          "line": 72,
+          "line": 74,
           "column": 65,
-          "index": 2684
+          "index": 2843
         }
       },
       "project": "",
@@ -475,14 +533,14 @@
       "filename": "src/features/map-view/lens-panel.tsx",
       "loc": {
         "start": {
-          "line": 149,
+          "line": 206,
           "column": 16,
-          "index": 4481
+          "index": 5969
         },
         "end": {
-          "line": 149,
+          "line": 206,
           "column": 72,
-          "index": 4537
+          "index": 6025
         }
       },
       "project": "",
@@ -504,14 +562,14 @@
       "filename": "src/features/map-view/lens-panel.tsx",
       "loc": {
         "start": {
-          "line": 150,
+          "line": 207,
           "column": 21,
-          "index": 4560
+          "index": 6048
         },
         "end": {
-          "line": 150,
+          "line": 207,
           "column": 94,
-          "index": 4633
+          "index": 6121
         }
       },
       "project": "",
@@ -533,14 +591,14 @@
       "filename": "src/features/map-view/lens-panel.tsx",
       "loc": {
         "start": {
-          "line": 186,
+          "line": 243,
           "column": 16,
-          "index": 6265
+          "index": 7753
         },
         "end": {
-          "line": 186,
+          "line": 243,
           "column": 81,
-          "index": 6330
+          "index": 7818
         }
       },
       "project": "",
@@ -562,14 +620,14 @@
       "filename": "src/features/map-view/lens-panel.tsx",
       "loc": {
         "start": {
-          "line": 191,
+          "line": 248,
           "column": 14,
-          "index": 6519
+          "index": 8007
         },
         "end": {
-          "line": 191,
+          "line": 248,
           "column": 100,
-          "index": 6605
+          "index": 8093
         }
       },
       "project": "",
@@ -591,14 +649,14 @@
       "filename": "src/features/map-view/lens-panel.tsx",
       "loc": {
         "start": {
-          "line": 197,
+          "line": 254,
           "column": 24,
-          "index": 6755
+          "index": 8243
         },
         "end": {
-          "line": 197,
+          "line": 254,
           "column": 98,
-          "index": 6829
+          "index": 8317
         }
       },
       "project": "",
@@ -620,14 +678,14 @@
       "filename": "src/features/map-view/lens-panel.tsx",
       "loc": {
         "start": {
-          "line": 215,
+          "line": 272,
           "column": 24,
-          "index": 7436
+          "index": 8924
         },
         "end": {
-          "line": 218,
+          "line": 275,
           "column": 17,
-          "index": 7572
+          "index": 9060
         }
       },
       "project": "",
@@ -649,14 +707,14 @@
       "filename": "src/features/map-view/lens-panel.tsx",
       "loc": {
         "start": {
-          "line": 237,
+          "line": 289,
           "column": 16,
-          "index": 8319
+          "index": 9592
         },
         "end": {
-          "line": 237,
+          "line": 289,
           "column": 96,
-          "index": 8399
+          "index": 9672
         }
       },
       "project": "",
@@ -678,14 +736,14 @@
       "filename": "src/features/map-view/lens-panel.tsx",
       "loc": {
         "start": {
-          "line": 241,
+          "line": 293,
           "column": 18,
-          "index": 8584
+          "index": 9857
         },
         "end": {
-          "line": 243,
+          "line": 295,
           "column": 24,
-          "index": 8749
+          "index": 10022
         }
       },
       "project": "",
@@ -707,14 +765,14 @@
       "filename": "src/features/map-view/lens-panel.tsx",
       "loc": {
         "start": {
-          "line": 254,
+          "line": 306,
           "column": 16,
-          "index": 9172
+          "index": 10445
         },
         "end": {
-          "line": 254,
+          "line": 306,
           "column": 96,
-          "index": 9252
+          "index": 10525
         }
       },
       "project": "",
@@ -736,14 +794,14 @@
       "filename": "src/features/map-view/lens-panel.tsx",
       "loc": {
         "start": {
-          "line": 257,
+          "line": 309,
           "column": 16,
-          "index": 9384
+          "index": 10657
         },
         "end": {
-          "line": 259,
+          "line": 311,
           "column": 22,
-          "index": 9531
+          "index": 10804
         }
       },
       "project": "",
@@ -765,14 +823,14 @@
       "filename": "src/features/map-view/map-view-content.tsx",
       "loc": {
         "start": {
-          "line": 76,
+          "line": 80,
           "column": 19,
-          "index": 2539
+          "index": 2627
         },
         "end": {
-          "line": 76,
+          "line": 80,
           "column": 96,
-          "index": 2616
+          "index": 2704
         }
       },
       "project": "",
@@ -794,14 +852,14 @@
       "filename": "src/features/map-view/map-view-content.tsx",
       "loc": {
         "start": {
-          "line": 77,
+          "line": 81,
           "column": 21,
-          "index": 2639
+          "index": 2727
         },
         "end": {
-          "line": 77,
+          "line": 81,
           "column": 84,
-          "index": 2702
+          "index": 2790
         }
       },
       "project": "",
@@ -823,14 +881,14 @@
       "filename": "src/features/map-view/map-view-content.tsx",
       "loc": {
         "start": {
-          "line": 78,
+          "line": 82,
           "column": 23,
-          "index": 2727
+          "index": 2815
         },
         "end": {
-          "line": 78,
+          "line": 82,
           "column": 94,
-          "index": 2798
+          "index": 2886
         }
       },
       "project": "",
@@ -852,14 +910,14 @@
       "filename": "src/features/map-view/map-view-content.tsx",
       "loc": {
         "start": {
-          "line": 80,
+          "line": 84,
           "column": 21,
-          "index": 2822
+          "index": 2910
         },
         "end": {
-          "line": 83,
+          "line": 87,
           "column": 3,
-          "index": 2935
+          "index": 3023
         }
       },
       "project": "",
@@ -881,14 +939,14 @@
       "filename": "src/features/map-view/map-view-content.tsx",
       "loc": {
         "start": {
-          "line": 185,
+          "line": 192,
           "column": 10,
-          "index": 5918
+          "index": 6157
         },
         "end": {
-          "line": 185,
+          "line": 192,
           "column": 76,
-          "index": 5984
+          "index": 6223
         }
       },
       "project": "",
@@ -910,14 +968,14 @@
       "filename": "src/features/map-view/map-view-content.tsx",
       "loc": {
         "start": {
-          "line": 193,
+          "line": 200,
           "column": 10,
-          "index": 6201
+          "index": 6440
         },
         "end": {
-          "line": 193,
+          "line": 200,
           "column": 69,
-          "index": 6260
+          "index": 6499
         }
       },
       "project": "",
@@ -939,14 +997,14 @@
       "filename": "src/features/map-view/map-view-content.tsx",
       "loc": {
         "start": {
-          "line": 216,
+          "line": 223,
           "column": 14,
-          "index": 7135
+          "index": 7374
         },
         "end": {
-          "line": 216,
+          "line": 223,
           "column": 68,
-          "index": 7189
+          "index": 7428
         }
       },
       "project": "",
@@ -968,14 +1026,14 @@
       "filename": "src/features/map-view/map-view-content.tsx",
       "loc": {
         "start": {
-          "line": 227,
+          "line": 234,
           "column": 14,
-          "index": 7463
+          "index": 7702
         },
         "end": {
-          "line": 227,
+          "line": 234,
           "column": 89,
-          "index": 7538
+          "index": 7777
         }
       },
       "project": "",
@@ -997,14 +1055,14 @@
       "filename": "src/features/map-view/map-view-content.tsx",
       "loc": {
         "start": {
-          "line": 241,
+          "line": 248,
           "column": 18,
-          "index": 8314
+          "index": 8553
         },
         "end": {
-          "line": 241,
+          "line": 248,
           "column": 95,
-          "index": 8391
+          "index": 8630
         }
       },
       "project": "",
@@ -1026,14 +1084,14 @@
       "filename": "src/features/map-view/map-view-content.tsx",
       "loc": {
         "start": {
-          "line": 256,
+          "line": 263,
           "column": 14,
-          "index": 9213
+          "index": 9452
         },
         "end": {
-          "line": 258,
+          "line": 265,
           "column": 20,
-          "index": 9343
+          "index": 9582
         }
       },
       "project": "",
@@ -1055,14 +1113,14 @@
       "filename": "src/features/map-view/map-view-content.tsx",
       "loc": {
         "start": {
-          "line": 274,
+          "line": 281,
           "column": 16,
-          "index": 9956
+          "index": 10195
         },
         "end": {
-          "line": 276,
+          "line": 283,
           "column": 22,
-          "index": 10125
+          "index": 10364
         }
       },
       "project": "",
@@ -1084,14 +1142,14 @@
       "filename": "src/features/map-view/map-view-content.tsx",
       "loc": {
         "start": {
-          "line": 281,
+          "line": 288,
           "column": 16,
-          "index": 10344
+          "index": 10583
         },
         "end": {
-          "line": 283,
+          "line": 290,
           "column": 22,
-          "index": 10470
+          "index": 10709
         }
       },
       "project": "",
@@ -1113,14 +1171,14 @@
       "filename": "src/features/map-view/map-view-content.tsx",
       "loc": {
         "start": {
-          "line": 290,
+          "line": 297,
           "column": 16,
-          "index": 10820
+          "index": 11059
         },
         "end": {
-          "line": 290,
+          "line": 297,
           "column": 90,
-          "index": 10894
+          "index": 11133
         }
       },
       "project": "",
@@ -1142,14 +1200,14 @@
       "filename": "src/features/map-view/map-view-content.tsx",
       "loc": {
         "start": {
-          "line": 294,
+          "line": 301,
           "column": 16,
-          "index": 11018
+          "index": 11257
         },
         "end": {
-          "line": 294,
+          "line": 301,
           "column": 89,
-          "index": 11091
+          "index": 11330
         }
       },
       "project": "",
@@ -1171,14 +1229,14 @@
       "filename": "src/features/map-view/map-view-content.tsx",
       "loc": {
         "start": {
-          "line": 370,
+          "line": 377,
           "column": 12,
-          "index": 14023
+          "index": 14262
         },
         "end": {
-          "line": 370,
+          "line": 377,
           "column": 87,
-          "index": 14098
+          "index": 14337
         }
       },
       "project": "",
@@ -3217,6 +3275,35 @@
         "t": {
           "desc": "Sample search criterion chip: nearby metro",
           "text": "Métro proche"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "Ka8a3UOxq799OnICAK3fsg==": {
+          "desc": "Sample search criterion chip: sale price per square metre",
+          "text": "Prix de vente au m²"
+        }
+      },
+      "filename": "src/features/criteria/sample-metrics.ts",
+      "loc": {
+        "start": {
+          "line": 24,
+          "column": 6,
+          "index": 562
+        },
+        "end": {
+          "line": 24,
+          "column": 93,
+          "index": 649
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Sample search criterion chip: sale price per square metre",
+          "text": "Prix de vente au m²"
         }
       }
     },

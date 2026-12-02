@@ -1474,6 +1474,39 @@
         }
       ],
       "types": []
+    },
+    "H54pyCIMLveItjYmC+A0nQ==": {
+      "description": "Unit of sale price per square metre in US dollars",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "USD/m²",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "Sh7Or0Aoe6wE6KnSTvNh/w==": {
+      "description": "Metric category: housing and prices",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "الإسكان",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "Ka8a3UOxq799OnICAK3fsg==": {
+      "description": "Sample search criterion chip: sale price per square metre",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "سعر البيع للمتر المربع",
+          "variations": {}
+        }
+      ],
+      "types": []
     }
   }
 }

@@ -2,9 +2,17 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { setupLocaleContext } from "fbtee";
 import { describe, expect, it } from "vite-plus/test";
 import { AVAILABLE_LANGUAGES, SOURCE_LANGUAGE, loadLocale } from "../../app/locale-runtime";
-import { localizedUnit, formatMetricValue } from "./metric-presentation";
+import { localizedCategory, localizedUnit, formatMetricValue } from "./metric-presentation";
 
-async function renderUnit({ unit, clientLocale }: { unit: string; clientLocale: string }) {
+async function renderLocalized({
+  value,
+  localize,
+  clientLocale,
+}: {
+  value: string;
+  localize: (value: string) => string;
+  clientLocale: string;
+}) {
   const { preloadLocale } = setupLocaleContext({
     availableLanguages: AVAILABLE_LANGUAGES,
     clientLocales: [clientLocale],
@@ -14,11 +22,15 @@ async function renderUnit({ unit, clientLocale }: { unit: string; clientLocale: 
 
   await preloadLocale();
 
-  function UnitLabel() {
-    return <span>{localizedUnit(unit)}</span>;
+  function Label() {
+    return <span>{localize(value)}</span>;
   }
 
-  return renderToStaticMarkup(<UnitLabel />);
+  return renderToStaticMarkup(<Label />);
+}
+
+function renderUnit({ unit, clientLocale }: { unit: string; clientLocale: string }) {
+  return renderLocalized({ value: unit, localize: localizedUnit, clientLocale });
 }
 
 describe("localized unit", () => {
@@ -40,6 +52,36 @@ describe("localized unit", () => {
 
   it("keeps an unknown unit unchanged", () => {
     expect(localizedUnit("cafés/km²")).toBe("cafés/km²");
+  });
+
+  it("renders the sale price unit", async () => {
+    expect(await renderUnit({ unit: "USD/m²", clientLocale: "en" })).toContain("USD/m²");
+  });
+});
+
+describe("localized category", () => {
+  it("renders the French housing category", async () => {
+    expect(
+      await renderLocalized({
+        value: "Housing",
+        localize: localizedCategory,
+        clientLocale: "fr",
+      }),
+    ).toContain("Logement");
+  });
+
+  it("renders the English housing category", async () => {
+    expect(
+      await renderLocalized({
+        value: "Housing",
+        localize: localizedCategory,
+        clientLocale: "en",
+      }),
+    ).toContain("Housing");
+  });
+
+  it("keeps an unknown category unchanged", () => {
+    expect(localizedCategory("Unknown")).toBe("Unknown");
   });
 });
 

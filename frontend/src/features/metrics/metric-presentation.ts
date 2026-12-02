@@ -6,6 +6,7 @@ type QualityFlag = MetricValue["qualityFlag"];
 const KNOWN_UNITS: Readonly<Record<string, () => TranslatedString>> = {
   "people/km²": () =>
     fbt("habitants/km²", "Unit of population density, people per square kilometre"),
+  "USD/m²": () => fbt("USD/m²", "Unit of sale price per square metre in US dollars"),
 };
 
 const KNOWN_CATEGORIES: Readonly<Record<string, () => TranslatedString>> = {
@@ -16,6 +17,7 @@ const KNOWN_CATEGORIES: Readonly<Record<string, () => TranslatedString>> = {
   Urban: () => fbt("Forme urbaine", "Metric category: urban form and land use"),
   People: () => fbt("Population", "Metric category: population"),
   Mobility: () => fbt("Mobilité", "Metric category: transport and walkability"),
+  Housing: () => fbt("Logement", "Metric category: housing and prices"),
 };
 
 export function localizedUnit(unit: string): string {

@@ -18,7 +18,8 @@ describe("chat view", () => {
     const markup = renderChat({ criteriaKeys: [] });
 
     expect(markup).toContain("Ajouter un critère");
-    expect(markup.match(/aria-pressed="false"/g)).toHaveLength(3);
+    expect(markup.match(/aria-pressed="false"/g)).toHaveLength(4);
+    expect(markup).toContain("Prix de vente au m²");
   });
 
   it("invites the visitor to describe a neighborhood while no criterion is set", () => {
