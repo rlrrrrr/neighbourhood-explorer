@@ -10,7 +10,7 @@ export function HeroSection({
   onOpenMap: () => void;
 }) {
   return (
-    <section className="relative isolate flex min-h-[max(40rem,100svh)] flex-col items-center px-4 pt-20 pb-32 max-lg:pt-28 sm:px-8">
+    <section className="relative isolate flex min-h-[max(40rem,calc(100svh-4rem))] flex-col items-center px-4 pb-32 sm:px-8">
       <HeroParallax />
       <div className="relative z-30 mt-[clamp(2.5rem,10svh,8rem)] flex w-full max-w-4xl flex-col items-center text-center">
         <h1 className="home-hero-ink text-[clamp(2.25rem,5vw,4.25rem)] leading-[1.02] font-bold tracking-[-0.035em] text-balance">

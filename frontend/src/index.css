@@ -355,9 +355,9 @@ body::before {
   }
 }
 
-/* Les trois vues forment une seule pastille, comme le champ de l'accueil. */
-.nav-pill {
-  background-color: color-mix(in srgb, var(--text) 6%, transparent);
+/* Vue courante dans la barre haute : un cran de surface, pas d'aplat d'accent. */
+:root {
+  --nav-active: color-mix(in srgb, var(--text) 8%, transparent);
 }
 
 /* Matière flottante : fond translucide et flou séparent la surface, sans trait dur. */
