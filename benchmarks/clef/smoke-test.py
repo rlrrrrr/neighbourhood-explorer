@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
-"""Smoke test CLEF : envoie une requête /v1/systemone minimale et affiche la réponse."""
+"""Smoke test CLEF : envoie une requête /v1/systemone minimale et affiche la réponse.
 
+Authentification Basic facultative : AI_USERNAME et AI_PASSWORD.
+"""
+
+import base64
 import json
 import os
 import sys
@@ -9,6 +13,15 @@ import urllib.error
 import urllib.request
 
 CLEF_URL = os.environ.get("CLEF_URL", "http://localhost:8090/v1/systemone").rstrip("/")
+
+
+def authorization_header() -> dict[str, str]:
+    username = os.environ.get("AI_USERNAME", "")
+    if not username:
+        return {}
+    password = os.environ.get("AI_PASSWORD", "")
+    token = base64.b64encode(f"{username}:{password}".encode("utf-8")).decode("ascii")
+    return {"Authorization": f"Basic {token}"}
 
 REQUEST_PAYLOAD = {
     "model": "clef-flash",
@@ -34,7 +47,7 @@ def main() -> int:
     request = urllib.request.Request(
         CLEF_URL,
         data=body,
-        headers={"Content-Type": "application/json"},
+        headers={"Content-Type": "application/json", **authorization_header()},
         method="POST",
     )
 
