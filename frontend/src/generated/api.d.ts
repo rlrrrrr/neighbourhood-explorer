@@ -294,6 +294,44 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/chat/turn": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Start an asynchronous matching turn from a natural-language message
+         * @description The client sends only the person's message and the city. The server asks the judgment model, applies versioned thresholds and concepts, then ranks neighborhoods. Poll the returned job URL for the result.
+         */
+        post: operations["startChatTurn"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/ai/jobs/{jobId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read the state and result of a chat turn */
+        get: operations["getAiJob"];
+        put?: never;
+        post?: never;
+        /** Cancel a chat turn and forget it */
+        delete: operations["cancelAiJob"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -528,13 +566,108 @@ export interface components {
         AdminUsersResponse: {
             items: components["schemas"]["AdminUserResponse"][];
         };
+        ChatTurnRequest: {
+            /**
+             * Format: int32
+             * @description Province plate code (1-81)
+             */
+            cityId: number;
+            /** @description The person's own words; the server never receives criteria */
+            message: string;
+            /**
+             * @description Interface language for the judgment model; defaults to fr
+             * @enum {string|null}
+             */
+            locale?: "fr" | "en" | "tr" | null;
+        };
+        ChatTurnAcceptedResponse: {
+            jobId: string;
+            /** @enum {string} */
+            status: "queued";
+        };
+        AiJobResponse: {
+            jobId: string;
+            /** @enum {string} */
+            status: "queued" | "running" | "succeeded" | "failed" | "cancelled";
+            /**
+             * @description Current pipeline stage while the job runs
+             * @enum {string|null}
+             */
+            stage?: "queued" | "gates" | "concepts" | "directions" | "adjustments" | "scoring" | null;
+            result?: components["schemas"]["ChatTurnResult"] | null;
+            error?: components["schemas"]["AiJobError"] | null;
+        };
+        AiJobError: {
+            /** @description Stable code: ai_unavailable, ai_timeout, ai_busy, no_metrics, not_neighborhood_request, city_not_found, invalid_city, database_unavailable */
+            code: string;
+            detail: string;
+        };
+        ChatTurnResult: {
+            matches: components["schemas"]["ChatMatch"][];
+            reference?: components["schemas"]["ChatReference"] | null;
+            coverage: components["schemas"]["ChatCoverage"];
+            actions: components["schemas"]["ChatAction"][];
+            methodVersion: string;
+        };
+        ChatMatch: {
+            /** Format: int64 */
+            neighborhoodId: number;
+            name: string;
+            districtName: string;
+            matchPercent: number;
+            /** @description True when some criteria could not be evaluated for this neighborhood */
+            isPartial: boolean;
+            reasons: components["schemas"]["ChatReason"][];
+            limits: components["schemas"]["ChatReason"][];
+        };
+        ChatReason: {
+            metricKey: string;
+            /** @enum {string} */
+            effect: "positive" | "negative";
+        };
+        ChatReference: {
+            /** Format: int64 */
+            neighborhoodId: number;
+            name: string;
+            districtName: string;
+            /** @enum {string} */
+            profile: "own";
+        };
+        ChatCoverage: {
+            /** @description Concept keys understood approximately (calm, lively, family, student, everyday); they are not metric keys */
+            approximated: string[];
+            uncertain: components["schemas"]["ChatClarification"][];
+            /** @description Metric keys mentioned with contradictory directions */
+            conflicts: string[];
+            /** @description Requested aspects the MVP cannot measure (e.g. price) */
+            notCovered: string[];
+        };
+        ChatClarification: {
+            metricKey: string;
+        };
+        ChatAction: {
+            /** @enum {string} */
+            type: "ask" | "open" | "notice";
+            /** @description Stable code interpreted by the client: clarify, direction_uncertain, reference_is_district, reference_ambiguous, reference_not_found, unsupported_price, neighborhood */
+            code: string;
+            options: components["schemas"]["ChatActionOption"][];
+            metricKeys: string[];
+        };
+        ChatActionOption: {
+            /** Format: int64 */
+            id: number;
+            name: string;
+            districtName?: string | null;
+            /** @enum {string} */
+            level: "district" | "neighborhood";
+        };
         ProblemDetails: {
             type?: string;
             title?: string;
             status?: number;
             detail?: string;
             instance?: string;
-            /** @description Code stable : metrics_required, unknown_metric, city_not_found, neighborhood_not_found, database_unavailable, internal_error */
+            /** @description Code stable : metrics_required, unknown_metric, city_not_found, neighborhood_not_found, database_unavailable, internal_error, invalid_request, preferences_required, too_many_preferences, invalid_preference, duplicate_metric, invalid_weight, invalid_target, no_scorable_preference, invalid_limit, invalid_city, invalid_text, invalid_reference, invalid_adjustment, duplicate_adjustment, too_many_adjustments, reference_not_found, no_scorable_reference, ai_disabled, ai_busy, job_not_found */
             code?: string;
         };
     };
@@ -1297,6 +1430,119 @@ export interface operations {
             };
             /** @description Database is not configured or cannot be reached */
             503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    startChatTurn: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChatTurnRequest"];
+            };
+        };
+        responses: {
+            /** @description Turn accepted; the job is queued */
+            202: {
+                headers: {
+                    /** @description Job resource to poll */
+                    Location?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChatTurnAcceptedResponse"];
+                };
+            };
+            /** @description Invalid city or message (invalid_city, invalid_text) */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description The bounded job queue is full (ai_busy) */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Chat disabled on this instance (ai_disabled) or database unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    getAiJob: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                jobId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Current job state; result is present only when status is succeeded */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AiJobResponse"];
+                };
+            };
+            /** @description Unknown or expired job (job_not_found) */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    cancelAiJob: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                jobId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Job cancelled (or already finished) and removed */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unknown or expired job (job_not_found) */
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };

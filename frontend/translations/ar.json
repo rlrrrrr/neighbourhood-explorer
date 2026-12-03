@@ -67,17 +67,6 @@
       ],
       "types": []
     },
-    "KlaJ0PxFct/htjCZo79G+g==": {
-      "description": "Note explaining that no sample data has a time dimension",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "الفترة مخفية: لا توجد بيانات حالية ذات بُعد زمني",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
     "HS8ubz9BcGaKlUt8ng5+cg==": {
       "description": "Legend of the category filter group in the lens panel",
       "tokens": [],
@@ -106,28 +95,6 @@
       "translations": [
         {
           "translation": "لا يوجد حي محفوظ حتى الآن",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
-    "7IKaZK88KVLe3WDGLbUfiA==": {
-      "description": "Low end of the score ramp legend",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "منخفض",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
-    "8kW+AkhR64BD8RSqXwdxgA==": {
-      "description": "High end of the score ramp legend",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "مرتفع",
           "variations": {}
         }
       ],
@@ -309,67 +276,12 @@
       ],
       "types": []
     },
-    "zMZLinNitZ+JlmBvBAUx6w==": {
-      "description": "Title of the data view",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "القيم الخام",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
-    "2jkvby7kc9oKmMDfhn1H+w==": {
-      "description": "Subtitle of the data view, with the year and the raw-value promise",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "إصدار 2024 · قيم خام بوحداتها، دون تقييم مركب",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
     "0KkpLNCYqZCQwzgc7AH3GA==": {
       "description": "Column header of the neighborhood name",
       "tokens": [],
       "translations": [
         {
           "translation": "الحي",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
-    "T150YTHTRegXDT0WB8hLHA==": {
-      "description": "Column header of the district name",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "المنطقة",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
-    "zBo4aaR+KHHvIsOmhz5H6Q==": {
-      "description": "Column header of the walking distance to the metro",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "المترو سيراً",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
-    "AuiGZ9KZG79XBfDahxW+gQ==": {
-      "description": "Column header of the green cover",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "المساحات الخضراء",
           "variations": {}
         }
       ],
@@ -430,39 +342,6 @@
       ],
       "types": []
     },
-    "FN+wqTB8/wsgiZf05cKS2A==": {
-      "description": "Label of the café density stat on a sample result",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "مقاهي / كم²",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
-    "gq5Hd6vksdAdU1FqO/LFyA==": {
-      "description": "Label of the walking distance to the metro stat",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "المترو سيراً",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
-    "vqF1S1fLWN03MZzaYmQN8g==": {
-      "description": "Label of the green cover stat on a sample result",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "المساحات الخضراء",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
     "5wPEsJbU9GcH6560K/tSvQ==": {
       "description": "Title of the chat view, above the input",
       "tokens": [],
@@ -491,28 +370,6 @@
       "translations": [
         {
           "translation": "إرسال",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
-    "iuT1Klvd9NBGTDvgYSvpPw==": {
-      "description": "Badge shown on the first sample result",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "أفضل نتيجة",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
-    "EInlNtTZ/atO0WMeOSqfRw==": {
-      "description": "Button opening the map view for a sample result",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "اعرضها على الخريطة",
           "variations": {}
         }
       ],
@@ -617,78 +474,12 @@
       ],
       "types": []
     },
-    "J6thJMaSahqdigYonXOZBA==": {
-      "description": "Column header of the cafés per square kilometer",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "المقاهي",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
-    "3pm+jSiAKziqh/Y7M60mFA==": {
-      "description": "Unit suffix of the café density column",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "/km²",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
-    "BUjEfKVrbn4pBkYTP7ZaRg==": {
-      "description": "Unit suffix of the walking distance to the metro column",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "د",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
-    "rV7bs/rHL0cJ0AEZ6vAW2w==": {
-      "description": "Unit suffix of the green cover column",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "%",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
-    "a/LDD8vWAgWnsecOf/N/SA==": {
-      "description": "Accessible caption of the raw values table",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "القيم الخام لكل حي: الاسم والقضاء ومعيار واحد في كل عمود، قابلة للفرز.",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
     "MziqoB5OZg5QNF0OXqNCBw==": {
       "description": "Accessibility label of the chat input",
       "tokens": [],
       "translations": [
         {
           "translation": "صف الحي الذي تبحث عنه",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
-    "rxus3wy/o+lNrPX4xNuhmg==": {
-      "description": "Empty state shown when every criterion chip has been removed",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "لا يوجد معيار بعد: صف ما تبحث عنه لإضافته.",
           "variations": {}
         }
       ],
@@ -755,17 +546,6 @@
       "translations": [
         {
           "translation": "المعايير المفعّلة",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
-    "1w5c1mht5hugpVQeOnE0eg==": {
-      "description": "Legend of the suggested criterion buttons in the chat view",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "إضافة معيار",
           "variations": {}
         }
       ],
@@ -843,17 +623,6 @@
       "translations": [
         {
           "translation": "اختر حيًا",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
-    "/vgNH23LRHlIXqAx/LELmQ==": {
-      "description": "Shown when the selected neighborhood has no value",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "لا توجد بيانات",
           "variations": {}
         }
       ],
@@ -964,17 +733,6 @@
       "translations": [
         {
           "translation": "نسمة/كم²",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
-    "AVgeLV2AA+oklppQ68comg==": {
-      "description": "Button that recenters the map on Istanbul",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "إعادة التمركز على إسطنبول",
           "variations": {}
         }
       ],
@@ -1860,34 +1618,12 @@
       ],
       "types": []
     },
-    "zWj5HRRa35PgTqZhs7GEZQ==": {
-      "description": "Subtitle of the data view, promising raw values with their unit, date and source",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "قيم خام مع الوحدة وتاريخ الملاحظة والمصدر، دون درجة مركبة",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
     "BDNtsE0Lcep99paZJc83jQ==": {
       "description": "Shown while the raw values table is loading",
       "tokens": [],
       "translations": [
         {
           "translation": "جارٍ تحميل القيم…",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
-    "8j1Jl5VZVCp0V6v5ESghXw==": {
-      "description": "Shown in the data view when no criterion is active",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "لا يوجد معيار نشط: أضف معيارًا من الدردشة أو الخريطة لعرض القيم الخام.",
           "variations": {}
         }
       ],
@@ -2537,6 +2273,699 @@
       "translations": [
         {
           "translation": "تصفّح القيم الخام والوحدات والمصادر لكل حي.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "cVE3yhZt99fRUGA8aunM1Q==": {
+      "description": "Chat error when the decision model is disabled on the server",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "الدردشة معطّلة على هذه النسخة. تبقى الخريطة وعرض البيانات متاحين.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "P4JeKh5cJPw2UpDyRB7RWA==": {
+      "description": "Chat error when the decision model cannot be reached",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "المساعد غير متاح حاليًا. تبقى الخريطة وعرض البيانات متاحين.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "oVdL7WHGczSAIODyy8RXZQ==": {
+      "description": "Chat error when the bounded job queue is full",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "هناك طلبات كثيرة قيد التنفيذ. أعد المحاولة بعد قليل.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "kn9Fa55P8wPjQEK04tsnjQ==": {
+      "description": "Chat error when the analysis exceeds its deadline",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "استغرق التحليل وقتًا طويلًا. أعد المحاولة بطلب أقصر.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "7YEgsEjSCf99rHWFjEjUUQ==": {
+      "description": "Chat error when the message is not a neighborhood request",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "هذه الرسالة لا تصف حيًا للسكن. صف الجو أو المتاجر أو وسائل النقل التي تهمك.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "1qn4ffJYDKGZvUsdDIcMUw==": {
+      "description": "Chat error when the message length is invalid",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "صف بحثك ببضع كلمات، بين 3 و500 حرف.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "aDME9wJb+ciY5XMUqzb9Lw==": {
+      "description": "Chat error when the city plate code is invalid",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "هذه المدينة غير متاحة حاليًا.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "iR9w/y7rNvFsxrxIcEgGUA==": {
+      "description": "Chat error when the city does not exist in the database",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "هذه المدينة لم تُنشر بعد.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "Dp88cb73e/YdXNMvTdyOtQ==": {
+      "description": "Chat error when the database is unavailable",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "لا يمكن الوصول إلى البيانات حاليًا. أعد المحاولة بعد قليل.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "D0n+k4MkEpL4BwlcY1Ry2A==": {
+      "description": "Chat error when the polled job has expired",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "انتهت صلاحية هذه النتيجة. أعد البحث.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "QSc3sFZPYfHp+kFz3tszhw==": {
+      "description": "Chat error when the network request fails",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "تعذّر الوصول إلى الخادم. تحقق من اتصالك ثم أعد المحاولة.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "UyksqmFFZPI9ogRm7XekcQ==": {
+      "description": "Generic chat error message",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "حدث خطأ غير متوقع. أعد المحاولة بعد قليل.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "ie525xTP0mEJJatSk8YKpg==": {
+      "description": "Chat job stage: gates",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "أتحقق من أن طلبك يتعلق بحي…",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "a/vj3xPUOXWmGN6YiES+Fg==": {
+      "description": "Chat job stage: concepts",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "أحدد المعايير في طلبك…",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "KdrdLDqs0VtC7kumUL0BVg==": {
+      "description": "Chat job stage: directions",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "أوضح اتجاه كل معيار…",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "ZuFc1TvwrN4q59Mu+P/tlw==": {
+      "description": "Chat job stage: adjustments",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "أعدّل المعايير مقارنة بالحي المرجعي…",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "zsJRjbpVbvr3qfc3QinZWg==": {
+      "description": "Chat job stage: scoring",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "أرتّب الأحياء…",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "hJH3pXhwEtzvyq9MPD3N8Q==": {
+      "description": "Chat job stage while queued",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "أحلل طلبك…",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "3GUC6SY/shiTjTmSVpFTuA==": {
+      "description": "Clarification answer meaning more of a metric",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "المزيد من",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "Xz9emHa+Dn2dZOhFWt0yng==": {
+      "description": "Clarification answer meaning less of a metric",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "أقل من",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "lU9WcrHfC1zl4e4ouyQNAg==": {
+      "description": "Clarification answer meaning no preference on a metric",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "لا تفضيل بشأن",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "4w4ODyggiD8BgDqOXpVidA==": {
+      "description": "Aspect the MVP cannot measure yet",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "السعر",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "HyntNVbqKxkriLZ12kMnQQ==": {
+      "description": "Badge on a match card when some criteria could not be evaluated",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "تقدير جزئي: بعض البيانات ناقصة لهذا الحي.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "eS4uTzIjvGscipcgZSktxg==": {
+      "description": "Button opening the map on a matched neighborhood",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "اعرض على الخريطة",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "EwG4GmT1b/JYZ2vx7+olDA==": {
+      "description": "Question shown when the person named a district instead of a neighborhood",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "هذا الاسم هو قضاء. اختر حيًا محددًا:",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "/gnM7XK/J16xApV0ZiYmhg==": {
+      "description": "Question shown when several neighborhoods share the same name",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "عدة أحياء تطابق هذا الاسم. أيها تريد استخدامه؟",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "rr5tmE1O4c+Lt/bo6d0gTQ==": {
+      "description": "Message shown when the named neighborhood cannot be found in the city",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "لا أجد هذا الحي في هذه المدينة. جرّب اسم حي آخر، أو صف ببساطة ما تبحث عنه.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "p1etz5MihYRTYqmOjswHRQ==": {
+      "description": "Message shown when the request needs more detail to produce matches",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "حدد ما يهمك أكثر: الجو أو المتاجر أو المساحات الخضراء أو النقل.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "QPk3sHxioriwGM0A6wukbg==": {
+      "description": "Heading of the clarification questions about uncertain criteria",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "ساعدني في التوضيح:",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "gf6kASZPLaBqhGQhijHPgw==": {
+      "description": "Question asking whether the person wants more or less of a metric",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "المزيد أم أقل من {metric}؟",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "+jTdeInyQQTUiydqCdU6Aw==": {
+      "description": "Heading of the note explaining what the match result covers",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "من المفيد أن تعرف",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "KOy1NxTBq46lhjPgdP8M0A==": {
+      "description": "Coverage note: some criteria were understood through an approximate concept",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "تقديرات تقريبية:",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "sBP1irYt4yi7O7OL2YFGJA==": {
+      "description": "Coverage note: some criteria were mentioned with contradictory directions",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "رغبات متناقضة:",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "hoIQGmDSzmRDXEB0xHeM4w==": {
+      "description": "Coverage note: an aspect of the request is not measured yet",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "غير مشمول بعد:",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "IP3njRHna71MyKUAsnD44Q==": {
+      "description": "Sentence showing which neighborhood the person's tastes are compared to",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "تتم مقارنة أذواقك مع {name} ({district}).",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "Rcx/pqtkDZWf9ezpd56K/Q==": {
+      "description": "Sentence shown when the message only names a neighborhood",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "أفتح {name} على الخريطة.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "SnCDZZvpxIXvxs65z6+H/g==": {
+      "description": "Button opening the named neighborhood on the map",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "اعرض على الخريطة",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "I8zeDouyO4XxyerM93D0Ow==": {
+      "description": "Notice shown when the person mentions price, which the MVP does not measure",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "السعر غير مشمول بعد: تغطي النتائج فقط المتاجر والمساحات الخضراء والنقل والبيئة.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "4xqzBK/sFuvWzI6wh9B8zA==": {
+      "description": "Disclosure title explaining how the match result is computed",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "كيف تُحسب هذه النتيجة",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "rixGEWCGnWYjz1mEuP+C5w==": {
+      "description": "Explanation of the match result method",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "يقرأ المساعد طلبك، ثم تطبّق الشيفرة حدودًا واضحة وترتّب أحياء المدينة. النسبة مؤشر نسبي إلى المدينة وليست احتمالًا.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "E/Z7hplUMvg16RaxOkLcVg==": {
+      "description": "Label showing the matching method version",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "الطريقة {version}.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "G1SBBENQdqPKYr/GZ55JBQ==": {
+      "description": "Subtitle explaining that the chat produces a match result",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "اكتب ما يهمك: يقارن المساعد أحياء المدينة ويشرح اختياراته.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "yiNGwHL3szbEIdrLEh1bdg==": {
+      "description": "Error shown in the chat when the city cannot be loaded",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "المدينة غير متاحة حاليًا. تحتاج الدردشة إليها للبحث عن الأحياء.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "fdL+DVKLe6DNghHe/Jnn4w==": {
+      "description": "Button retrying the city request",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "أعد المحاولة",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "wKkp3HYCJg1UYy1RGv1oJQ==": {
+      "description": "Label above the example messages in the chat view",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "جرّب مثلًا",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "dhdHCgRIi/cze3qMDdVjuw==": {
+      "description": "Chat status while the turn is submitted",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "أبدأ التحليل…",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "5977yQeJUTRdfQZkbqkylw==": {
+      "description": "Button cancelling the running chat analysis",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "إلغاء",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "95uJ7ueJFzxKct9tLFJ5Zg==": {
+      "description": "Hint shown when the AI is unavailable, pointing to the static suggestions",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "ستعود الاقتراحات أعلاه متاحة بمجرد عودة المساعد.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "FogHj/RyBEMmsbEZJWXziA==": {
+      "description": "Button retrying the last chat message",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "أعد المحاولة",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "z3HX1FAuEZwiRR/E5tps5g==": {
+      "description": "Empty state shown before the first chat message",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "لا نتيجة بعد: صف الحي الذي تبحث عنه للبدء.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "wNv/1i8ma6T006UXa8RPhg==": {
+      "description": "Chat suggestion label: a calm neighborhood",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "هادئ",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "objD6Yz5tCxUf0ArtYc+IA==": {
+      "description": "Chat suggestion message sent when the visitor clicks Calme",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "حي هادئ مع مساحات خضراء ومقاهٍ",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "mh+qnRQEtZAS2ya3cVGBvQ==": {
+      "description": "Chat suggestion label: cafés and restaurants",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "مقاهٍ",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "q49U1S54lXIy4C2GeJxHWg==": {
+      "description": "Chat suggestion message sent when the visitor clicks Cafés",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "حي نابض بالحياة مع الكثير من المقاهي والمطاعم",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "EZdTD+uhzY8D2wUDqtgnng==": {
+      "description": "Chat suggestion label: close to public transport",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "قريب من المترو",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "HlYQKpfyZEfagg9dkyybBQ==": {
+      "description": "Chat suggestion message sent when the visitor clicks Métro proche",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "حي جيد المواصلات وقريب من المترو",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "s8B0ueoClofV0DCSbgIr+w==": {
+      "description": "Approximated concept: a calm neighborhood",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "الهدوء",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "eVlyXby71peKHi3DZeRJkQ==": {
+      "description": "Approximated concept: a lively neighborhood",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "الحيوية",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "jiEt3dBpNRihGAwvx8y3eg==": {
+      "description": "Approximated concept: a family-friendly neighborhood",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "بيئة مناسبة للعائلات",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "qKQQQMz+uj/GS9aiG6t0IQ==": {
+      "description": "Approximated concept: a student-friendly neighborhood",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "بيئة مناسبة للطلاب",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "zPwkq22r+pMb/IN5vv+6bw==": {
+      "description": "Approximated concept: a neighborhood convenient for daily life",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "سهولة الحياة اليومية",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "ith43MRIs9ay/E14Qd+uow==": {
+      "description": "Label before the list of criteria that support a match",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "المعايير التي تدعم هذا الحي:",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "MGoVgJGVE4/KeLuMsqnZpA==": {
+      "description": "Label before the list of criteria that work against a match",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "المعايير التي تعمل ضده:",
           "variations": {}
         }
       ],

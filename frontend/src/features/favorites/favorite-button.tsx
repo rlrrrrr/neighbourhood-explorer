@@ -46,11 +46,13 @@ export function SaveNeighborhoodButton({ targetId }: { targetId: string }) {
 
   const remoteSaved =
     favoritesQuery.data?.some((favorite) => favorite.targetId === targetId) ?? false;
+
   const saved = session ? remoteSaved : localIds.includes(targetId);
   const busy = saveMutation.isPending || removeMutation.isPending;
 
   const toggle = async () => {
     setErrorMessage(null);
+
     if (session) {
       try {
         if (remoteSaved) {
@@ -65,12 +67,14 @@ export function SaveNeighborhoodButton({ targetId }: { targetId: string }) {
           setErrorMessage(accountErrorMessage({ code: "unexpected_error", errors: [] }));
         }
       }
+
       return;
     }
 
     const nextIds = saved
       ? localIds.filter((favoriteId) => favoriteId !== targetId)
       : [...localIds, targetId];
+
     writeLocalFavoriteIds(nextIds);
     refreshLocalIds((revision) => revision + 1);
   };

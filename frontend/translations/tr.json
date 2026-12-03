@@ -67,17 +67,6 @@
       ],
       "types": []
     },
-    "KlaJ0PxFct/htjCZo79G+g==": {
-      "description": "Note explaining that no sample data has a time dimension",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "Dönem gizli: güncel verilerin hiçbiri zaman boyutuna sahip değil",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
     "HS8ubz9BcGaKlUt8ng5+cg==": {
       "description": "Legend of the category filter group in the lens panel",
       "tokens": [],
@@ -106,28 +95,6 @@
       "translations": [
         {
           "translation": "Henüz kayıtlı mahalle yok",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
-    "7IKaZK88KVLe3WDGLbUfiA==": {
-      "description": "Low end of the score ramp legend",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "Düşük",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
-    "8kW+AkhR64BD8RSqXwdxgA==": {
-      "description": "High end of the score ramp legend",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "Yüksek",
           "variations": {}
         }
       ],
@@ -309,67 +276,12 @@
       ],
       "types": []
     },
-    "zMZLinNitZ+JlmBvBAUx6w==": {
-      "description": "Title of the data view",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "Ham değerler",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
-    "2jkvby7kc9oKmMDfhn1H+w==": {
-      "description": "Subtitle of the data view, with the year and the raw-value promise",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "2024 dönemi · birimli ham değerler, bileşik puan yok",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
     "0KkpLNCYqZCQwzgc7AH3GA==": {
       "description": "Column header of the neighborhood name",
       "tokens": [],
       "translations": [
         {
           "translation": "Mahalle",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
-    "T150YTHTRegXDT0WB8hLHA==": {
-      "description": "Column header of the district name",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "İlçe",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
-    "zBo4aaR+KHHvIsOmhz5H6Q==": {
-      "description": "Column header of the walking distance to the metro",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "Yürüyerek metro",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
-    "AuiGZ9KZG79XBfDahxW+gQ==": {
-      "description": "Column header of the green cover",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "Yeşil alan",
           "variations": {}
         }
       ],
@@ -430,39 +342,6 @@
       ],
       "types": []
     },
-    "FN+wqTB8/wsgiZf05cKS2A==": {
-      "description": "Label of the café density stat on a sample result",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "Kafe / km²",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
-    "gq5Hd6vksdAdU1FqO/LFyA==": {
-      "description": "Label of the walking distance to the metro stat",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "Yürüyerek metro",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
-    "vqF1S1fLWN03MZzaYmQN8g==": {
-      "description": "Label of the green cover stat on a sample result",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "Yeşil alan",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
     "5wPEsJbU9GcH6560K/tSvQ==": {
       "description": "Title of the chat view, above the input",
       "tokens": [],
@@ -491,28 +370,6 @@
       "translations": [
         {
           "translation": "Gönder",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
-    "iuT1Klvd9NBGTDvgYSvpPw==": {
-      "description": "Badge shown on the first sample result",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "En iyi sonuç",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
-    "EInlNtTZ/atO0WMeOSqfRw==": {
-      "description": "Button opening the map view for a sample result",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "Haritada gör",
           "variations": {}
         }
       ],
@@ -617,78 +474,12 @@
       ],
       "types": []
     },
-    "J6thJMaSahqdigYonXOZBA==": {
-      "description": "Column header of the cafés per square kilometer",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "Kafeler",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
-    "3pm+jSiAKziqh/Y7M60mFA==": {
-      "description": "Unit suffix of the café density column",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "/km²",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
-    "BUjEfKVrbn4pBkYTP7ZaRg==": {
-      "description": "Unit suffix of the walking distance to the metro column",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "dk",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
-    "rV7bs/rHL0cJ0AEZ6vAW2w==": {
-      "description": "Unit suffix of the green cover column",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "%",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
-    "a/LDD8vWAgWnsecOf/N/SA==": {
-      "description": "Accessible caption of the raw values table",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "Mahalle başına ham değerler: ad, ilçe ve her sütunda bir ölçüt; sıralanabilir.",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
     "MziqoB5OZg5QNF0OXqNCBw==": {
       "description": "Accessibility label of the chat input",
       "tokens": [],
       "translations": [
         {
           "translation": "Aradığın mahalleyi anlat",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
-    "rxus3wy/o+lNrPX4xNuhmg==": {
-      "description": "Empty state shown when every criterion chip has been removed",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "Henüz ölçüt yok: eklemek için aradığını anlat.",
           "variations": {}
         }
       ],
@@ -755,17 +546,6 @@
       "translations": [
         {
           "translation": "Etkin ölçütler",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
-    "1w5c1mht5hugpVQeOnE0eg==": {
-      "description": "Legend of the suggested criterion buttons in the chat view",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "Ölçüt ekle",
           "variations": {}
         }
       ],
@@ -843,17 +623,6 @@
       "translations": [
         {
           "translation": "Bir mahalle seç",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
-    "/vgNH23LRHlIXqAx/LELmQ==": {
-      "description": "Shown when the selected neighborhood has no value",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "Veri yok",
           "variations": {}
         }
       ],
@@ -964,17 +733,6 @@
       "translations": [
         {
           "translation": "kişi/km²",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
-    "AVgeLV2AA+oklppQ68comg==": {
-      "description": "Button that recenters the map on Istanbul",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "İstanbul'a odaklan",
           "variations": {}
         }
       ],
@@ -1860,34 +1618,12 @@
       ],
       "types": []
     },
-    "zWj5HRRa35PgTqZhs7GEZQ==": {
-      "description": "Subtitle of the data view, promising raw values with their unit, date and source",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "Ham değerler; birim, gözlem tarihi ve kaynakla birlikte, bileşik puan olmadan",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
     "BDNtsE0Lcep99paZJc83jQ==": {
       "description": "Shown while the raw values table is loading",
       "tokens": [],
       "translations": [
         {
           "translation": "Değerler yükleniyor…",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
-    "8j1Jl5VZVCp0V6v5ESghXw==": {
-      "description": "Shown in the data view when no criterion is active",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "Etkin ölçüt yok: ham değerleri görmek için sohbetten veya haritadan bir ölçüt ekle.",
           "variations": {}
         }
       ],
@@ -2537,6 +2273,699 @@
       "translations": [
         {
           "translation": "Mahallelerin ham değerlerini, birimlerini ve kaynaklarını incele.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "cVE3yhZt99fRUGA8aunM1Q==": {
+      "description": "Chat error when the decision model is disabled on the server",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Sohbet bu örnekte devre dışı. Harita ve Veriler görünümü kullanılabilir.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "P4JeKh5cJPw2UpDyRB7RWA==": {
+      "description": "Chat error when the decision model cannot be reached",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Asistan şu anda kullanılamıyor. Harita ve Veriler görünümü kullanılabilir.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "oVdL7WHGczSAIODyy8RXZQ==": {
+      "description": "Chat error when the bounded job queue is full",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Zaten çok fazla istek var. Birazdan tekrar dene.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "kn9Fa55P8wPjQEK04tsnjQ==": {
+      "description": "Chat error when the analysis exceeds its deadline",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Analiz çok uzun sürdü. Daha kısa bir istekle tekrar dene.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "7YEgsEjSCf99rHWFjEjUUQ==": {
+      "description": "Chat error when the message is not a neighborhood request",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Bu mesaj yaşanacak bir mahalleyi anlatmıyor. Senin için önemli olan atmosferi, dükkânları veya ulaşımı anlat.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "1qn4ffJYDKGZvUsdDIcMUw==": {
+      "description": "Chat error when the message length is invalid",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Aramak istediğini birkaç kelimeyle anlat, 3 ile 500 karakter arasında.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "aDME9wJb+ciY5XMUqzb9Lw==": {
+      "description": "Chat error when the city plate code is invalid",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Bu şehir şu anda kullanılamıyor.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "iR9w/y7rNvFsxrxIcEgGUA==": {
+      "description": "Chat error when the city does not exist in the database",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Bu şehir henüz yayımlanmadı.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "Dp88cb73e/YdXNMvTdyOtQ==": {
+      "description": "Chat error when the database is unavailable",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Verilere şu anda ulaşılamıyor. Birazdan tekrar dene.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "D0n+k4MkEpL4BwlcY1Ry2A==": {
+      "description": "Chat error when the polled job has expired",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Bu sonucun süresi doldu. Aramayı yeniden başlat.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "QSc3sFZPYfHp+kFz3tszhw==": {
+      "description": "Chat error when the network request fails",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Sunucuya ulaşılamıyor. Bağlantını kontrol edip tekrar dene.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "UyksqmFFZPI9ogRm7XekcQ==": {
+      "description": "Generic chat error message",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Beklenmeyen bir hata oluştu. Birazdan tekrar dene.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "ie525xTP0mEJJatSk8YKpg==": {
+      "description": "Chat job stage: gates",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "İsteğinin bir mahalleyle ilgili olduğunu kontrol ediyorum…",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "a/vj3xPUOXWmGN6YiES+Fg==": {
+      "description": "Chat job stage: concepts",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "İsteğindeki ölçütleri buluyorum…",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "KdrdLDqs0VtC7kumUL0BVg==": {
+      "description": "Chat job stage: directions",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Her ölçütün yönünü netleştiriyorum…",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "ZuFc1TvwrN4q59Mu+P/tlw==": {
+      "description": "Chat job stage: adjustments",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Ölçütleri referans mahalleye göre ayarlıyorum…",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "zsJRjbpVbvr3qfc3QinZWg==": {
+      "description": "Chat job stage: scoring",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Mahalleleri sıralıyorum…",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "hJH3pXhwEtzvyq9MPD3N8Q==": {
+      "description": "Chat job stage while queued",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "İsteğini analiz ediyorum…",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "3GUC6SY/shiTjTmSVpFTuA==": {
+      "description": "Clarification answer meaning more of a metric",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "daha fazla",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "Xz9emHa+Dn2dZOhFWt0yng==": {
+      "description": "Clarification answer meaning less of a metric",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "daha az",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "lU9WcrHfC1zl4e4ouyQNAg==": {
+      "description": "Clarification answer meaning no preference on a metric",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "tercih yok:",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "4w4ODyggiD8BgDqOXpVidA==": {
+      "description": "Aspect the MVP cannot measure yet",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "fiyat",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "HyntNVbqKxkriLZ12kMnQQ==": {
+      "description": "Badge on a match card when some criteria could not be evaluated",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Kısmi tahmin: bu mahalle için bazı veriler eksik.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "eS4uTzIjvGscipcgZSktxg==": {
+      "description": "Button opening the map on a matched neighborhood",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Haritada gör",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "EwG4GmT1b/JYZ2vx7+olDA==": {
+      "description": "Question shown when the person named a district instead of a neighborhood",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Bu ad bir ilçe. Belirli bir mahalle seç:",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "/gnM7XK/J16xApV0ZiYmhg==": {
+      "description": "Question shown when several neighborhoods share the same name",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Bu adla eşleşen birkaç mahalle var. Hangisini kullanmak istiyorsun?",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "rr5tmE1O4c+Lt/bo6d0gTQ==": {
+      "description": "Message shown when the named neighborhood cannot be found in the city",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Bu mahalleyi bu şehirde bulamıyorum. Başka bir mahalle adı dene ya da aradığını kısaca anlat.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "p1etz5MihYRTYqmOjswHRQ==": {
+      "description": "Message shown when the request needs more detail to produce matches",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Senin için en önemli olanı belirt: atmosfer, dükkânlar, yeşil alan veya ulaşım.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "QPk3sHxioriwGM0A6wukbg==": {
+      "description": "Heading of the clarification questions about uncertain criteria",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Netleştirmeme yardım et:",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "gf6kASZPLaBqhGQhijHPgw==": {
+      "description": "Question asking whether the person wants more or less of a metric",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "{metric} daha fazla mı yoksa daha az mı?",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "+jTdeInyQQTUiydqCdU6Aw==": {
+      "description": "Heading of the note explaining what the match result covers",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Bilmen iyi olur",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "KOy1NxTBq46lhjPgdP8M0A==": {
+      "description": "Coverage note: some criteria were understood through an approximate concept",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Yaklaşık değerler:",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "sBP1irYt4yi7O7OL2YFGJA==": {
+      "description": "Coverage note: some criteria were mentioned with contradictory directions",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Çelişen istekler:",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "hoIQGmDSzmRDXEB0xHeM4w==": {
+      "description": "Coverage note: an aspect of the request is not measured yet",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Henüz kapsanmayanlar:",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "IP3njRHna71MyKUAsnD44Q==": {
+      "description": "Sentence showing which neighborhood the person's tastes are compared to",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Zevklerin {name} ({district}) ile karşılaştırılıyor.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "Rcx/pqtkDZWf9ezpd56K/Q==": {
+      "description": "Sentence shown when the message only names a neighborhood",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "{name} haritada açılıyor.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "SnCDZZvpxIXvxs65z6+H/g==": {
+      "description": "Button opening the named neighborhood on the map",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Haritada gör",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "I8zeDouyO4XxyerM93D0Ow==": {
+      "description": "Notice shown when the person mentions price, which the MVP does not measure",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Fiyat henüz dikkate alınmıyor: sonuçlar yalnızca dükkânları, yeşil alanı, ulaşımı ve çevreyi kapsıyor.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "4xqzBK/sFuvWzI6wh9B8zA==": {
+      "description": "Disclosure title explaining how the match result is computed",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Bu sonuç nasıl hesaplanıyor",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "rixGEWCGnWYjz1mEuP+C5w==": {
+      "description": "Explanation of the match result method",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Asistan isteğini okur, ardından kod açık eşikler uygular ve şehrin mahallelerini sıralar. Yüzde, şehre göre göreli bir göstergedir, olasılık değildir.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "E/Z7hplUMvg16RaxOkLcVg==": {
+      "description": "Label showing the matching method version",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Yöntem {version}.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "G1SBBENQdqPKYr/GZ55JBQ==": {
+      "description": "Subtitle explaining that the chat produces a match result",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Senin için önemli olanı yaz: asistan şehrin mahallelerini karşılaştırır ve seçimlerini açıklar.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "yiNGwHL3szbEIdrLEh1bdg==": {
+      "description": "Error shown in the chat when the city cannot be loaded",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Şehir şu anda kullanılamıyor. Sohbetin mahalle aramak için şehre ihtiyacı var.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "fdL+DVKLe6DNghHe/Jnn4w==": {
+      "description": "Button retrying the city request",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Tekrar dene",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "wKkp3HYCJg1UYy1RGv1oJQ==": {
+      "description": "Label above the example messages in the chat view",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Örneğin dene",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "dhdHCgRIi/cze3qMDdVjuw==": {
+      "description": "Chat status while the turn is submitted",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Analizi başlatıyorum…",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "5977yQeJUTRdfQZkbqkylw==": {
+      "description": "Button cancelling the running chat analysis",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "İptal",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "95uJ7ueJFzxKct9tLFJ5Zg==": {
+      "description": "Hint shown when the AI is unavailable, pointing to the static suggestions",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Yukarıdaki öneriler asistan geri geldiğinde yeniden kullanılabilir.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "FogHj/RyBEMmsbEZJWXziA==": {
+      "description": "Button retrying the last chat message",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Tekrar dene",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "z3HX1FAuEZwiRR/E5tps5g==": {
+      "description": "Empty state shown before the first chat message",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Henüz sonuç yok: başlamak için aradığın mahalleyi anlat.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "wNv/1i8ma6T006UXa8RPhg==": {
+      "description": "Chat suggestion label: a calm neighborhood",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Sakin",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "objD6Yz5tCxUf0ArtYc+IA==": {
+      "description": "Chat suggestion message sent when the visitor clicks Calme",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Yeşil alanı ve kafeleri olan sakin bir mahalle",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "mh+qnRQEtZAS2ya3cVGBvQ==": {
+      "description": "Chat suggestion label: cafés and restaurants",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Kafeler",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "q49U1S54lXIy4C2GeJxHWg==": {
+      "description": "Chat suggestion message sent when the visitor clicks Cafés",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Bol kafe ve restoranı olan canlı bir mahalle",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "EZdTD+uhzY8D2wUDqtgnng==": {
+      "description": "Chat suggestion label: close to public transport",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Metroya yakın",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "HlYQKpfyZEfagg9dkyybBQ==": {
+      "description": "Chat suggestion message sent when the visitor clicks Métro proche",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Ulaşımı iyi, metroya yakın bir mahalle",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "s8B0ueoClofV0DCSbgIr+w==": {
+      "description": "Approximated concept: a calm neighborhood",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "sakinlik",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "eVlyXby71peKHi3DZeRJkQ==": {
+      "description": "Approximated concept: a lively neighborhood",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "canlılık",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "jiEt3dBpNRihGAwvx8y3eg==": {
+      "description": "Approximated concept: a family-friendly neighborhood",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "aile dostu bir ortam",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "qKQQQMz+uj/GS9aiG6t0IQ==": {
+      "description": "Approximated concept: a student-friendly neighborhood",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "öğrenci dostu bir ortam",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "zPwkq22r+pMb/IN5vv+6bw==": {
+      "description": "Approximated concept: a neighborhood convenient for daily life",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "günlük hayat kolaylığı",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "ith43MRIs9ay/E14Qd+uow==": {
+      "description": "Label before the list of criteria that support a match",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Bu mahalleyi destekleyen ölçütler:",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "MGoVgJGVE4/KeLuMsqnZpA==": {
+      "description": "Label before the list of criteria that work against a match",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Aleyhine sayılan ölçütler:",
           "variations": {}
         }
       ],

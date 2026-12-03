@@ -69,8 +69,13 @@ export const loginInputSchema = z.object({
 }) satisfies z.ZodType<ApiSchemas["LoginRequest"]>;
 
 export type AccountSession = z.infer<typeof meResponseSchema>;
+
 export type AdminUser = z.infer<typeof adminUserSchema>;
+
 export type FavoriteItem = z.infer<typeof favoriteSchema>;
+
 export type RegisterInput = z.infer<typeof registerInputSchema>;
+
 export type LoginInput = z.infer<typeof loginInputSchema>;
+
 export type ConfirmEmailInput = z.infer<typeof confirmEmailInputSchema>;

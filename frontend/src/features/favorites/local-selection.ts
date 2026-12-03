@@ -8,6 +8,7 @@ function browserStorage(): AccountStorage | null {
   if (typeof window === "undefined") {
     return null;
   }
+
   try {
     return window.localStorage;
   } catch {
@@ -28,17 +29,22 @@ export function readLocalFavoriteIds(
 
   try {
     const storedValue = storage.getItem(LOCAL_FAVORITES_KEY);
+
     if (storedValue === null) {
       return [];
     }
+
     const parsedValue: unknown = JSON.parse(storedValue);
+
     if (!Array.isArray(parsedValue)) {
       return [];
     }
+
     const validIds = parsedValue.filter(
       (value): value is string =>
         typeof value === "string" && value.length > 0 && value.length <= MAX_TARGET_ID_LENGTH,
     );
+
     return uniqueIds(validIds).slice(0, MAX_LOCAL_FAVORITES);
   } catch {
     return [];
@@ -56,8 +62,10 @@ export function writeLocalFavoriteIds(
   try {
     if (ids.length === 0) {
       storage.removeItem(LOCAL_FAVORITES_KEY);
+
       return;
     }
+
     storage.setItem(
       LOCAL_FAVORITES_KEY,
       JSON.stringify(uniqueIds(ids).slice(0, MAX_LOCAL_FAVORITES)),
@@ -77,5 +85,6 @@ export function mergeFavoriteIds({
   const remote = uniqueIds(remoteIds);
   const remoteSet = new Set(remote);
   const uploadIds = uniqueIds(localIds).filter((targetId) => !remoteSet.has(targetId));
+
   return { mergedIds: [...remote, ...uploadIds], uploadIds };
 }

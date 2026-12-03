@@ -8,15 +8,15 @@ Le frontend **affiche et manipule l'état de la vue**. Il ne calcule ni score, n
 
 Trois vues de même niveau, reliées par une barre de navigation toujours visible (en bas sur mobile, en haut sur bureau) et par un bouton **« Voir sur la carte »** :
 
-| Vue         | Rôle                                                                                                                         |
-| ----------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| **Chat**    | Écrire ce qu'on cherche ; critères compris (puces modifiables) ; 5 à 10 résultats en cartes. Alternative aux filtres manuels |
-| **Carte**   | Quartiers colorés, filtres manuels, fiche de quartier, isochrones                                                            |
-| **Données** | Liste de classement par métrique brute : regroupée par district, triable, valeurs brutes avec unité et date                  |
+| Vue         | Rôle                                                                                                                              |
+| ----------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| **Chat**    | Écrire ce qu'on cherche ; résultat de correspondance (jusqu'à 10 cartes avec pourcentage et raisons) ; aucune édition de critères |
+| **Carte**   | Quartiers colorés (lentille : catégories + métrique affichée), fiche de quartier, isochrones                                      |
+| **Données** | Liste de classement par métrique brute : regroupée par district, triable, valeurs brutes avec unité et date                       |
 
 Navigation mobile : la barre reste **en haut**, sur deux lignes sous `sm` (marque et sélecteurs, puis les trois vues), ce qui supprime le débordement horizontal. La variante **barre en bas est abandonnée** (décision du 17/10/2026) ; `../docs/ux-ui-review.md` reste le tableau de suivi (document de travail local : `docs/` est ignoré par Git).
 
-Chaque vue est adressable : `/` (accueil), `/chat`, `/map`, `/data`, avec le quartier sélectionné (`neighborhood`) et la métrique de classement (`sort`, `order`) dans l'URL. Un lien partagé ou un rafraîchissement recharge la même vue. Les comptes sont facultatifs : `/login`, `/signup`, `/confirm-email`, `/favorites` et `/admin/users` s'ajoutent aux trois vues, sans jamais conditionner la carte, le chat ni les données.
+Chaque vue est adressable : `/` (accueil), `/chat`, `/map`, `/data`, avec le quartier sélectionné (`neighborhood`) et la métrique de classement (`sort`, `order`) dans l'URL. Un lien partagé ou un rafraîchissement recharge la même vue.
 
 ## Pile
 
@@ -50,9 +50,6 @@ src/
 │   ├── chat-view/            # vue Chat
 │   ├── map-view/             # vue Carte (couches, commandes de carte, fiches)
 │   ├── data-view/            # vue Données (tableau de classement)
-│   ├── accounts/             # session, connexion, inscription, confirmation, menu de compte, administration
-│   ├── favorites/            # favoris locaux (localStorage) puis fusionnés après connexion
-│   ├── administration/       # liste des comptes (réservée au rôle admin)
 │   ├── neighborhood-detail/
 │   ├── compare/
 │   ├── selection/            # quartiers enregistrés (localStorage)
@@ -70,43 +67,45 @@ Pas de `utils`, `helpers`, `common`, `misc`. Du code partagé n'existe que quand
 
 Source de vérité : `../backend/openapi/openapi.v1.json`. Ne jamais deviner un champ : regénérer les types. Besoin d'un changement de contrat : le noter dans `../docs/contract-requests.md`.
 
-| Endpoint                                                              | Usage côté frontend                                                          |
-| --------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| `GET /api/v1/cities`                                                  | liste des villes                                                             |
-| `GET /api/v1/cities/{cityId}/neighborhoods`                           | géométries simplifiées, cacheables                                           |
-| `GET /api/v1/metrics`                                                 | définitions, source, date                                                    |
-| `GET /api/v1/cities/{cityId}/metric-values?metrics=`                  | valeurs compactes pour la carte et le tableau                                |
-| `GET /api/v1/neighborhoods/{id}` et `/metrics`                        | fiche détail                                                                 |
-| `POST /api/v1/compare`                                                | 2 à 4 quartiers                                                              |
-| `POST /api/v1/match`                                                  | classement **expliqué** : score, couverture, contributions                   |
-| `POST /api/v1/preferences/parse`                                      | optionnel : texte libre → préférences proposées                              |
-| `POST /api/v1/chat/turn`                                              | optionnel (phase IA) : message → `message` composé par gabarit + `actions[]` |
-| `GET /api/v1/neighborhoods/{id}/isochrone`, `POST /api/v1/isochrones` | isochrones (quota)                                                           |
-| `GET /api/v1/health`                                                  | santé, dont `ai: disabled \| warming \| ready \| unavailable`                |
-| `GET /api/v1/auth/csrf`                                               | jeton anti-falsification pour toute écriture authentifiée                    |
-| `POST /api/v1/auth/register`, `/confirm-email`, `/login`, `/logout`   | comptes facultatifs ; cookie de session `ne.session`                         |
-| `GET /api/v1/me`, `/me/favorites`                                     | profil connecté et favoris privés                                            |
-| `GET /api/v1/admin/users`, `DELETE /api/v1/admin/users/{id}`          | administration des comptes (rôle `admin`)                                    |
+| Endpoint                                                              | Usage côté frontend                                                                                         |
+| --------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `GET /api/v1/cities`                                                  | liste des villes                                                                                            |
+| `GET /api/v1/cities/{cityId}/neighborhoods`                           | géométries simplifiées, cacheables                                                                          |
+| `GET /api/v1/metrics`                                                 | définitions, source, date                                                                                   |
+| `GET /api/v1/cities/{cityId}/metric-values?metrics=`                  | valeurs compactes pour la carte et le tableau                                                               |
+| `GET /api/v1/neighborhoods/{id}` et `/metrics`                        | fiche détail                                                                                                |
+| `POST /api/v1/compare`                                                | 2 à 4 quartiers                                                                                             |
+| `POST /api/v1/match`                                                  | interne au backend : le client n'envoie jamais de critères, le résultat arrive par `chat/turn`              |
+| `POST /api/v1/preferences/parse`                                      | retiré : ancienne étape interne, remplacée par `chat/turn`                                                  |
+| `POST /api/v1/chat/turn`                                              | `{cityId,message,locale}` → `202 {jobId,status}` ; le résultat arrive par la tâche (`../docs/judgments.md`) |
+| `GET /api/v1/ai/jobs/{jobId}` et `DELETE`                             | état (`queued`, `running`, `succeeded`, `failed`, `cancelled`), `stage`, résultat, erreur ; `DELETE` annule |
+| `GET /api/v1/neighborhoods/{id}/isochrone`, `POST /api/v1/isochrones` | isochrones (quota)                                                                                          |
+| `GET /api/v1/health`                                                  | santé, dont `ai: disabled \| warming \| ready \| unavailable`                                               |
 
-Erreurs : `application/problem+json` avec un `code` stable pour les endpoints de lecture ; les endpoints de comptes renvoient `application/json` sous la forme `{ code, errors }`. États à gérer explicitement : `ai_disabled`, `ai_unavailable`, `ai_busy` (503), `ai_timeout` (504), `isochrone_quota_exceeded` (503), `not_a_neighborhood_request` (422), `invalid_text` (422), `validation_failed` (400), `invalid_credentials` (401), `email_not_confirmed` (403), `account_locked` (423), `rate_limited` (429).
+Erreurs : `application/problem+json` avec un `code` stable. À l'envoi : `invalid_city`, `invalid_text` (400), `ai_busy` (429), `ai_disabled` / `database_unavailable` (503), `job_not_found` (404). Dans la tâche : `ai_unavailable`, `ai_timeout`, `no_metrics`, `not_neighborhood_request`, `city_not_found`, `database_unavailable`. Tous ces codes ont un message d'interface dédié.
 
-## Critères : un seul état pour les trois vues
+## Correspondance : un résultat, jamais de critères à éditer
 
-- Un objet `Criteria` (`features/criteria/criteria.ts` : liste de `{ metricKey, weight }`) est l'unique source de vérité. Le chat écrit la liste, la lentille de la carte et la vue Données la lisent et peuvent retirer un critère ; les fonctions pures `withWeight`, `toggleCriterion`, `withoutCriterion` sont la seule porte d'écriture, les vues n'ont jamais de copie locale.
-- Il est **encodé dans l'URL** (`?criteria=quiet,cafes:0.6`) par `features/criteria/criteria-url.ts` : grammaire `metricKey[:weight]` séparée par des virgules, poids omis quand il vaut 1, clé validée comme un slug borné, liste bornée en longueur et en nombre, premier poids gagnant en cas de doublon. `app/url-state.ts` valide puis **canonicalise** la valeur (un état et sa chaîne se reconstruisent à l'identique : aller-retour testé dans `criteria-url.test.ts` et `url-state.test.ts`).
-- Le **texte libre** du chat ne va pas dans l'URL (décision du 17/10/2026 : un lien partagé ne doit pas exposer la recherche tapée) ; il reste local à la vue. Les critères suggérés, eux, voyagent.
-- Restent à venir, avec les définitions de métriques et le classement du backend : les **curseurs de poids** (`weight` est déjà porté par le modèle et l'URL, rien ne l'écrit encore), la colonne « Score selon tes critères », le quartier de **référence** et la marque `source: "ai"` (« proposé par l'IA »). Ces deux derniers n'ont pas encore de producteur : ne pas les encoder avant qu'un flux les remplisse.
-- Changements immédiats, **sans bouton « Appliquer »** ; debounce sur les curseurs ; pas de requête à chaque `mousemove`.
+- Décision du 22 novembre 2026 : les **critères sont internes au matching** (`../docs/judgments.md`). Le frontend ne construit, n'édite ni n'encode aucun critère ; la lentille de la carte ne contient que des **catégories** et une **métrique affichée**.
+- **Cible** : un seul état partagé, le **résultat de correspondance** du dernier tour du chat (`matches` avec `matchPercent`, `reasons`, `limits`, `reference`, `coverage`). Le chat, la carte (couche « Correspondance ») et la vue Données (colonne « Correspondance ») le liront ; aucune vue n'en gardera de copie locale. **Pas encore implémenté** : le résultat vit pour l'instant dans `features/chat-view`, et la carte n'affiche pas de couche « Correspondance ».
+- Le serveur renvoie des **codes** (`metricKey`, `effect`, code d'action) ; le frontend fabrique les phrases (fbtee) et n'affiche **jamais** de probabilité brute. `matchPercent` est un indice relatif à la ville, pas une probabilité.
+- `coverage` est affichée honnêtement : `approximated` (« calme » est une approximation), `conflicts`, `notCovered` (« Le prix n'est pas encore pris en compte »). Le texte de la personne ne va jamais dans l'URL (décision du 17/10/2026).
+- **URL : à décider.** Reste à choisir si un lien rouvre le même résultat (identifiant de résultat stocké côté serveur, sans le texte, durée limitée) ou seulement la même vue (centre, zoom, métrique).
+- **Transition :** le chat ne lit plus `?criteria=` ; `features/criteria` ne sert plus qu'à la carte et à la vue Données, en attendant la couche « Correspondance ». Ne rien y ajouter.
+- Changements immédiats, **sans bouton « Appliquer »** ; pas de requête à chaque `mousemove`.
 
 ## Vue Chat
 
-- Un champ de saisie ; le texte brut part tel quel (jamais reformulé côté client). Langues du texte libre : français et anglais ; turc en bêta (avertissement `locale_experimental`).
-- Les critères s'affichent en **boutons de critère** sous le champ : pressé = critère actif dans l'état partagé (`features/criteria`), un second clic le retire. Aucune palette codée en dur dans la vue : la liste des métriques proposées est `features/criteria/sample-metrics.ts`, à remplacer par `GET /api/v1/metrics`. Le texte libre ajoute une puce locale, **hors URL** (elle ne survit pas à un partage, décision assumée).
-- Réponse : `message` (déjà composé par gabarit côté backend, affiché tel quel) et `actions[]`. Le frontend **n'écrit jamais de phrase d'explication lui-même**.
-- Les `actions[]` sont validées avec zod puis exécutées : `setCriteria`, `showMatches`, `fitBounds`, `highlight`, `openCard`, `ask`, `setLayer`. Une action inconnue est ignorée et journalisée en développement, jamais exécutée au hasard.
-- `ask` : question de clarification avec choix rapides (par exemple choisir un quartier précis d'un district, ou résoudre `reference_ambiguous`).
-- IA indisponible (`ai_disabled`, `ai_unavailable`, `ai_busy`, `ai_timeout`) : on masque ou désactive la saisie du chat et on propose le panneau de critères manuel ; la recherche par nom de quartier continue de marcher. Message hors sujet (`not_a_neighborhood_request`) : un message neutre invitant à décrire le quartier recherché.
-- Référence de niveau district : afficher la puce « moyenne du district X » (`reference.profile = "district_weighted_mean"`) avec l'option de choisir un mahalle précis.
+- Un champ de saisie ; le texte brut part tel quel (jamais reformulé côté client). Langues du texte libre : français et anglais ; turc en bêta. La locale envoyée au modèle est `fr`, `en` ou `tr` ; l'arabe retombe sur `en`.
+- Sous le champ, des **suggestions cliquables** (étiquette « Essaie par exemple » : Calme, Cafés, Métro proche). Un clic **envoie un message** dans le chat, comme si la personne l'avait écrit ; ce ne sont pas des critères que la personne règle. La liste est fixe, fournie par le code et localisée.
+- Envoi : `POST /api/v1/chat/turn` avec `{cityId,message,locale}` → `202 {jobId,status}`. Le client ne construit ni n'envoie aucun critère. Il interroge ensuite `GET /api/v1/ai/jobs/{jobId}` (polling ~700 ms, pas de SSE) et affiche l'étape (`stage`) ; « Annuler » envoie `DELETE` sur la tâche. Une nouvelle demande annule la précédente.
+- Résultat d'un tour : `matches` (jusqu'à 10 cartes avec `matchPercent`, `isPartial`, `reasons`, `limits`), `reference`, `coverage`, `actions[]` et `methodVersion`. Le pourcentage est un indice relatif à la ville, jamais une probabilité ; il est formaté par `Intl.NumberFormat` et jamais recalculé.
+- Les `actions[]` sont validées avec zod puis interprétées par leur code : `ask` (`reference_is_district`, `reference_ambiguous`, `reference_not_found`, `clarify`, `direction_uncertain`), `open` (`neighborhood`), `notice` (`unsupported_price`). Une action inconnue est ignorée, jamais exécutée au hasard.
+- Les phrases d'interface sont composées **côté frontend à partir des codes** (fbtee) ; le backend ne renvoie pas de `message`. Les noms de métriques viennent de `GET /api/v1/metrics` (repli : clé brute).
+- Critère incertain (`coverage.uncertain`) : une **question gabarit** sous les résultats (« Plus ou moins de {sujet} ? », boutons Plus, Moins, Peu importe). Le clic renvoie au backend le message original enrichi de la direction (pas d'état serveur entre deux tours) ; le modèle est rappelé et le code décide à nouveau.
+- Référence de niveau district : le serveur ne renvoie pas de score de district ; il répond avec `reference_is_district` et la liste des mahalles du district. Un nom seul (`open`) affiche la carte du quartier sans appel au modèle.
+- IA indisponible (`ai_disabled`, `ai_unavailable`, `ai_busy`, `ai_timeout`) : le chat **reste affiché** avec son état (« l'assistant est indisponible ») et ses suggestions cliquables ; la carte, la vue Données et la recherche par nom de quartier continuent de marcher. Message hors sujet (`not_neighborhood_request`) : un message neutre invitant à décrire le quartier recherché.
+- `coverage` est affichée honnêtement : `approximated` (« calme » est une approximation), `conflicts` (souhaits contradictoires), `notCovered` (« Le prix n'est pas encore pris en compte »). Aucune probabilité brute, aucune phrase d'explication inventée au-delà des gabarits.
 
 ## Vue Carte
 
@@ -129,7 +128,7 @@ Erreurs : `application/problem+json` avec un `code` stable pour les endpoints de
 - Une valeur héritée du district (`quality_flag = inherited`) est étiquetée « valeur du district ».
 - **Fiche de quartier** : `GET /api/v1/neighborhoods/{id}/metrics` renvoie toutes les métriques du quartier, sans nom ni unité ; la fiche les joint aux définitions de `GET /api/v1/metrics` (`neighborhood-metric-rows.ts`). Présentation choisie le 14/11/2026 après comparaison de cinq variantes : **liste compacte** (une ligne par métrique, valeur brute + unité, tout visible sans défiler), **filtre local** par nom de métrique (`filterNeighborhoodMetricRows`), **jauge de position normalisée** sous chaque ligne et **provenance dépliable** (catégorie, source, date d'observation, période, valeur normalisée sur 1). Pas de regroupement par catégorie : il coûtait trop de hauteur pour l'information apportée. La jauge porte `normalized` (0–1), jamais un score inventé, et la valeur normalisée est aussi écrite en texte pour l'accessibilité. Une métrique sans valeur s'affiche « pas de donnée », jamais un zéro.
 - Une **vue liste** synchronisée avec la carte est toujours disponible (accessibilité, petits écrans).
-- La lentille rappelle les **critères partagés** (les mêmes que le chat et la vue Données) et permet d'en retirer ; son groupe **« Catégories »** liste les catégories réellement publiées par `GET /api/v1/metrics` (traduites par `localizedCategory`, sinon brutes) et filtre la liste des métriques ; son groupe **« Métrique affichée »** choisit la métrique de la couche choroplèthe et écrit `sort`/`order` (même état que la vue Données). La métrique affichée reste toujours listée, même hors des catégories cochées, pour que le groupe ne perde jamais son état coché ; aucune catégorie cochée = toutes les métriques. Appliquer une catégorie anime la hauteur du champ des métriques et fait reparaître sa liste en fondu (180 ms de hauteur, 140 ms d'opacité, `--ease-out`) : les sections suivantes glissent au lieu de sauter. `prefers-reduced-motion` supprime le mouvement et ne garde qu'un fondu court. Les curseurs de poids viendront avec le classement du backend. « Fond de carte » et « Couches » ont été retirés le 16/11/2026 : le fond suit le thème (`VITE_BASEMAP_STYLE_URL` / `VITE_BASEMAP_DARK_STYLE_URL`) et aucune couche métro, parcs ou isochrone n'a de producteur ; ne les réintroduire qu'avec une source réelle. Son en-tête reste fixe : le panneau est `overflow-clip` et seul son contenu interne défile, pour qu'un focus sur un filtre ne déplace pas le panneau lui-même.
+- La lentille ne contient **aucun critère** (décision du 22 novembre 2026 : les critères n'existent que dans le matching, la personne ne les édite jamais) ; son groupe **« Catégories »** liste les catégories réellement publiées par `GET /api/v1/metrics` (traduites par `localizedCategory`, sinon brutes) et filtre la liste des métriques ; son groupe **« Métrique affichée »** choisit la métrique de la couche choroplèthe et écrit `sort`/`order` (même état que la vue Données). La métrique affichée reste toujours listée, même hors des catégories cochées, pour que le groupe ne perde jamais son état coché ; aucune catégorie cochée = toutes les métriques. Appliquer une catégorie anime la hauteur du champ des métriques et fait reparaître sa liste en fondu (180 ms de hauteur, 140 ms d'opacité, `--ease-out`) : les sections suivantes glissent au lieu de sauter. `prefers-reduced-motion` supprime le mouvement et ne garde qu'un fondu court. Aucun curseur de poids ni critère n'est ajouté ici (décision du 22 novembre 2026). « Fond de carte » et « Couches » ont été retirés le 16/11/2026 : le fond suit le thème (`VITE_BASEMAP_STYLE_URL` / `VITE_BASEMAP_DARK_STYLE_URL`) et aucune couche métro, parcs ou isochrone n'a de producteur ; ne les réintroduire qu'avec une source réelle. Son en-tête reste fixe : le panneau est `overflow-clip` et seul son contenu interne défile, pour qu'un focus sur un filtre ne déplace pas le panneau lui-même.
 - Budgets : changement de couche < 100 ms sans requête réseau ; premier affichage < 2 s.
 - Mobile : feuille basse à trois crans, zones tactiles ≥ 44 px, rien ne dépend du survol.
 
@@ -138,8 +137,8 @@ Erreurs : `application/problem+json` avec un `code` stable pour les endpoints de
 - **Liste de classement, pas un tableau exhaustif** : une ligne par quartier, **une seule colonne de métrique** — la métrique triée, sinon `population_density` — et une action carte. Une deuxième colonne de contexte a été retirée le 20 novembre 2026 : deux valeurs côte à côte prêtaient à confusion et le détail complet vit sur la carte. La valeur brute, son unité et sa date restent dans l'en-tête, sauf sur écran compact où l'unité et la date sont masquées visuellement (l'unité reste lue par cellule, la date reste dans la liste des sources sous la table). Les onze métriques publiées se consultent dans la **fiche de quartier sur la carte** ; aucune ligne ne se déplie. Les sources et licences sont accessibles sous la table.
 - Tri par colonne ou par le **sélecteur « Trier par »** de la barre d'outils, **état dans l'URL** (`sort`, `order`) donc partageable ; le tri est aussi le **choix de la métrique affichée sur la carte** (voir plus bas). Le sélecteur liste « Ordre alphabétique » puis **toutes les métriques publiées** par `GET /api/v1/metrics` ; choisir une métrique écrit le tri **meilleur d'abord** selon sa polarité (`descending` si `higher_is_better`, `ascending` si `lower_is_better`, `descending` si `neutral`) via `metric-sort-choice.ts`. Un troisième clic sur l'en-tête actif retire le tri : le tableau repasse à l'ordre alphabétique avec `population_density` en colonne et la carte à la densité de population. Valeur manquante : toujours en fin de tri, jamais un zéro.
 - Le filtre texte (nom de quartier ou de district) est **local à la table** et ne va pas dans l'URL : il ne change pas la carte et n'a pas à survivre à un partage.
-- Les critères actifs restent rappelés **au-dessus du tableau** (groupe « Critères actifs », retirables) et un critère que `/metrics` ne publie pas est nommé, jamais ignoré en silence ; ils ne décident plus des colonnes.
-- La colonne composite s'appelle « Score selon tes critères » et **n'existe que si des poids sont réglés** ; il n'y a jamais de score global par défaut (règle de `../AGENTS.md`). Le score venant du backend, cette colonne attend `POST /api/v1/match`.
+- Aucun critère n'est rappelé ni retirable dans cette vue (décision du 22 novembre 2026).
+- La colonne « Correspondance » (indice du dernier tour du chat) **n'existe que si le chat a produit un résultat** ; il n'y a jamais de score global par défaut (règle de `../AGENTS.md`). Le résultat vient de `chat/turn`.
 - Chaque ligne porte une **action carte** compacte (icône, `aria-label` « Voir sur la carte ») et le nom du quartier est lui aussi un lien vers la carte.
 - La table affiche **50 quartiers par page** (pagination locale, jamais dans l'URL) ; le rang reste global (la page 2 commence au rang 51) et la navigation se fait par « Précédent / Suivant ». Changer de tri ou de recherche revient à la première page. **En dernière page, « Suivant » cède sa place à « Revenir au début »** (libellé court « Début » sur écran compact) : la fin de la liste n'est jamais une impasse, et aucun quatrième bouton permanent n'est ajouté. La pagination borne le rendu : les 964 mahalles d'Istanbul ne sont jamais toutes montées en même temps. Elle reste **locale** : une requête paginée côté API serait un changement de contrat pour un volume que le client tient sans difficulté. TanStack Table v9 réinitialiserait la page à chaque nouvelle identité du tableau de lignes (`autoResetPageIndex`, actif par défaut) : l'option est désactivée et la remise à zéro est **explicite** (`pageResetKey` sur tri, recherche et regroupement), sinon « Suivant » revient aussitôt à la page 1.
 - Précision d'affichage maîtrisée : `8,2 cafés/km²`, pas `8,237491`.
@@ -240,5 +239,5 @@ vp exec fbtee translate --source-strings source_strings.json --translations "tra
 1. `vp check` et `vp test` passent, une seule fois avant le résumé final.
 2. Types régénérés si le contrat a changé ; aucun fichier de `generated/` édité à la main.
 3. Aucune couleur en dur, aucun texte en dur (fbtee), aucun barrel file ; chaînes traduites dans `translations/*.json` et `mise i18n` relancé.
-4. La vue fonctionne **sans IA** (chat masqué, curseurs et recherche par nom opérationnels).
+4. La carte et la vue Données fonctionnent **sans IA** ; le chat affiche l'état « IA indisponible » et ses suggestions cliquables.
 5. Budgets de performance respectés ; attribution visible.

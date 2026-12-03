@@ -17,7 +17,7 @@ import {
 import { HomeView } from "../features/home-view/home-view";
 import { ChatView } from "../features/chat-view/chat-view";
 import { DataView } from "../features/data-view/data-view";
-import { toggleCriterion, withoutCriterion, type Criteria } from "../features/criteria/criteria";
+import { withoutCriterion, type Criteria } from "../features/criteria/criteria";
 import { AccountMenu } from "../features/accounts/account-menu";
 import {
   accountActionResultFromError,
@@ -97,17 +97,9 @@ export function HomeRoute() {
 }
 
 export function ChatRoute() {
-  const search = useSearch({ from: "/chat" });
   const openMapAt = useOpenMapAt();
-  const changeCriterion = useCriterionWriter(viewPath("chat"));
 
-  return (
-    <ChatView
-      criteria={criteriaFromSearch(search)}
-      onToggleCriterion={(metricKey) => changeCriterion(metricKey, toggleCriterion)}
-      onShowOnMap={openMapAt}
-    />
-  );
+  return <ChatView onShowOnMap={openMapAt} />;
 }
 
 export function MapRoute() {
@@ -178,6 +170,7 @@ export function LoginRoute() {
         try {
           await loginMutation.mutateAsync(input);
           await navigate({ to: "/" });
+
           return { status: "success" };
         } catch (error) {
           return accountActionResultFromError(error);
@@ -199,6 +192,7 @@ export function SignupRoute() {
       onSubmit={async (input): Promise<AccountActionResult> => {
         try {
           await registerMutation.mutateAsync(input);
+
           return { status: "success" };
         } catch (error) {
           return accountActionResultFromError(error);
@@ -212,20 +206,24 @@ export function SignupRoute() {
 export function ConfirmEmailRoute() {
   const navigate = useNavigate();
   const { mutate, isError, isSuccess, error } = useConfirmEmailMutation();
+
   const [credentials] = useState(() =>
     confirmationCredentialsFromSearch(typeof window === "undefined" ? "" : window.location.search),
   );
+
   const hasRequestedConfirmation = useRef(false);
 
   useEffect(() => {
     if (credentials === null || hasRequestedConfirmation.current) {
       return;
     }
+
     hasRequestedConfirmation.current = true;
     mutate(credentials);
   }, [credentials, mutate]);
 
   let status: ConfirmEmailStatus = { status: "verifying" };
+
   if (credentials === null) {
     status = { status: "error", code: "invalid_token", errors: [] };
   } else if (isSuccess) {
