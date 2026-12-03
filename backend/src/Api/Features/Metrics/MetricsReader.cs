@@ -95,6 +95,50 @@ public static class MetricsReader
             .ToList();
     }
 
+    public static async Task<IReadOnlyDictionary<string, string>> ReadPolaritiesAsync(
+        NpgsqlDataSource dataSource,
+        IReadOnlyList<string> metricKeys,
+        CancellationToken cancellationToken)
+    {
+        const string sql = """
+            SELECT key, polarity
+            FROM metric_definition
+            WHERE key = ANY(@metric_keys)
+            """;
+
+        var polarities = new Dictionary<string, string>(StringComparer.Ordinal);
+        await using var command = dataSource.CreateCommand(sql);
+        command.Parameters.AddWithValue("metric_keys", metricKeys.ToArray());
+        await using var reader = await command.ExecuteReaderAsync(cancellationToken);
+        while (await reader.ReadAsync(cancellationToken))
+        {
+            polarities[reader.GetString(0)] = reader.GetString(1);
+        }
+
+        return polarities;
+    }
+
+    public static async Task<IReadOnlySet<string>> ReadAllKnownKeysAsync(
+        NpgsqlDataSource dataSource,
+        CancellationToken cancellationToken)
+    {
+        const string sql = """
+            SELECT key
+            FROM metric_definition
+            """;
+
+        await using var command = dataSource.CreateCommand(sql);
+        await using var reader = await command.ExecuteReaderAsync(cancellationToken);
+
+        var keys = new HashSet<string>(StringComparer.Ordinal);
+        while (await reader.ReadAsync(cancellationToken))
+        {
+            keys.Add(reader.GetString(0));
+        }
+
+        return keys;
+    }
+
     public static async Task<IReadOnlySet<string>> ReadKnownKeysAsync(
         NpgsqlDataSource dataSource,
         IReadOnlyList<string> metricKeys,

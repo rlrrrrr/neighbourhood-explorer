@@ -25,7 +25,7 @@ public class HealthEndpointTests
     }
 
     [Fact]
-    public async Task Health_reports_unavailable_ai_when_enabled_without_model()
+    public async Task Health_reports_ready_ai_when_the_deterministic_fake_model_is_enabled()
     {
         using var factory = CreateFactory(aiEnabled: "true");
         using var client = factory.CreateClient();
@@ -35,7 +35,7 @@ public class HealthEndpointTests
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         var health = await response.Content.ReadFromJsonAsync<HealthResponse>();
         Assert.NotNull(health);
-        Assert.Equal("unavailable", health.Ai);
+        Assert.Equal("ready", health.Ai);
     }
 
     private static WebApplicationFactory<Program> CreateFactory(string aiEnabled) =>

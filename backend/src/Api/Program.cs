@@ -6,11 +6,34 @@ using Microsoft.AspNetCore.ResponseCompression;
 using Microsoft.EntityFrameworkCore;
 using NeighbourhoodExplorer.Api;
 using NeighbourhoodExplorer.Api.Features.Accounts;
+using NeighbourhoodExplorer.Api.Features.Chat;
 using NeighbourhoodExplorer.Api.Features.Geography;
+using NeighbourhoodExplorer.Api.Features.Judgments;
+using NeighbourhoodExplorer.Api.Features.Matching;
 using NeighbourhoodExplorer.Api.Features.Metrics;
 using Npgsql;
 
 var builder = WebApplication.CreateBuilder(args);
+
+var aiOptions = AiOptions.FromConfiguration(builder.Configuration);
+aiOptions.Validate();
+
+builder.Services.AddSingleton(aiOptions);
+builder.Services.AddSingleton(TimeProvider.System);
+builder.Services.AddSingleton<AiAvailability>();
+builder.Services.AddHttpClient("clef", client => ClefJudgmentModel.ConfigureHttpClient(client, aiOptions));
+builder.Services.AddSingleton<IJudgmentModel>(services => !aiOptions.Enabled
+    ? new DisabledJudgmentModel()
+    : aiOptions.UsesRemoteModel
+        ? new ClefJudgmentModel(
+            services.GetRequiredService<IHttpClientFactory>().CreateClient("clef"),
+            aiOptions)
+        : new FakeJudgmentModel());
+builder.Services.AddSingleton<ChatTurnPipeline>();
+builder.Services.AddSingleton<AiJobStore>();
+builder.Services.AddSingleton<AiJobQueue>();
+builder.Services.AddHostedService<AiJobWorker>();
+builder.Services.AddHostedService<AiWarmupService>();
 
 var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>()
     ?? ["http://localhost:5173"];
@@ -121,7 +144,6 @@ if (databaseConnectionString is not null)
     });
 
     builder.Services.AddAuthorization();
-    builder.Services.AddSingleton(TimeProvider.System);
     builder.Services.AddSingleton<AdminAccounts>();
     builder.Services.AddScoped<AccountEmailDelivery>();
     builder.Services.AddScoped<IEmailSender, FakeEmailSender>();
@@ -135,12 +157,21 @@ app.UseResponseCompression();
 
 if (databaseConnectionString is not null)
 {
-    using var migrationScope = app.Services.CreateScope();
-    await migrationScope.ServiceProvider
-        .GetRequiredService<AccountsDbContext>()
-        .Database.MigrateAsync();
+    try
+    {
+        using var migrationScope = app.Services.CreateScope();
+        await migrationScope.ServiceProvider
+            .GetRequiredService<AccountsDbContext>()
+            .Database.MigrateAsync();
 
-    await AdminRoleBootstrapper.ApplyAsync(app.Services, builder.Configuration);
+        await AdminRoleBootstrapper.ApplyAsync(app.Services, builder.Configuration);
+    }
+    catch (Exception exception) when (exception is TimeoutException or NpgsqlException { IsTransient: true })
+    {
+        app.Logger.LogError(
+            exception,
+            "Base de données injoignable au démarrage : migrations et rôles non appliqués.");
+    }
 }
 
 app.UseCors("frontend");
@@ -175,6 +206,8 @@ if (databaseConnectionString is not null)
 app.MapGet("/api/v1/health", async (
     DatabaseConnection databaseConnection,
     IConfiguration configuration,
+    AiOptions configuredAi,
+    AiAvailability availability,
     ILogger<Program> logger,
     CancellationToken cancellationToken) =>
 {
@@ -194,8 +227,7 @@ app.MapGet("/api/v1/health", async (
         }
     }
 
-    var aiEnabled = string.Equals(configuration["AI_ENABLED"], "true", StringComparison.OrdinalIgnoreCase);
-    var ai = aiEnabled ? "unavailable" : "disabled";
+    var ai = configuredAi.Enabled ? availability.Status : "disabled";
     var configuredDataVersion = configuration["DATA_VERSION"];
     var dataVersion = string.IsNullOrWhiteSpace(configuredDataVersion) ? null : configuredDataVersion;
 
@@ -204,6 +236,8 @@ app.MapGet("/api/v1/health", async (
 
 app.MapMetricsEndpoints();
 app.MapGeographyEndpoints();
+app.MapMatchingEndpoints();
+app.MapChatEndpoints();
 
 if (databaseConnectionString is not null)
 {
