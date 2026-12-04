@@ -1,7 +1,7 @@
 using System.Globalization;
 using System.Text;
 
-namespace NeighbourhoodExplorer.Api.Features.Judgments;
+namespace NeighbourhoodExplorer.Api.Features.PreferenceParsing;
 
 public static class TextNormalizer
 {

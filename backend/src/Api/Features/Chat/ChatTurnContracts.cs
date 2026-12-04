@@ -1,16 +1,45 @@
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using NeighbourhoodExplorer.Api.Features.PreferenceParsing;
+
 namespace NeighbourhoodExplorer.Api.Features.Chat;
 
-public sealed record ChatTurnRequest(int? CityId, string? Message, string? Locale);
+public sealed record ChatTurnRequest(
+    string? SessionId,
+    string? Text,
+    string? Locale,
+    ChatMapContext? MapContext,
+    string? ClientRequestId,
+    string? SuggestionKey);
 
-public sealed record ChatTurnInput(int CityId, string Message, string Locale);
+public sealed class ChatMapContext
+{
+    public int? CityId { get; init; }
 
-public sealed record ChatTurnAcceptedResponse(string JobId, string Status);
+    [JsonExtensionData]
+    public Dictionary<string, JsonElement>? Additional { get; init; }
+}
+
+public sealed record ChatTurnInput(
+    string SessionId,
+    string Text,
+    string Locale,
+    int CityId,
+    string? ClientRequestId,
+    string? SuggestionKey);
+
+public sealed record ChatTurnAcceptedResponse(string JobId, string Status, int QueuePosition);
+
+public sealed record ChatTurnOutcome(
+    ChatTurnResult Result,
+    IReadOnlyList<UnderstoodCriterion> Understood);
 
 public sealed record ChatTurnResult(
+    string Message,
+    IReadOnlyList<ChatAction> Actions,
     IReadOnlyList<ChatMatch> Matches,
     ChatReference? Reference,
     ChatCoverage Coverage,
-    IReadOnlyList<ChatAction> Actions,
     string MethodVersion);
 
 public sealed record ChatMatch(
@@ -25,18 +54,21 @@ public sealed record ChatMatch(
 public sealed record ChatReason(string MetricKey, string Effect);
 
 public sealed record ChatReference(
-    long NeighborhoodId,
+    long? NeighborhoodId,
     string Name,
-    string DistrictName,
+    string? DistrictName,
+    string Level,
     string Profile);
 
 public sealed record ChatCoverage(
     IReadOnlyList<string> Approximated,
     IReadOnlyList<ChatClarification> Uncertain,
     IReadOnlyList<string> Conflicts,
-    IReadOnlyList<string> NotCovered);
+    IReadOnlyList<ChatNotCovered> NotCovered);
 
 public sealed record ChatClarification(string MetricKey);
+
+public sealed record ChatNotCovered(string Topic);
 
 public sealed record ChatAction(
     string Type,
@@ -46,9 +78,11 @@ public sealed record ChatAction(
 {
     public const string AskType = "ask";
 
-    public const string OpenType = "open";
+    public const string ShowMatchesType = "showMatches";
 
-    public const string NoticeType = "notice";
+    public const string OpenCardType = "openCard";
+
+    public const string FitBoundsType = "fitBounds";
 
     public static ChatAction Ask(
         string code,
@@ -56,11 +90,14 @@ public sealed record ChatAction(
         IReadOnlyList<string>? metricKeys = null) =>
         new(AskType, code, options ?? [], metricKeys ?? []);
 
-    public static ChatAction Open(ChatActionOption option) =>
-        new(OpenType, "neighborhood", [option], []);
+    public static ChatAction ShowMatches() =>
+        new(ShowMatchesType, "", [], []);
 
-    public static ChatAction Notice(string code) =>
-        new(NoticeType, code, [], []);
+    public static ChatAction OpenCard(ChatActionOption option) =>
+        new(OpenCardType, "", [option], []);
+
+    public static ChatAction FitBounds(IReadOnlyList<ChatActionOption> options) =>
+        new(FitBoundsType, "", options, []);
 }
 
 public sealed record ChatActionOption(
@@ -73,6 +110,7 @@ public sealed record AiJobResponse(
     string JobId,
     string Status,
     string? Stage,
+    int QueuePosition,
     ChatTurnResult? Result,
     AiJobErrorResponse? Error);
 

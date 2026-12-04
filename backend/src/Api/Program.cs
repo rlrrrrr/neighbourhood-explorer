@@ -8,9 +8,9 @@ using NeighbourhoodExplorer.Api;
 using NeighbourhoodExplorer.Api.Features.Accounts;
 using NeighbourhoodExplorer.Api.Features.Chat;
 using NeighbourhoodExplorer.Api.Features.Geography;
-using NeighbourhoodExplorer.Api.Features.Judgments;
 using NeighbourhoodExplorer.Api.Features.Matching;
 using NeighbourhoodExplorer.Api.Features.Metrics;
+using NeighbourhoodExplorer.Api.Features.PreferenceParsing;
 using Npgsql;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -21,15 +21,16 @@ aiOptions.Validate();
 builder.Services.AddSingleton(aiOptions);
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddSingleton<AiAvailability>();
-builder.Services.AddHttpClient("clef", client => ClefJudgmentModel.ConfigureHttpClient(client, aiOptions));
+builder.Services.AddHttpClient("clef", client => ClefLlamaServerJudgmentModel.ConfigureHttpClient(client, aiOptions));
 builder.Services.AddSingleton<IJudgmentModel>(services => !aiOptions.Enabled
     ? new DisabledJudgmentModel()
     : aiOptions.UsesRemoteModel
-        ? new ClefJudgmentModel(
+        ? new ClefLlamaServerJudgmentModel(
             services.GetRequiredService<IHttpClientFactory>().CreateClient("clef"),
             aiOptions)
         : new FakeJudgmentModel());
 builder.Services.AddSingleton<ChatTurnPipeline>();
+builder.Services.AddSingleton<SessionMemoryStore>();
 builder.Services.AddSingleton<AiJobStore>();
 builder.Services.AddSingleton<AiJobQueue>();
 builder.Services.AddHostedService<AiJobWorker>();

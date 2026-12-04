@@ -4,10 +4,9 @@ public enum ChatStage
 {
     Queued,
     Gates,
-    Concepts,
-    Directions,
-    Adjustments,
-    Scoring,
+    Understanding,
+    Wish,
+    Matching,
 }
 
 public static class ChatStageNames
@@ -16,10 +15,9 @@ public static class ChatStageNames
     {
         ChatStage.Queued => "queued",
         ChatStage.Gates => "gates",
-        ChatStage.Concepts => "concepts",
-        ChatStage.Directions => "directions",
-        ChatStage.Adjustments => "adjustments",
-        ChatStage.Scoring => "scoring",
+        ChatStage.Understanding => "understanding",
+        ChatStage.Wish => "wish",
+        ChatStage.Matching => "matching",
         _ => "unknown",
     };
 }

@@ -1,5 +1,5 @@
 using System.Collections.Concurrent;
-using NeighbourhoodExplorer.Api.Features.Judgments;
+using NeighbourhoodExplorer.Api.Features.PreferenceParsing;
 
 namespace NeighbourhoodExplorer.Api.Features.Chat;
 
@@ -7,7 +7,7 @@ public enum AiJobStatus
 {
     Queued,
     Running,
-    Succeeded,
+    Done,
     Failed,
     Cancelled,
 }
@@ -18,7 +18,7 @@ public static class AiJobStatusNames
     {
         AiJobStatus.Queued => "queued",
         AiJobStatus.Running => "running",
-        AiJobStatus.Succeeded => "succeeded",
+        AiJobStatus.Done => "done",
         AiJobStatus.Failed => "failed",
         AiJobStatus.Cancelled => "cancelled",
         _ => "unknown",
@@ -50,6 +50,8 @@ public sealed class AiJob(
     public string JobId { get; } = jobId;
 
     public ChatTurnInput Input { get; } = input;
+
+    public string? ClientRequestId => Input.ClientRequestId;
 
     public AiJobSnapshot Snapshot()
     {
@@ -119,7 +121,7 @@ public sealed class AiJob(
                 return;
             }
 
-            status = AiJobStatus.Succeeded;
+            status = AiJobStatus.Done;
             result = value;
             stage = null;
             updatedAt = timeProvider.GetUtcNow();
@@ -159,7 +161,7 @@ public sealed class AiJob(
     }
 
     private static bool IsTerminalStatus(AiJobStatus value) =>
-        value is AiJobStatus.Succeeded or AiJobStatus.Failed or AiJobStatus.Cancelled;
+        value is AiJobStatus.Done or AiJobStatus.Failed or AiJobStatus.Cancelled;
 }
 
 public sealed class AiJobStore(TimeProvider timeProvider, AiOptions options)
@@ -167,27 +169,84 @@ public sealed class AiJobStore(TimeProvider timeProvider, AiOptions options)
     private readonly ConcurrentDictionary<string, AiJob> jobs =
         new(StringComparer.Ordinal);
 
-    public AiJob Create(ChatTurnInput input)
+    private readonly object sync = new();
+
+    private string? activeJobId;
+
+    public bool TryCreate(ChatTurnInput input, out AiJob? job, out string? activeJobId)
     {
-        var job = new AiJob(Guid.NewGuid().ToString("N"), input, timeProvider);
-        jobs[job.JobId] = job;
-        return job;
+        lock (sync)
+        {
+            if (this.activeJobId is { } current)
+            {
+                if (jobs.TryGetValue(current, out var active) && !active.IsTerminal)
+                {
+                    job = null;
+                    activeJobId = current;
+                    return false;
+                }
+
+                this.activeJobId = null;
+            }
+
+            var created = new AiJob(Guid.NewGuid().ToString("N"), input, timeProvider);
+            jobs[created.JobId] = created;
+            this.activeJobId = created.JobId;
+            job = created;
+            activeJobId = null;
+            return true;
+        }
     }
 
     public AiJob? Find(string jobId) =>
         jobs.TryGetValue(jobId, out var job) ? job : null;
 
-    public bool Remove(string jobId) => jobs.TryRemove(jobId, out _);
+    public AiJob? FindByClientRequestId(string clientRequestId) =>
+        jobs.Values.FirstOrDefault(job => job.ClientRequestId == clientRequestId);
+
+    public bool Remove(string jobId)
+    {
+        lock (sync)
+        {
+            if (activeJobId == jobId)
+            {
+                activeJobId = null;
+            }
+
+            return jobs.TryRemove(jobId, out _);
+        }
+    }
+
+    public int QueuePosition(AiJob job)
+    {
+        var position = 0;
+        foreach (var candidate in jobs.Values)
+        {
+            if (candidate.JobId == job.JobId)
+            {
+                return position;
+            }
+
+            var snapshot = candidate.Snapshot();
+            if (snapshot.Status == AiJobStatus.Queued
+                && snapshot.CreatedAt <= job.CreatedAt)
+            {
+                position++;
+            }
+        }
+
+        return 0;
+    }
 
     public void Prune(DateTimeOffset now)
     {
         foreach (var entry in jobs)
         {
             var snapshot = entry.Value.Snapshot();
-            if (snapshot.Status is AiJobStatus.Succeeded or AiJobStatus.Failed or AiJobStatus.Cancelled
+            if (snapshot.Status is AiJobStatus.Done or AiJobStatus.Failed or AiJobStatus.Cancelled
                 && snapshot.UpdatedAt + options.JobRetention < now)
             {
-                jobs.TryRemove(entry.Key, out _);
+                Remove(entry.Key);
             }
         }
     }

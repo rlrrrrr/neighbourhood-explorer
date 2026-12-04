@@ -1,4 +1,4 @@
-using NeighbourhoodExplorer.Api.Features.Judgments;
+using NeighbourhoodExplorer.Api.Features.PreferenceParsing;
 using NeighbourhoodExplorer.Api.Http;
 
 namespace NeighbourhoodExplorer.Api.Features.Chat;
@@ -16,15 +16,34 @@ public static class ChatEndpoints
     private static IResult SubmitAsync(
         ChatTurnRequest? request,
         AiOptions options,
+        AiAvailability availability,
         DatabaseConnection database,
         AiJobStore store,
         AiJobQueue queue)
     {
-        if (!options.Enabled)
+        var validation = ChatTurnValidator.Validate(request);
+        if (!validation.IsValid)
+        {
+            return validation.ErrorCode == "invalid_text"
+                ? ApiProblems.UnprocessableEntity(validation.ErrorCode, validation.ErrorDetail!)
+                : ApiProblems.BadRequest(validation.ErrorCode!, validation.ErrorDetail!);
+        }
+
+        var input = validation.Input!;
+        var usesSuggestion = input.SuggestionKey is not null;
+
+        if (!options.Enabled && !usesSuggestion)
         {
             return ApiProblems.ServiceUnavailable(
                 "ai_disabled",
                 "Le chat est désactivé sur cette instance.");
+        }
+
+        if (!usesSuggestion && availability.Status == "unavailable")
+        {
+            return ApiProblems.ServiceUnavailable(
+                "ai_unavailable",
+                "Le modèle n'est pas joignable pour le moment.");
         }
 
         if (database.DataSource is null)
@@ -32,29 +51,53 @@ public static class ChatEndpoints
             return ApiProblems.DatabaseUnavailable();
         }
 
-        var validation = ChatTurnValidator.Validate(request);
-        if (!validation.IsValid)
+        if (input.ClientRequestId is { } clientRequestId
+            && store.FindByClientRequestId(clientRequestId) is { } existing)
         {
-            return ApiProblems.BadRequest(validation.ErrorCode!, validation.ErrorDetail!);
+            return Accepted(store, existing);
         }
 
-        var job = store.Create(validation.Input!);
-        if (!queue.TryEnqueue(job))
+        if (!store.TryCreate(input, out var job, out var activeJobId))
         {
-            store.Remove(job.JobId);
-            return ApiProblems.TooManyRequests(
+            return ApiProblems.Conflict(
+                "job_already_running",
+                "Une analyse est déjà en cours ; suis la tâche active ou annule-la.",
+                activeJobId!);
+        }
+
+        if (!queue.TryEnqueue(job!))
+        {
+            store.Remove(job!.JobId);
+            return ApiProblems.ServiceUnavailable(
                 "ai_busy",
                 "Trop de demandes sont déjà en attente ; réessaie dans un instant.");
         }
 
-        return Results.Accepted(
-            $"/api/v1/ai/jobs/{job.JobId}",
-            new ChatTurnAcceptedResponse(job.JobId, AiJobStatus.Queued.ToWire()));
+        return Accepted(store, job!);
     }
 
-    private static IResult ReadJob(string jobId, AiJobStore store, TimeProvider timeProvider)
+    private static IResult Accepted(AiJobStore store, AiJob job)
     {
-        store.Prune(timeProvider.GetUtcNow());
+        var snapshot = job.Snapshot();
+        return Results.Accepted(
+            $"/api/v1/ai/jobs/{job.JobId}",
+            new ChatTurnAcceptedResponse(
+                job.JobId,
+                snapshot.Status.ToWire(),
+                store.QueuePosition(job)));
+    }
+
+    private static IResult ReadJob(
+        string jobId,
+        HttpContext context,
+        AiJobStore store,
+        SessionMemoryStore sessions,
+        TimeProvider timeProvider)
+    {
+        context.Response.Headers.CacheControl = "no-store";
+        var now = timeProvider.GetUtcNow();
+        store.Prune(now);
+        sessions.Prune(now);
 
         var job = store.Find(jobId);
         if (job is null)
@@ -69,6 +112,7 @@ public static class ChatEndpoints
             snapshot.JobId,
             snapshot.Status.ToWire(),
             snapshot.Stage?.ToWire(),
+            store.QueuePosition(job),
             snapshot.Result,
             snapshot.Error));
     }
@@ -84,7 +128,6 @@ public static class ChatEndpoints
         }
 
         job.MarkCancelled();
-        store.Remove(jobId);
         return Results.NoContent();
     }
 }

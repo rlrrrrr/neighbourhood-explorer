@@ -1,16 +1,15 @@
 using NeighbourhoodExplorer.Api.Features.Matching;
 
-namespace NeighbourhoodExplorer.Api.Features.Judgments;
+namespace NeighbourhoodExplorer.Api.Features.PreferenceParsing;
 
-public sealed record PreferenceReadRequest(
+public sealed record PreferenceInterpretationRequest(
     IReadOnlyDictionary<string, JudgmentAnswer> GateAnswers,
     IReadOnlyDictionary<string, JudgmentAnswer> ConceptAnswers,
-    IReadOnlyDictionary<string, JudgmentAnswer> ImportanceAnswers,
-    IReadOnlyDictionary<string, JudgmentAnswer> DirectionAnswers,
-    IReadOnlyDictionary<string, string> Polarities,
+    IReadOnlyDictionary<string, JudgmentAnswer> ExplicitAnswers,
+    IReadOnlyDictionary<string, JudgmentAnswer> WishAnswers,
     IReadOnlyList<string> MetricKeys);
 
-public sealed record PreferenceReadResult(
+public sealed record PreferenceInterpretationResult(
     IReadOnlyList<MatchPreference> Preferences,
     IReadOnlyList<string> ApproximatedConcepts,
     IReadOnlyList<string> UncertainMetrics,
@@ -19,9 +18,10 @@ public sealed record PreferenceReadResult(
     bool MentionsReference,
     bool MentionsUnsupportedPrice);
 
-public static class PreferenceReader
+public static class PreferenceAnswerInterpreter
 {
-    public static PreferenceReadResult Read(PreferenceReadRequest request)
+    public static PreferenceInterpretationResult Interpret(
+        PreferenceInterpretationRequest request)
     {
         var explicitPreferences = ReadExplicitPreferences(request)
             .ToDictionary(preference => preference.MetricKey, StringComparer.Ordinal);
@@ -36,24 +36,26 @@ public static class PreferenceReader
                 hasExplicit ? explicitPreference!.Weight : 0,
                 hasDerived ? derivedPreference!.Weight : 0);
 
-            if (weight < JudgmentThresholds.MinimumImportance)
+            if (weight < PreferenceThresholds.MinimumExplicitWeight)
             {
                 continue;
             }
 
+            var chosen = hasExplicit ? explicitPreference! : derivedPreference!;
             merged.Add(new MatchPreference(
                 metricKey,
                 weight,
-                hasExplicit ? explicitPreference!.Target : derivedPreference!.Target));
+                chosen.Target,
+                Source: hasExplicit ? explicitPreference!.Source : derivedPreference!.Source));
         }
 
         var preferences = merged
             .OrderByDescending(preference => preference.Weight)
             .ThenBy(preference => preference.MetricKey, StringComparer.Ordinal)
-            .Take(JudgmentThresholds.MaxCriteria)
+            .Take(PreferenceThresholds.MaxCriteria)
             .ToList();
 
-        return new PreferenceReadResult(
+        return new PreferenceInterpretationResult(
             preferences,
             ActiveConcepts(request.ConceptAnswers),
             UncertainMetrics(request),
@@ -70,43 +72,77 @@ public static class PreferenceReader
             ? yesNo.Probability
             : 0;
 
-    private static List<MatchPreference> ReadExplicitPreferences(PreferenceReadRequest request)
+    public static IReadOnlyList<string> ExplicitGateMetrics(
+        IReadOnlyDictionary<string, JudgmentAnswer> answers,
+        IReadOnlyList<string> metricKeys) =>
+        metricKeys
+            .Where(metricKey => ExplicitGateProbability(answers, metricKey)
+                >= PreferenceThresholds.ExplicitGate)
+            .ToList();
+
+    public static double ExplicitGateProbability(
+        IReadOnlyDictionary<string, JudgmentAnswer> answers,
+        string metricKey)
+    {
+        if (!answers.TryGetValue($"explicit__{metricKey}", out var answer)
+            || answer is not ScoreAnswer score)
+        {
+            return 0;
+        }
+
+        return ScoreAtLeast(score, 1);
+    }
+
+    public static string? ReadIntent(
+        IReadOnlyDictionary<string, JudgmentAnswer> gateAnswers)
+    {
+        if (!gateAnswers.TryGetValue("intent", out var answer)
+            || answer is not ChoiceAnswer choice)
+        {
+            return null;
+        }
+
+        return choice.Choice;
+    }
+
+    private static List<MatchPreference> ReadExplicitPreferences(
+        PreferenceInterpretationRequest request)
     {
         var preferences = new List<MatchPreference>();
 
         foreach (var metricKey in request.MetricKeys)
         {
-            var weight = ImportanceWeight(request.ImportanceAnswers, $"importance__{metricKey}");
-            if (weight < JudgmentThresholds.MinimumImportance)
+            if (ExplicitGateProbability(request.ExplicitAnswers, metricKey)
+                < PreferenceThresholds.ExplicitGate)
             {
                 continue;
             }
 
-            if (!TryReadDirection(request.DirectionAnswers, metricKey, out var direction)
-                || direction.Probability < JudgmentThresholds.CertainDirection)
+            var weight = ExplicitWeight(request.ExplicitAnswers, metricKey);
+            if (weight < PreferenceThresholds.MinimumExplicitWeight)
             {
                 continue;
             }
 
-            if (direction.Choice == "any")
+            if (!TryReadWish(request.WishAnswers, metricKey, out var wish)
+                || wish.Probability < PreferenceThresholds.CertainWish)
             {
-                if (weight < JudgmentThresholds.DefaultPolarityMinimumWeight
-                    || !TryDefaultTarget(request.Polarities, metricKey, out var fallback))
-                {
-                    continue;
-                }
-
-                preferences.Add(new MatchPreference(metricKey, weight, fallback));
                 continue;
             }
 
-            if (direction.Choice is "high" or "low")
+            var target = wish.Choice switch
             {
-                preferences.Add(new MatchPreference(
-                    metricKey,
-                    weight,
-                    direction.Choice == "high" ? MatchTarget.High : MatchTarget.Low));
+                "find" => MatchTarget.High,
+                "avoid" => MatchTarget.Low,
+                _ => MatchTarget.Any,
+            };
+
+            if (target == MatchTarget.Any)
+            {
+                continue;
             }
+
+            preferences.Add(new MatchPreference(metricKey, weight, target, Source: "explicit"));
         }
 
         return preferences;
@@ -119,8 +155,8 @@ public static class PreferenceReader
 
         foreach (var concept in ConceptCatalog.All)
         {
-            var activation = ImportanceWeight(conceptAnswers, $"concept__{concept.Id}");
-            if (activation < JudgmentThresholds.ActiveConcept)
+            var activation = ConceptActivation(conceptAnswers, concept.Id);
+            if (activation < PreferenceThresholds.ActiveConcept)
             {
                 continue;
             }
@@ -128,7 +164,7 @@ public static class PreferenceReader
             foreach (var effect in concept.Effects)
             {
                 var weight = activation * effect.Coefficient;
-                if (weight < JudgmentThresholds.MinimumImportance)
+                if (weight < PreferenceThresholds.MinimumExplicitWeight)
                 {
                     continue;
                 }
@@ -142,7 +178,8 @@ public static class PreferenceReader
                 merged[effect.MetricKey] = new MatchPreference(
                     effect.MetricKey,
                     weight,
-                    effect.Target);
+                    effect.Target,
+                    Source: "concept");
             }
         }
 
@@ -153,35 +190,21 @@ public static class PreferenceReader
         IReadOnlyDictionary<string, JudgmentAnswer> conceptAnswers) =>
         ConceptCatalog.All
             .Where(concept =>
-                ImportanceWeight(conceptAnswers, $"concept__{concept.Id}")
-                >= JudgmentThresholds.ActiveConcept)
+                ConceptActivation(conceptAnswers, concept.Id)
+                >= PreferenceThresholds.ActiveConcept)
             .Select(concept => concept.Id)
             .OrderBy(id => id, StringComparer.Ordinal)
             .ToList();
 
-    private static IReadOnlyList<string> UncertainMetrics(PreferenceReadRequest request)
-    {
-        var uncertain = new List<string>();
-
-        foreach (var metricKey in request.MetricKeys)
-        {
-            var weight = ImportanceWeight(
-                request.ImportanceAnswers,
-                $"importance__{metricKey}");
-            if (weight < JudgmentThresholds.DefaultPolarityMinimumWeight)
-            {
-                continue;
-            }
-
-            if (!TryReadDirection(request.DirectionAnswers, metricKey, out var direction)
-                || direction.Probability < JudgmentThresholds.CertainDirection)
-            {
-                uncertain.Add(metricKey);
-            }
-        }
-
-        return uncertain;
-    }
+    private static IReadOnlyList<string> UncertainMetrics(
+        PreferenceInterpretationRequest request) =>
+        request.MetricKeys
+            .Where(metricKey =>
+                ExplicitGateProbability(request.ExplicitAnswers, metricKey)
+                    >= PreferenceThresholds.ExplicitGate
+                && (!TryReadWish(request.WishAnswers, metricKey, out var wish)
+                    || wish.Probability < PreferenceThresholds.CertainWish))
+            .ToList();
 
     private static IReadOnlyList<string> ConflictingMetrics(
         IReadOnlyDictionary<string, JudgmentAnswer> conceptAnswers)
@@ -190,8 +213,8 @@ public static class PreferenceReader
 
         foreach (var concept in ConceptCatalog.All)
         {
-            var activation = ImportanceWeight(conceptAnswers, $"concept__{concept.Id}");
-            if (activation < JudgmentThresholds.ActiveConcept)
+            var activation = ConceptActivation(conceptAnswers, concept.Id);
+            if (activation < PreferenceThresholds.ActiveConcept)
             {
                 continue;
             }
@@ -218,57 +241,65 @@ public static class PreferenceReader
     private static bool IsNeighborhoodRequest(
         IReadOnlyDictionary<string, JudgmentAnswer> gateAnswers) =>
         GateProbability(gateAnswers, "gate__is_neighborhood_request")
-        > JudgmentThresholds.RejectRequestAt;
+        > PreferenceThresholds.RejectRequestAt;
 
     private static bool MentionsReference(
         IReadOnlyDictionary<string, JudgmentAnswer> gateAnswers) =>
         GateProbability(gateAnswers, "gate__mentions_reference")
-        >= JudgmentThresholds.ReferencePossible;
+        >= PreferenceThresholds.ReferencePossible;
 
     private static bool MentionsUnsupportedPrice(
         IReadOnlyDictionary<string, JudgmentAnswer> gateAnswers) =>
         GateProbability(gateAnswers, "gate__mentions_unsupported_price")
-        >= JudgmentThresholds.UnsupportedTopic;
+        >= PreferenceThresholds.UnsupportedTopic;
 
-    private static double ImportanceWeight(
+    private static double ExplicitWeight(
         IReadOnlyDictionary<string, JudgmentAnswer> answers,
-        string questionId) =>
-        answers.TryGetValue(questionId, out var answer) && answer is ScoreAnswer score
-            ? Math.Clamp(score.Score / 4, 0, 1)
+        string metricKey) =>
+        answers.TryGetValue($"explicit__{metricKey}", out var answer) && answer is ScoreAnswer score
+            ? Math.Clamp(ExpectedValue(score) / 3, 0, 1)
             : 0;
 
-    private static bool TryReadDirection(
+    private static double ConceptActivation(
+        IReadOnlyDictionary<string, JudgmentAnswer> answers,
+        string conceptId) =>
+        answers.TryGetValue($"concept__{conceptId}", out var answer) && answer is ScoreAnswer score
+            ? Math.Clamp(ExpectedValue(score) / 4, 0, 1)
+            : 0;
+
+    private static double ExpectedValue(ScoreAnswer score) =>
+        score.Probabilities is { Count: > 0 } probabilities
+            ? probabilities.Sum(entry => entry.Key * entry.Value)
+            : score.Score;
+
+    private static double ScoreAtLeast(ScoreAnswer score, int threshold)
+    {
+        if (score.Probabilities is { Count: > 0 } probabilities)
+        {
+            return Math.Clamp(
+                probabilities
+                    .Where(entry => entry.Key >= threshold)
+                    .Sum(entry => entry.Value),
+                0,
+                1);
+        }
+
+        return score.Score >= threshold ? 1 : 0;
+    }
+
+    private static bool TryReadWish(
         IReadOnlyDictionary<string, JudgmentAnswer> answers,
         string metricKey,
-        out ChoiceAnswer direction)
+        out ChoiceAnswer wish)
     {
-        if (answers.TryGetValue($"direction__{metricKey}", out var answer)
+        if (answers.TryGetValue($"wish__{metricKey}", out var answer)
             && answer is ChoiceAnswer choice)
         {
-            direction = choice;
+            wish = choice;
             return true;
         }
 
-        direction = null!;
+        wish = null!;
         return false;
-    }
-
-    private static bool TryDefaultTarget(
-        IReadOnlyDictionary<string, string> polarities,
-        string metricKey,
-        out MatchTarget target)
-    {
-        switch (polarities.GetValueOrDefault(metricKey))
-        {
-            case "higher_is_better":
-                target = MatchTarget.High;
-                return true;
-            case "lower_is_better":
-                target = MatchTarget.Low;
-                return true;
-            default:
-                target = MatchTarget.Any;
-                return false;
-        }
     }
 }

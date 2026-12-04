@@ -1,4 +1,4 @@
-namespace NeighbourhoodExplorer.Api.Features.Judgments;
+namespace NeighbourhoodExplorer.Api.Features.PreferenceParsing;
 
 public sealed record AiOptions(
     bool Enabled,
@@ -33,10 +33,12 @@ public sealed record AiOptions(
             Username: configuration["AI_USERNAME"] ?? "",
             Password: configuration["AI_PASSWORD"] ?? "",
             Model: string.IsNullOrWhiteSpace(model) ? "clef-flash" : model,
-            RequestTimeout: TimeSpan.FromSeconds(ReadPositiveInt(configuration, "AI_TIMEOUT_SECONDS", 85)),
-            JobTimeout: TimeSpan.FromSeconds(ReadPositiveInt(configuration, "AI_JOB_TIMEOUT_SECONDS", 240)),
+            RequestTimeout: TimeSpan.FromSeconds(
+                ReadPositiveInt(configuration, "AI_REQUEST_TIMEOUT_SECONDS", 120)),
+            JobTimeout: TimeSpan.FromSeconds(ReadPositiveInt(configuration, "AI_JOB_TIMEOUT_SECONDS", 180)),
             QueueCapacity: ReadPositiveInt(configuration, "AI_QUEUE_CAPACITY", 3),
-            JobRetention: TimeSpan.FromSeconds(ReadPositiveInt(configuration, "AI_JOB_RETENTION_SECONDS", 600)));
+            JobRetention: TimeSpan.FromSeconds(
+                ReadPositiveInt(configuration, "AI_JOB_RETENTION_SECONDS", 1800)));
     }
 
     public bool UsesRemoteModel => string.Equals(Provider, ClefProvider, StringComparison.Ordinal);

@@ -1,5 +1,5 @@
 using System.Text;
-using NeighbourhoodExplorer.Api.Features.Judgments;
+using NeighbourhoodExplorer.Api.Features.PreferenceParsing;
 
 namespace NeighbourhoodExplorer.Api.Features.Chat;
 
@@ -18,7 +18,7 @@ public sealed record ReferenceResolution(
     public static readonly ReferenceResolution None = new(ReferenceResolutionKind.None, []);
 }
 
-public static class ReferenceResolver
+public static class NeighborhoodNameMatcher
 {
     private static readonly HashSet<string> NeighborhoodSuffixes =
         new(StringComparer.Ordinal) { "mahalle", "mahallesi" };

@@ -1,6 +1,6 @@
 using System.Text.Json;
 
-namespace NeighbourhoodExplorer.Api.Features.Judgments;
+namespace NeighbourhoodExplorer.Api.Features.PreferenceParsing;
 
 public abstract record JudgmentAnswer(string QuestionId);
 
@@ -12,8 +12,11 @@ public sealed record ChoiceAnswer(
     double Confidence,
     double Probability) : JudgmentAnswer(QuestionId);
 
-public sealed record ScoreAnswer(string QuestionId, double Score, double Confidence)
-    : JudgmentAnswer(QuestionId);
+public sealed record ScoreAnswer(
+    string QuestionId,
+    double Score,
+    double Confidence,
+    IReadOnlyDictionary<int, double>? Probabilities = null) : JudgmentAnswer(QuestionId);
 
 public static class JudgmentAnswerParser
 {
@@ -52,7 +55,8 @@ public static class JudgmentAnswerParser
             "score" => new ScoreAnswer(
                 questionId,
                 ReadScore(answer, questionId),
-                ReadProbability(answer, questionId, "confidence")),
+                ReadProbability(answer, questionId, "confidence"),
+                ReadScoreProbabilities(answer, questionId)),
             var unknown => throw Invalid($"Type de réponse inconnu « {unknown} » pour {questionId}."),
         };
     }
@@ -83,6 +87,35 @@ public static class JudgmentAnswerParser
         }
 
         return probability;
+    }
+
+    private static IReadOnlyDictionary<int, double>? ReadScoreProbabilities(
+        JsonElement answer,
+        string questionId)
+    {
+        if (!answer.TryGetProperty("probabilities", out var probabilities)
+            || probabilities.ValueKind != JsonValueKind.Object)
+        {
+            return null;
+        }
+
+        var parsed = new Dictionary<int, double>();
+        foreach (var entry in probabilities.EnumerateObject())
+        {
+            if (!int.TryParse(entry.Name, out var level)
+                || entry.Value.ValueKind != JsonValueKind.Number
+                || !entry.Value.TryGetDouble(out var probability)
+                || !double.IsFinite(probability)
+                || probability is < 0 or > 1)
+            {
+                throw Invalid(
+                    $"La réponse à {questionId} a une probabilité invalide pour le niveau {entry.Name}.");
+            }
+
+            parsed[level] = probability;
+        }
+
+        return parsed;
     }
 
     private static double ReadScore(JsonElement answer, string questionId)

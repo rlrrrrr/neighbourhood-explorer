@@ -1,4 +1,4 @@
-namespace NeighbourhoodExplorer.Api.Features.Judgments;
+namespace NeighbourhoodExplorer.Api.Features.PreferenceParsing;
 
 public sealed class DisabledJudgmentModel : IJudgmentModel
 {

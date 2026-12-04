@@ -1,6 +1,6 @@
 using NeighbourhoodExplorer.Api.Features.Matching;
 
-namespace NeighbourhoodExplorer.Api.Features.Judgments;
+namespace NeighbourhoodExplorer.Api.Features.PreferenceParsing;
 
 public sealed record ConceptEffect(string MetricKey, MatchTarget Target, double Coefficient);
 

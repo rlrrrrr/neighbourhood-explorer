@@ -3,9 +3,9 @@ using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 
-namespace NeighbourhoodExplorer.Api.Features.Judgments;
+namespace NeighbourhoodExplorer.Api.Features.PreferenceParsing;
 
-public sealed class ClefJudgmentModel(HttpClient httpClient, AiOptions options) : IJudgmentModel
+public sealed class ClefLlamaServerJudgmentModel(HttpClient httpClient, AiOptions options) : IJudgmentModel
 {
     public async Task<IReadOnlyDictionary<string, JudgmentAnswer>> JudgeAsync(
         JudgmentRequest request,

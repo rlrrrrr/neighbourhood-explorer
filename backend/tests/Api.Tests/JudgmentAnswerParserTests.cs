@@ -1,5 +1,5 @@
 using System.Text.Json;
-using NeighbourhoodExplorer.Api.Features.Judgments;
+using NeighbourhoodExplorer.Api.Features.PreferenceParsing;
 
 namespace NeighbourhoodExplorer.Api.Tests;
 
@@ -46,6 +46,31 @@ public sealed class JudgmentAnswerParserTests
 
         var choice = Assert.IsType<ChoiceAnswer>(answers["direction__cafes_density"]);
         Assert.Equal(0.8, choice.Probability, precision: 6);
+    }
+
+    [Fact]
+    public void Reads_the_probabilities_of_a_score_distribution()
+    {
+        using var document = JsonDocument.Parse("""
+            {
+              "answers": {
+                "explicit__cafes_density": {
+                  "type": "score",
+                  "score": 2,
+                  "confidence": 0.82,
+                  "probabilities": { "0": 0.03, "1": 0.10, "2": 0.75, "3": 0.12 }
+                }
+              }
+            }
+            """);
+
+        var answers = JudgmentAnswerParser.Parse(document.RootElement);
+
+        var score = Assert.IsType<ScoreAnswer>(answers["explicit__cafes_density"]);
+        Assert.Equal(2, score.Score, precision: 6);
+        Assert.Equal(0.82, score.Confidence, precision: 6);
+        Assert.NotNull(score.Probabilities);
+        Assert.Equal(0.75, score.Probabilities[2], precision: 6);
     }
 
     [Fact]

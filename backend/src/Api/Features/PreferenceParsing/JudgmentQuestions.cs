@@ -1,6 +1,6 @@
 using System.Text.Json.Nodes;
 
-namespace NeighbourhoodExplorer.Api.Features.Judgments;
+namespace NeighbourhoodExplorer.Api.Features.PreferenceParsing;
 
 public enum JudgmentQuestionType
 {
@@ -32,18 +32,39 @@ public sealed record JudgmentQuestion(
         new(id, JudgmentQuestionType.Choice, instructions, Options: options);
 }
 
-public sealed record JudgmentState(string Message, string Locale);
+public sealed record JudgmentState(
+    string Message,
+    string Locale,
+    IReadOnlyList<UnderstoodCriterion>? Previous = null);
 
 public sealed record JudgmentRequest(JudgmentState State, IReadOnlyList<JudgmentQuestion> Questions);
 
 public static class JudgmentPayload
 {
-    public static JsonObject BuildState(JudgmentState state) =>
-        new()
+    public static JsonObject BuildState(JudgmentState state)
+    {
+        var payload = new JsonObject
         {
             ["message"] = state.Message,
             ["locale"] = state.Locale,
         };
+        if (state.Previous is { Count: > 0 } previous)
+        {
+            var understood = new JsonArray();
+            foreach (var criterion in previous)
+            {
+                understood.Add(new JsonObject
+                {
+                    ["metricKey"] = criterion.MetricKey,
+                    ["target"] = criterion.Target,
+                });
+            }
+
+            payload["previous"] = new JsonObject { ["understood"] = understood };
+        }
+
+        return payload;
+    }
 
     public static JsonObject BuildQuestions(IReadOnlyList<JudgmentQuestion> questions)
     {

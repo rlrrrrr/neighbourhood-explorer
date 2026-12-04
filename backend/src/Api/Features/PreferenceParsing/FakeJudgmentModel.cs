@@ -1,4 +1,4 @@
-namespace NeighbourhoodExplorer.Api.Features.Judgments;
+namespace NeighbourhoodExplorer.Api.Features.PreferenceParsing;
 
 public sealed class FakeJudgmentModel : IJudgmentModel
 {
@@ -30,8 +30,26 @@ public sealed class FakeJudgmentModel : IJudgmentModel
         "gate__mentions_unsupported_price" => new YesNoAnswer(
             question.Id,
             FakeJudgmentRules.MentionsPrice(text)),
+        "intent" => new ChoiceAnswer(
+            question.Id,
+            FakeJudgmentRules.Intent(text),
+            Confidence: 0.85,
+            Probability: 0.85),
         _ => AnswerByPrefix(question.Id, text),
     };
+
+    private static ScoreAnswer BuildExplicitAnswer(
+        string questionId,
+        string metricKey,
+        string text)
+    {
+        var score = FakeJudgmentRules.Explicit(metricKey, text);
+        return new ScoreAnswer(
+            questionId,
+            score,
+            Confidence: 0.85,
+            FakeJudgmentRules.ExplicitProbabilities(score));
+    }
 
     private static JudgmentAnswer AnswerByPrefix(string questionId, string text)
     {
@@ -50,13 +68,10 @@ public sealed class FakeJudgmentModel : IJudgmentModel
                 questionId,
                 FakeJudgmentRules.ConceptScore(key, text),
                 Confidence: 0.9),
-            "importance" => new ScoreAnswer(
+            "explicit" => BuildExplicitAnswer(questionId, key, text),
+            "wish" => new ChoiceAnswer(
                 questionId,
-                FakeJudgmentRules.Importance(key, text),
-                Confidence: 0.85),
-            "direction" => new ChoiceAnswer(
-                questionId,
-                FakeJudgmentRules.Direction(key, text),
+                FakeJudgmentRules.Wish(key, text),
                 Confidence: 0.85,
                 Probability: 0.85),
             "adjustment" => new ChoiceAnswer(
@@ -106,6 +121,16 @@ public static class FakeJudgmentRules
     [
         "je m en fiche", "peu importe", "pas important", "indifferent", "don t care",
         "not important", "no preference",
+    ];
+
+    private static readonly string[] DismissiveResultsMarkers =
+    [
+        "ca ne correspond pas", "pas ca", "ce n est pas ca", "does not match", "not what i want",
+    ];
+
+    private static readonly string[] RefinementMarkers =
+    [
+        "plus ", "moins ", "aussi ", "surtout", "more ", "less ", "also ", "instead",
     ];
 
     private static readonly Dictionary<string, string[]> MetricKeywords = new(StringComparer.Ordinal)
@@ -159,46 +184,67 @@ public static class FakeJudgmentRules
             ? 3.4
             : 0.2;
 
-    public static double Importance(string metricKey, string text)
+    public static double Explicit(string metricKey, string text)
     {
         if (!MetricKeywords.TryGetValue(metricKey, out var keywords))
         {
-            return 0.1;
+            return 0;
         }
 
         var index = FirstIndexOf(text, keywords);
         if (index < 0)
         {
-            return 0.1;
+            return 0;
         }
 
         if (HasMarkerNear(text, index, DismissiveMarkers, window: 40))
         {
-            return 0.3;
+            return 0.4;
         }
 
-        if (HasMarkerNear(text, index, NegationMarkers, window: 16))
-        {
-            return 2.4;
-        }
-
-        return HasMarkerNear(text, index, StrengthMarkers, window: 24) ? 3.8 : 3.1;
+        return HasMarkerNear(text, index, StrengthMarkers, window: 24) ? 2.8 : 2.1;
     }
 
-    public static string Direction(string metricKey, string text)
+    public static IReadOnlyDictionary<int, double> ExplicitProbabilities(double score) =>
+        score switch
+        {
+            0 => new Dictionary<int, double> { [0] = 0.95, [1] = 0.03, [2] = 0.01, [3] = 0.01 },
+            < 1 => new Dictionary<int, double> { [0] = 0.75, [1] = 0.20, [2] = 0.04, [3] = 0.01 },
+            < 2.5 => new Dictionary<int, double> { [0] = 0.03, [1] = 0.10, [2] = 0.75, [3] = 0.12 },
+            _ => new Dictionary<int, double> { [0] = 0.01, [1] = 0.04, [2] = 0.15, [3] = 0.80 },
+        };
+
+    public static string Wish(string metricKey, string text)
     {
         if (!MetricKeywords.TryGetValue(metricKey, out var keywords))
         {
-            return "any";
+            return "find";
         }
 
         var index = FirstIndexOf(text, keywords);
         if (index < 0)
         {
-            return "any";
+            return "find";
         }
 
-        return HasMarkerNear(text, index, NegationMarkers, window: 20) ? "low" : "high";
+        return HasMarkerNear(text, index, NegationMarkers, window: 20) ? "avoid" : "find";
+    }
+
+    public static string Intent(string text)
+    {
+        if (DismissiveResultsMarkers.Any(marker => text.Contains(marker, StringComparison.Ordinal)))
+        {
+            return "not_matching";
+        }
+
+        if (OffTopicMarkers.Any(marker => text.Contains(marker, StringComparison.Ordinal)))
+        {
+            return "other";
+        }
+
+        return RefinementMarkers.Any(marker => text.Contains(marker, StringComparison.Ordinal))
+            ? "refine"
+            : "new_search";
     }
 
     public static string Adjustment(string metricKey, string text)

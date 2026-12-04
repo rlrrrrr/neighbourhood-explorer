@@ -41,5 +41,7 @@ public class HealthEndpointTests
     private static WebApplicationFactory<Program> CreateFactory(string aiEnabled) =>
         new WebApplicationFactory<Program>().WithWebHostBuilder(builder => builder
             .UseSetting("AI_ENABLED", aiEnabled)
+            .UseSetting("AI_PROVIDER", "fake")
+            .UseSetting("AI_ENDPOINT", "")
             .UseSetting("DATABASE_CONNECTION_STRING", ""));
 }

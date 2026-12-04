@@ -4,7 +4,7 @@ using System.Text.Json;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using NeighbourhoodExplorer.Api.Features.Chat;
-using NeighbourhoodExplorer.Api.Features.Judgments;
+using NeighbourhoodExplorer.Api.Features.PreferenceParsing;
 
 namespace NeighbourhoodExplorer.Api.Tests;
 
@@ -17,7 +17,7 @@ public sealed class ChatEndpointsTests(MetricsApiFixture fixture) : IClassFixtur
 
         using var response = await client.PostAsJsonAsync(
             "/api/v1/chat/turn",
-            new ChatTurnRequest(34, "Je cherche un quartier calme", "fr"));
+            Request("Je cherche un quartier calme"));
 
         Assert.Equal(HttpStatusCode.ServiceUnavailable, response.StatusCode);
         using var problem = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
@@ -32,9 +32,9 @@ public sealed class ChatEndpointsTests(MetricsApiFixture fixture) : IClassFixtur
 
         using var response = await client.PostAsJsonAsync(
             "/api/v1/chat/turn",
-            new ChatTurnRequest(34, "a", "fr"));
+            Request("a"));
 
-        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, response.StatusCode);
         using var problem = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
         Assert.Equal("invalid_text", problem.RootElement.GetProperty("code").GetString());
     }
@@ -45,11 +45,10 @@ public sealed class ChatEndpointsTests(MetricsApiFixture fixture) : IClassFixtur
         using var factory = CreateAiFactory();
         using var client = factory.CreateClient();
 
-        var result = await RunTurnAsync(
-            client,
-            new ChatTurnRequest(34, "Je cherche un quartier calme", "fr"));
+        var result = await RunTurnAsync(client, Request("Je cherche un quartier calme"));
 
-        Assert.Equal(JudgmentThresholds.MethodVersion, result.MethodVersion);
+        Assert.Equal(PreferenceThresholds.MethodVersion, result.MethodVersion);
+        Assert.NotEmpty(result.Message);
         Assert.NotEmpty(result.Matches);
         Assert.Equal(
             long.Parse(fixture.ModaNeighborhoodId),
@@ -58,6 +57,7 @@ public sealed class ChatEndpointsTests(MetricsApiFixture fixture) : IClassFixtur
         Assert.Equal("positive", result.Matches[0].Reasons[0].Effect);
         Assert.Contains("calm", result.Coverage.Approximated);
         Assert.Equal("population_density", result.Matches[0].Reasons[0].MetricKey);
+        Assert.Contains(result.Actions, action => action.Type == "showMatches");
     }
 
     [Fact]
@@ -66,32 +66,42 @@ public sealed class ChatEndpointsTests(MetricsApiFixture fixture) : IClassFixtur
         using var factory = CreateAiFactory();
         using var client = factory.CreateClient();
 
-        var result = await RunTurnAsync(
-            client,
-            new ChatTurnRequest(34, "Moda Mahallesi", "fr"));
+        var result = await RunTurnAsync(client, Request("Moda Mahallesi"));
 
         Assert.Empty(result.Matches);
         var action = Assert.Single(result.Actions);
-        Assert.Equal("open", action.Type);
+        Assert.Equal("openCard", action.Type);
         Assert.Equal(
             long.Parse(fixture.ModaNeighborhoodId),
             Assert.Single(action.Options).Id);
     }
 
     [Fact]
-    public async Task Asks_for_a_neighborhood_when_the_reference_is_a_district()
+    public async Task Frames_a_district_when_the_message_is_only_a_district_name()
     {
         using var factory = CreateAiFactory();
         using var client = factory.CreateClient();
 
-        var result = await RunTurnAsync(
-            client,
-            new ChatTurnRequest(34, "Un quartier comme Kadıköy", "fr"));
+        var result = await RunTurnAsync(client, Request("Kadıköy"));
 
         var action = Assert.Single(result.Actions);
-        Assert.Equal("ask", action.Type);
-        Assert.Equal("reference_is_district", action.Code);
-        Assert.Equal(2, action.Options.Count);
+        Assert.Equal("fitBounds", action.Type);
+        Assert.Equal("district", Assert.Single(action.Options).Level);
+    }
+
+    [Fact]
+    public async Task Uses_a_district_weighted_mean_when_the_reference_is_a_district()
+    {
+        using var factory = CreateAiFactory();
+        using var client = factory.CreateClient();
+
+        var result = await RunTurnAsync(client, Request("Un quartier comme Kadıköy"));
+
+        Assert.NotNull(result.Reference);
+        Assert.Equal("Kadıköy", result.Reference.Name);
+        Assert.Equal("district", result.Reference.Level);
+        Assert.Equal("district_weighted_mean", result.Reference.Profile);
+        Assert.Empty(result.Matches);
     }
 
     [Fact]
@@ -102,12 +112,62 @@ public sealed class ChatEndpointsTests(MetricsApiFixture fixture) : IClassFixtur
 
         var result = await RunTurnAsync(
             client,
-            new ChatTurnRequest(34, "Je cherche un quartier calme mais pas cher", "fr"));
+            Request("Je cherche un quartier calme mais pas cher"));
 
-        Assert.Contains("price", result.Coverage.NotCovered);
+        Assert.Equal("price", Assert.Single(result.Coverage.NotCovered).Topic);
         Assert.Contains(
             result.Actions,
-            action => action.Type == "notice" && action.Code == "unsupported_price");
+            action => action.Type == "ask" && action.Code == "unsupported_price");
+    }
+
+    [Fact]
+    public async Task Runs_a_predefined_suggestion_without_calling_the_model()
+    {
+        using var client = fixture.Factory.CreateClient();
+
+        var result = await RunTurnAsync(
+            client,
+            Request("Un quartier calme", suggestionKey: "calm"));
+
+        Assert.Equal(PreferenceThresholds.MethodVersion, result.MethodVersion);
+        Assert.Contains("calm", result.Coverage.Approximated);
+        Assert.NotEmpty(result.Matches);
+        Assert.Contains(result.Actions, action => action.Type == "showMatches");
+    }
+
+    [Fact]
+    public async Task Rejects_an_unknown_suggestion_key()
+    {
+        using var client = fixture.Factory.CreateClient();
+
+        using var response = await client.PostAsJsonAsync(
+            "/api/v1/chat/turn",
+            Request("Un quartier calme", suggestionKey: "nightclub"));
+
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        using var problem = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+        Assert.Equal("invalid_suggestion", problem.RootElement.GetProperty("code").GetString());
+    }
+
+    [Fact]
+    public async Task Returns_the_same_job_for_the_same_client_request_id()
+    {
+        using var factory = CreateAiFactory();
+        using var client = factory.CreateClient();
+        var request = Request("Je cherche un quartier calme") with
+        {
+            ClientRequestId = $"turn-{Guid.NewGuid():N}",
+        };
+
+        using var first = await client.PostAsJsonAsync("/api/v1/chat/turn", request);
+        Assert.Equal(HttpStatusCode.Accepted, first.StatusCode);
+        var accepted = await first.Content.ReadFromJsonAsync<ChatTurnAcceptedResponse>();
+
+        using var second = await client.PostAsJsonAsync("/api/v1/chat/turn", request);
+        Assert.Equal(HttpStatusCode.Accepted, second.StatusCode);
+        var repeated = await second.Content.ReadFromJsonAsync<ChatTurnAcceptedResponse>();
+
+        Assert.Equal(accepted!.JobId, repeated!.JobId);
     }
 
     [Fact]
@@ -125,6 +185,17 @@ public sealed class ChatEndpointsTests(MetricsApiFixture fixture) : IClassFixtur
             .UseSetting("AI_ENABLED", "true")
             .UseSetting("AI_PROVIDER", "fake"));
 
+    private static ChatTurnRequest Request(
+        string text,
+        string? suggestionKey = null) =>
+        new(
+            Guid.NewGuid().ToString("D"),
+            text,
+            "fr",
+            new ChatMapContext { CityId = 34 },
+            null,
+            suggestionKey);
+
     private static async Task<ChatTurnResult> RunTurnAsync(
         HttpClient client,
         ChatTurnRequest request)
@@ -134,9 +205,9 @@ public sealed class ChatEndpointsTests(MetricsApiFixture fixture) : IClassFixtur
 
         var accepted = await response.Content.ReadFromJsonAsync<ChatTurnAcceptedResponse>();
         Assert.NotNull(accepted);
-        Assert.Equal("queued", accepted.Status);
+        Assert.Contains(accepted.Status, new[] { "queued", "running" });
 
-        var deadline = DateTime.UtcNow.AddSeconds(15);
+        var deadline = DateTime.UtcNow.AddSeconds(20);
         while (DateTime.UtcNow < deadline)
         {
             using var jobResponse = await client.GetAsync($"/api/v1/ai/jobs/{accepted.JobId}");
@@ -150,7 +221,7 @@ public sealed class ChatEndpointsTests(MetricsApiFixture fixture) : IClassFixtur
                 Assert.Fail($"Le job a échoué : {job.Error?.Code} — {job.Error?.Detail}");
             }
 
-            if (job.Status == "succeeded")
+            if (job.Status == "done")
             {
                 Assert.NotNull(job.Result);
                 return job.Result;

@@ -20,7 +20,8 @@ public static class ReferenceCriteriaBuilder
                 entry.Key,
                 DefaultWeight,
                 MatchTarget.Reference,
-                Math.Clamp(entry.Value + Shift(request.Adjustments, entry.Key), 0, 1)))
+                Math.Clamp(entry.Value + Shift(request.Adjustments, entry.Key), 0, 1),
+                Source: "reference"))
             .ToList();
     }
 

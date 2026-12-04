@@ -2,7 +2,7 @@ using NeighbourhoodExplorer.Api.Features.Chat;
 
 namespace NeighbourhoodExplorer.Api.Tests;
 
-public sealed class ReferenceResolverTests
+public sealed class NeighborhoodNameMatcherTests
 {
     private static readonly ChatPlace Kadikoy = new(
         10, "Kadıköy", "district", null, null, "kadikoy");
@@ -26,7 +26,7 @@ public sealed class ReferenceResolverTests
     [Fact]
     public void Resolves_a_neighborhood_named_alone()
     {
-        var resolution = ReferenceResolver.ResolveExact(Places, "Moda");
+        var resolution = NeighborhoodNameMatcher.ResolveExact(Places, "Moda");
 
         Assert.Equal(ReferenceResolutionKind.Neighborhood, resolution.Kind);
         Assert.Equal(Moda.Id, resolution.Candidates[0].Id);
@@ -35,7 +35,7 @@ public sealed class ReferenceResolverTests
     [Fact]
     public void Resolves_a_district_named_alone()
     {
-        var resolution = ReferenceResolver.ResolveExact(Places, "Kadıköy");
+        var resolution = NeighborhoodNameMatcher.ResolveExact(Places, "Kadıköy");
 
         Assert.Equal(ReferenceResolutionKind.District, resolution.Kind);
         Assert.Equal(Kadikoy.Id, resolution.Candidates[0].Id);
@@ -44,7 +44,7 @@ public sealed class ReferenceResolverTests
     [Fact]
     public void Resolves_a_neighborhood_inside_a_sentence_with_turkish_characters()
     {
-        var resolution = ReferenceResolver.Resolve(
+        var resolution = NeighborhoodNameMatcher.Resolve(
             Places,
             "Je cherche comme Moda mais avec moins de cafés.");
 
@@ -55,7 +55,7 @@ public sealed class ReferenceResolverTests
     [Fact]
     public void Prefers_the_neighborhood_when_its_district_is_also_named()
     {
-        var resolution = ReferenceResolver.Resolve(Places, "Un quartier comme Cihangir à Beyoğlu.");
+        var resolution = NeighborhoodNameMatcher.Resolve(Places, "Un quartier comme Cihangir à Beyoğlu.");
 
         Assert.Equal(ReferenceResolutionKind.Neighborhood, resolution.Kind);
         Assert.Equal(Cihangir.Id, resolution.Candidates[0].Id);
@@ -68,7 +68,7 @@ public sealed class ReferenceResolverTests
             [Kadikoy],
             [Moda, new ChatPlace(20, "Kadıköy Mahallesi", "neighborhood", 21, "Başakşehir", "kadikoy mahallesi")]);
 
-        var resolution = ReferenceResolver.Resolve(places, "Comme Kadıköy");
+        var resolution = NeighborhoodNameMatcher.Resolve(places, "Comme Kadıköy");
 
         Assert.Equal(ReferenceResolutionKind.District, resolution.Kind);
         Assert.Equal(Kadikoy.Id, resolution.Candidates[0].Id);
@@ -82,7 +82,7 @@ public sealed class ReferenceResolverTests
             [new ChatPlace(1, "Merkez Mahallesi", "neighborhood", 2, "A", "merkez mahallesi"),
                 new ChatPlace(3, "Merkez Mahallesi", "neighborhood", 4, "B", "merkez mahallesi")]);
 
-        var resolution = ReferenceResolver.Resolve(places, "Je veux un quartier comme Merkez");
+        var resolution = NeighborhoodNameMatcher.Resolve(places, "Je veux un quartier comme Merkez");
 
         Assert.Equal(ReferenceResolutionKind.Ambiguous, resolution.Kind);
         Assert.Equal(2, resolution.Candidates.Count);
@@ -91,7 +91,7 @@ public sealed class ReferenceResolverTests
     [Fact]
     public void Ignores_a_message_without_a_known_place()
     {
-        var resolution = ReferenceResolver.Resolve(Places, "Je cherche un quartier calme.");
+        var resolution = NeighborhoodNameMatcher.Resolve(Places, "Je cherche un quartier calme.");
 
         Assert.Equal(ReferenceResolutionKind.None, resolution.Kind);
         Assert.Empty(resolution.Candidates);

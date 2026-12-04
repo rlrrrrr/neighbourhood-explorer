@@ -1,10 +1,11 @@
-using NeighbourhoodExplorer.Api.Features.Judgments;
+using NeighbourhoodExplorer.Api.Features.PreferenceParsing;
 
 namespace NeighbourhoodExplorer.Api.Features.Chat;
 
 public sealed class AiJobWorker(
     AiJobQueue queue,
     AiJobStore store,
+    SessionMemoryStore sessions,
     ChatTurnPipeline pipeline,
     AiOptions options,
     TimeProvider timeProvider,
@@ -15,6 +16,7 @@ public sealed class AiJobWorker(
         await foreach (var job in queue.Reader.ReadAllAsync(stoppingToken))
         {
             store.Prune(timeProvider.GetUtcNow());
+            sessions.Prune(timeProvider.GetUtcNow());
 
             if (job.IsTerminal)
             {
@@ -29,13 +31,14 @@ public sealed class AiJobWorker(
             using var scope = logger.BeginScope(new Dictionary<string, object?>
             {
                 ["jobId"] = job.JobId,
-                ["methodVersion"] = JudgmentThresholds.MethodVersion,
+                ["methodVersion"] = PreferenceThresholds.MethodVersion,
             });
 
             try
             {
-                var result = await pipeline.RunAsync(job.Input, job.ReportStage, timeout.Token);
-                job.Succeed(result);
+                var outcome = await pipeline.RunAsync(job.Input, job.ReportStage, timeout.Token);
+                job.Succeed(outcome.Result);
+                sessions.Remember(job.Input.SessionId, outcome.Understood);
             }
             catch (OperationCanceledException)
             {
@@ -60,7 +63,7 @@ public sealed class AiJobWorker(
             catch (Exception exception)
             {
                 logger.LogError(exception, "Chat job failed with an unexpected error");
-                job.Fail("internal_error", "Une erreur interne est survenue.");
+                job.Fail("internal", "Une erreur interne est survenue.");
             }
             finally
             {

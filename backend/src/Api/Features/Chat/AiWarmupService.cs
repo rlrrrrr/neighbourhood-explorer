@@ -1,6 +1,6 @@
 using System.Net.Http.Headers;
 using System.Text;
-using NeighbourhoodExplorer.Api.Features.Judgments;
+using NeighbourhoodExplorer.Api.Features.PreferenceParsing;
 
 namespace NeighbourhoodExplorer.Api.Features.Chat;
 
