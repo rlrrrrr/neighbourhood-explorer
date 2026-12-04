@@ -47,7 +47,15 @@ describe("favorite widget", () => {
     expect(markup).toContain("Kadıköy");
     expect(markup).toContain("Voir sur la carte");
     expect(markup).toContain("Retirer");
+    expect(markup).toContain("lucide-trash-2");
     expect(markup).not.toContain('href="/favorites"');
+  });
+
+  it("scrolls the panel so every saved area stays reachable", () => {
+    const markup = renderWidget(true, [SAVED_AREA]);
+
+    expect(markup).toContain("overflow-y-auto");
+    expect(markup).toContain("max-h-");
   });
 
   it("shows an empty state when nothing is saved", () => {

@@ -1,3 +1,5 @@
+import { fbs } from "fbtee";
+import { Trash2 } from "lucide-react";
 import type { FavoriteItem } from "../../api/account-schemas";
 import { Button } from "../../components/ui/button";
 
@@ -14,7 +16,7 @@ export function FavoriteList({ items, removingId, onRemove, onShowOnMap }: Favor
       {items.map((favorite) => (
         <li
           key={`${favorite.targetType}:${favorite.targetId}`}
-          className="grain flex flex-wrap items-center gap-3 rounded-2xl bg-surface p-4 shadow-elevated"
+          className="grain relative flex flex-wrap items-center gap-3 rounded-2xl bg-surface p-4 pe-12 shadow-elevated"
         >
           <div className="min-w-0 flex-1">
             <p className="font-semibold">{favorite.name ?? favorite.targetId}</p>
@@ -23,16 +25,15 @@ export function FavoriteList({ items, removingId, onRemove, onShowOnMap }: Favor
             )}
           </div>
           <Button
-            variant="outline"
-            size="sm"
+            variant="ghost"
+            size="icon"
+            aria-label={fbs("Retirer", "Remove favorite button")}
+            title={fbs("Retirer", "Remove favorite button")}
+            className="absolute end-1 top-1 text-text-secondary hover:text-action"
             disabled={removingId === favorite.targetId}
             onClick={() => onRemove(favorite.targetId)}
           >
-            {removingId === favorite.targetId ? (
-              <fbt desc="Remove favorite button while the request is running">Retrait…</fbt>
-            ) : (
-              <fbt desc="Remove favorite button">Retirer</fbt>
-            )}
+            <Trash2 aria-hidden="true" className="size-4" />
           </Button>
           <Button variant="ghost" size="sm" onClick={() => onShowOnMap(favorite.targetId)}>
             <fbt desc="Button opening the map from a favorite row">Voir sur la carte</fbt>

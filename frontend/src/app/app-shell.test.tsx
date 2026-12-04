@@ -71,6 +71,13 @@ describe("app shell", () => {
     expect(header).not.toContain("border-b");
   });
 
+  it("stacks the header above sticky table columns and dropdown panels", () => {
+    const markup = renderShell("home");
+    const header = markup.slice(markup.indexOf("<header"), markup.indexOf("</header>"));
+
+    expect(header).toContain("z-30");
+  });
+
   it("renders the favorites slot inside the header controls when provided", () => {
     const markup = renderToStaticMarkup(
       <AppShell view="home" onNavigate={() => {}} favoritesSlot={<button aria-label="Favoris" />}>

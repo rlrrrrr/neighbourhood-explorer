@@ -69,7 +69,7 @@ describe("favorites page", () => {
     expect(markup).toContain("Kadıköy");
     expect(markup).toContain("Cihangir");
     expect(markup.match(/Voir sur la carte/g)).toHaveLength(2);
-    expect(markup.match(/Retirer/g)).toHaveLength(2);
+    expect(markup.match(/aria-label="Retirer"/g)).toHaveLength(2);
   });
 
   it("marks the row being removed", () => {
@@ -91,7 +91,7 @@ describe("favorites page", () => {
       />,
     );
 
-    expect(markup).toContain("Retrait…");
+    expect(markup).toMatch(/aria-label="Retirer"[^>]*disabled/);
   });
 
   it("shows an explicit error message", () => {

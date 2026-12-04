@@ -35,7 +35,7 @@ export function FavoriteWidgetView({
       menuLabel={fbs("Favoris", "Accessibility label of the header favorites button")}
       triggerLabel={fbs("Favoris", "Accessibility label of the header favorites button")}
       triggerSize="icon"
-      panelClassName="w-[min(24rem,calc(100vw-2rem))]"
+      panelClassName="max-h-[min(32rem,calc(100vh-6rem))] w-[min(24rem,calc(100vw-2rem))] overflow-y-auto overscroll-contain"
       trigger={<Star aria-hidden="true" className="size-5" />}
     >
       {(close) => (
