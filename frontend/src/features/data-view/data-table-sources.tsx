@@ -1,4 +1,9 @@
-import { localizedMetricName, shortLicense } from "../metrics/metric-presentation";
+import {
+  displaySourceField,
+  displaySourceLink,
+  localizedMetricName,
+  shortLicense,
+} from "../metrics/metric-presentation";
 import type { MetricDefinition } from "../metrics/metric-api-schema";
 
 export function DataTableSources({
@@ -13,8 +18,19 @@ export function DataTableSources({
       <ul className="mt-5 flex flex-wrap gap-x-4 gap-y-1 text-xs text-text-secondary">
         {metrics.map((metric) => (
           <li key={metric.key}>
-            {localizedMetricName(metric, locale)} · {metric.source.organization} ·{" "}
-            {shortLicense(metric.source.license)} · {metric.observedAt ?? "—"}
+            {localizedMetricName(metric, locale)} ·{" "}
+            {displaySourceField({
+              metricKey: metric.key,
+              field: "organization",
+              value: metric.source.organization,
+            })}{" "}
+            ·{" "}
+            {displaySourceField({
+              metricKey: metric.key,
+              field: "license",
+              value: shortLicense(metric.source.license),
+            })}{" "}
+            · {metric.observedAt ?? "—"}
           </li>
         ))}
       </ul>
@@ -30,11 +46,39 @@ export function DataTableSources({
             <li key={metric.key}>
               <p className="font-semibold text-text">{localizedMetricName(metric, locale)}</p>
               <p className="mt-1">
-                {metric.source.name} — {metric.source.organization}
+                {displaySourceField({
+                  metricKey: metric.key,
+                  field: "name",
+                  value: metric.source.name,
+                })}{" "}
+                —{" "}
+                {displaySourceField({
+                  metricKey: metric.key,
+                  field: "organization",
+                  value: metric.source.organization,
+                })}
               </p>
-              <p className="mt-1">{metric.source.attribution}</p>
-              <p className="mt-1">{metric.source.license}</p>
-              <p className="mt-1">{metric.source.methodology}</p>
+              <p className="mt-1">
+                {displaySourceField({
+                  metricKey: metric.key,
+                  field: "attribution",
+                  value: metric.source.attribution,
+                })}
+              </p>
+              <p className="mt-1">
+                {displaySourceField({
+                  metricKey: metric.key,
+                  field: "license",
+                  value: metric.source.license,
+                })}
+              </p>
+              <p className="mt-1">
+                {displaySourceField({
+                  metricKey: metric.key,
+                  field: "methodology",
+                  value: metric.source.methodology,
+                })}
+              </p>
               <p className="mt-1">
                 <fbt desc="Observation date label in the source panel">Observation :</fbt>{" "}
                 {metric.observedAt ?? "—"} ·{" "}
@@ -47,7 +91,7 @@ export function DataTableSources({
                 rel="noreferrer"
                 className="mt-1 block break-all underline"
               >
-                {metric.source.url}
+                {displaySourceLink({ metricKey: metric.key, url: metric.source.url })}
               </a>
             </li>
           ))}

@@ -1507,6 +1507,72 @@
         }
       ],
       "types": []
+    },
+    "YdbIgJmqpQa+4iR5Q4KG5A==": {
+      "description": "UI-only source name of the housing price metric",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "بيانات أسعار المساكن",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "mfL6ctY8VGXuBeQl+kgsPQ==": {
+      "description": "UI-only source organization of the housing price metric",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "بيانات مفتوحة",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "nDA2N98f5/RdP4xjeaC/cg==": {
+      "description": "UI-only licence of the housing price metric",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "إذن صريح بتاريخ 29/11/2026",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "NOqWPVmOvS6TtDZRoam3vw==": {
+      "description": "UI-only attribution of the housing price metric",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "أسعار بيع تقديرية للمتر المربع حسب الحي، سبتمبر 2026",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "ABN/Z7ora9Mgo1OOyalYxQ==": {
+      "description": "UI-only methodology of the housing price metric",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "سعر البيع للمتر المربع حسب الحي، الفترة 2026-09، مطابق لأحياء OSM.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "9lWP6biZVmhlZzUYRDwhXg==": {
+      "description": "UI-only link label of the housing price metric",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "عرض المصدر",
+          "variations": {}
+        }
+      ],
+      "types": []
     }
   }
 }

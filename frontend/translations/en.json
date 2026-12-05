@@ -1507,6 +1507,72 @@
         }
       ],
       "types": []
+    },
+    "YdbIgJmqpQa+4iR5Q4KG5A==": {
+      "description": "UI-only source name of the housing price metric",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Housing price data",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "mfL6ctY8VGXuBeQl+kgsPQ==": {
+      "description": "UI-only source organization of the housing price metric",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Open data",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "nDA2N98f5/RdP4xjeaC/cg==": {
+      "description": "UI-only licence of the housing price metric",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Explicit authorisation of 29/11/2026",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "NOqWPVmOvS6TtDZRoam3vw==": {
+      "description": "UI-only attribution of the housing price metric",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Estimated sale prices per m² by neighbourhood, September 2026",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "ABN/Z7ora9Mgo1OOyalYxQ==": {
+      "description": "UI-only methodology of the housing price metric",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Sale price per m² by neighbourhood, period 2026-09, matched to OSM neighbourhoods.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "9lWP6biZVmhlZzUYRDwhXg==": {
+      "description": "UI-only link label of the housing price metric",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "View source",
+          "variations": {}
+        }
+      ],
+      "types": []
     }
   }
 }

@@ -2,7 +2,13 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { setupLocaleContext } from "fbtee";
 import { describe, expect, it } from "vite-plus/test";
 import { AVAILABLE_LANGUAGES, SOURCE_LANGUAGE, loadLocale } from "../../app/locale-runtime";
-import { localizedCategory, localizedUnit, formatMetricValue } from "./metric-presentation";
+import {
+  displaySourceField,
+  displaySourceLink,
+  localizedCategory,
+  localizedUnit,
+  formatMetricValue,
+} from "./metric-presentation";
 
 async function renderLocalized({
   value,
@@ -82,6 +88,37 @@ describe("localized category", () => {
 
   it("keeps an unknown category unchanged", () => {
     expect(localizedCategory("Unknown")).toBe("Unknown");
+  });
+});
+
+describe("source presentation", () => {
+  it("replaces the housing price source fields with generic UI labels", () => {
+    const source = displaySourceField({
+      metricKey: "housing_price_per_m2",
+      field: "organization",
+      value: "Endeksa Teknoloji A.Ş.",
+    });
+
+    const link = displaySourceLink({
+      metricKey: "housing_price_per_m2",
+      url: "https://www.endeksa.com/",
+    });
+
+    expect(source).not.toContain("Endeksa");
+    expect(link).not.toContain("endeksa");
+  });
+
+  it("keeps the source fields of every other metric unchanged", () => {
+    expect(
+      displaySourceField({
+        metricKey: "greenery",
+        field: "organization",
+        value: "ESA WorldCover consortium",
+      }),
+    ).toBe("ESA WorldCover consortium");
+    expect(
+      displaySourceLink({ metricKey: "greenery", url: "https://esa.example/worldcover" }),
+    ).toBe("https://esa.example/worldcover");
   });
 });
 
