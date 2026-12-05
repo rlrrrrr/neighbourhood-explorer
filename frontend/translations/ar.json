@@ -2641,17 +2641,6 @@
       ],
       "types": []
     },
-    "wKkp3HYCJg1UYy1RGv1oJQ==": {
-      "description": "Label above the example messages in the chat view",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "جرّب مثلًا",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
     "dhdHCgRIi/cze3qMDdVjuw==": {
       "description": "Chat status while the turn is submitted",
       "tokens": [],
@@ -2691,72 +2680,6 @@
       "translations": [
         {
           "translation": "لا نتيجة بعد: صف الحي الذي تبحث عنه للبدء.",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
-    "wNv/1i8ma6T006UXa8RPhg==": {
-      "description": "Chat suggestion label: a calm neighborhood",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "هادئ",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
-    "objD6Yz5tCxUf0ArtYc+IA==": {
-      "description": "Chat suggestion message sent when the visitor clicks Calme",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "حي هادئ مع مساحات خضراء ومقاهٍ",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
-    "mh+qnRQEtZAS2ya3cVGBvQ==": {
-      "description": "Chat suggestion label: cafés and restaurants",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "مقاهٍ",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
-    "q49U1S54lXIy4C2GeJxHWg==": {
-      "description": "Chat suggestion message sent when the visitor clicks Cafés",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "حي نابض بالحياة مع الكثير من المقاهي والمطاعم",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
-    "EZdTD+uhzY8D2wUDqtgnng==": {
-      "description": "Chat suggestion label: close to public transport",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "قريب من المترو",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
-    "HlYQKpfyZEfagg9dkyybBQ==": {
-      "description": "Chat suggestion message sent when the visitor clicks Métro proche",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "حي جيد المواصلات وقريب من المترو",
           "variations": {}
         }
       ],
@@ -2911,17 +2834,6 @@
       "translations": [
         {
           "translation": "اعرض على الخريطة",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
-    "Hmis3omTShUXzsRQuHxO0g==": {
-      "description": "Hint shown when the AI is unavailable, pointing to the static suggestions",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "تظل الاقتراحات أعلاه متاحة حتى عندما يكون المساعد غير متاح.",
           "variations": {}
         }
       ],

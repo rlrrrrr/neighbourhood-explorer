@@ -6,7 +6,6 @@ import { cancelChatJob, readChatJob, startChatTurn } from "./chat-client";
 import type { ChatJobOutcome } from "./chat-job-outcome";
 import { chatJobOutcome } from "./chat-job-outcome";
 import { judgmentLocale } from "./chat-locale";
-import type { ChatSuggestionKey } from "./chat-suggestions";
 import {
   ChatTurnContext,
   type ChatSubmitInput,
@@ -95,7 +94,6 @@ export function ChatTurnProvider({ children }: { children: ReactNode }) {
   const jobIdRef = useRef<string | null>(initialJobId);
   const abortRef = useRef<AbortController | null>(null);
   const generationRef = useRef(0);
-  const lastSuggestionKeyRef = useRef<ChatSuggestionKey | undefined>(undefined);
 
   const forgetJob = useCallback((jobId: string) => {
     void cancelChatJob({ jobId, signal: new AbortController().signal }).catch(() => {});
@@ -190,7 +188,7 @@ export function ChatTurnProvider({ children }: { children: ReactNode }) {
   );
 
   const submit = useCallback(
-    ({ text, suggestionKey }: ChatSubmitInput) => {
+    ({ text }: ChatSubmitInput) => {
       const trimmed = text.trim();
 
       if (cityId === null || trimmed.length === 0) {
@@ -209,7 +207,6 @@ export function ChatTurnProvider({ children }: { children: ReactNode }) {
 
       const controller = new AbortController();
       abortRef.current = controller;
-      lastSuggestionKeyRef.current = suggestionKey;
       setLastMessage(trimmed);
       writeStored(MESSAGE_STORAGE_KEY, trimmed);
       setHasUnseenResult(false);
@@ -223,7 +220,6 @@ export function ChatTurnProvider({ children }: { children: ReactNode }) {
             text: trimmed,
             locale: judgmentLocale(locale),
             clientRequestId: crypto.randomUUID(),
-            suggestionKey,
             signal: controller.signal,
           });
 
@@ -272,7 +268,7 @@ export function ChatTurnProvider({ children }: { children: ReactNode }) {
 
   const retry = useCallback(() => {
     if (lastMessage.length > 0) {
-      submit({ text: lastMessage, suggestionKey: lastSuggestionKeyRef.current });
+      submit({ text: lastMessage });
     }
   }, [lastMessage, submit]);
 

@@ -70,15 +70,13 @@ function renderScreen(overrides: Partial<ChatScreenProps> = {}) {
 }
 
 describe("chat screen", () => {
-  it("invites the visitor to describe a neighborhood and offers example messages", () => {
+  it("invites the visitor to describe a neighborhood without criterion suggestions", () => {
     const markup = renderScreen();
 
     expect(markup).toContain("Décris le quartier que tu cherches");
-    expect(markup).toContain("Essaie par exemple");
-    expect(markup).toContain("Calme");
-    expect(markup).toContain("Cafés");
-    expect(markup).toContain("Métro proche");
     expect(markup).toContain("Aucun résultat pour l&#x27;instant");
+    expect(markup).not.toContain("Essaie par exemple");
+    expect(markup).not.toContain("Métro proche");
   });
 
   it("shows the composed message, matches, reasons, limits and map action", () => {
@@ -181,15 +179,15 @@ describe("chat screen", () => {
     expect(markup).toContain("Voir sur la carte");
   });
 
-  it("keeps the suggestions visible when the assistant is unavailable", () => {
+  it("keeps the retry action when the assistant is unavailable", () => {
     const markup = renderScreen({
       state: { status: "error", code: "ai_unavailable", detail: null },
       lastMessage: "Un quartier calme",
     });
 
     expect(markup).toContain("indisponible");
-    expect(markup).toContain("Calme");
     expect(markup).toContain("Réessayer");
+    expect(markup).not.toContain("Essaie par exemple");
   });
 
   it("does not offer to retry a message that is out of scope", () => {

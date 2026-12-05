@@ -38,7 +38,7 @@ Si ce fichier et un sous-fichier se contredisent, le sous-fichier le plus proche
 
 **Toujours**
 - Faire de la carte la destination de toute donnée : chaque résultat (chat, classement, fiche) a un accès « Voir sur la carte » ; dans la vue Carte, elle reste visible et dominante.
-- Faire fonctionner la carte, les métriques, la comparaison et la navigation **sans IA et sans GPU**. L'IA (CLEF) est un **composant du produit** (décidé le 22 novembre 2026) : le chat et le matching en dépendent ; son indisponibilité est un cas de panne géré (état affiché, suggestions cliquables), pas un mode de fonctionnement.
+- Faire fonctionner la carte, les métriques, la comparaison et la navigation **sans IA et sans GPU**. L'IA (CLEF) est un **composant du produit** (décidé le 22 novembre 2026) : le chat et le matching en dépendent ; son indisponibilité est un cas de panne géré (état affiché, bouton « Réessayer »), pas un mode de fonctionnement.
 - Documenter la provenance de chaque donnée : source, méthodologie, licence, date, transformation, normalisation (voir `docs/data.md`).
 - Rendre les calculs reproductibles et exécutés hors du chemin utilisateur (ETL → PostGIS → API).
 - Séparer valeur brute et valeur normalisée, et conserver la date d'observation.

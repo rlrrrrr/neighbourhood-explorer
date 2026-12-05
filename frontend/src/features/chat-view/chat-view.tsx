@@ -38,8 +38,8 @@ export function ChatView({ onShowOnMap, onOpenMap }: ChatViewProps) {
       lastMessage={lastMessage}
       locale={locale}
       metricNames={metricNames}
-      onSend={(message, suggestionKey) => {
-        submit({ text: message, suggestionKey });
+      onSend={(message) => {
+        submit({ text: message });
       }}
       onCancel={cancel}
       onRetry={retry}

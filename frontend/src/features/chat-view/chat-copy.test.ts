@@ -5,7 +5,6 @@ import {
   chatStageLabel,
   clarificationMessage,
   conceptLabel,
-  isAiUnavailableCode,
   metricNameFor,
   unsupportedAspectLabel,
 } from "./chat-copy";
@@ -37,8 +36,6 @@ describe("chat copy", () => {
 
     expect(message).toContain("indisponible");
     expect(message).toContain("carte");
-    expect(isAiUnavailableCode("ai_unavailable")).toBe(true);
-    expect(isAiUnavailableCode("invalid_text")).toBe(false);
   });
 
   it("translates a job stage", () => {

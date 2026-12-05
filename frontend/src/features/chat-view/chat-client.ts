@@ -8,7 +8,6 @@ import {
   type ChatTurnAcceptedResponse,
   type ChatTurnRequest,
 } from "./chat-api-schema";
-import type { ChatSuggestionKey } from "./chat-suggestions";
 import type { JudgmentLocale } from "./chat-locale";
 
 const API_BASE_URL = import.meta.env.VITE_API_URL ?? "";
@@ -33,7 +32,6 @@ export async function startChatTurn({
   text,
   locale,
   clientRequestId,
-  suggestionKey,
   signal,
 }: {
   sessionId: string;
@@ -41,7 +39,6 @@ export async function startChatTurn({
   text: string;
   locale: JudgmentLocale;
   clientRequestId: string;
-  suggestionKey?: ChatSuggestionKey | null;
   signal: AbortSignal;
 }): Promise<ChatTurnAcceptedResponse> {
   const body: ChatTurnRequest = {
@@ -51,10 +48,6 @@ export async function startChatTurn({
     mapContext: { cityId },
     clientRequestId,
   };
-
-  if (suggestionKey) {
-    body.suggestionKey = suggestionKey;
-  }
 
   const response = await fetch(`${API_BASE_URL}/api/v1/chat/turn`, {
     method: "POST",

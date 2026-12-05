@@ -100,14 +100,13 @@ Erreurs immédiates (`application/problem+json`, `code` stable) : `ai_disabled`,
 
 ## Vue Chat
 
-- Un champ de saisie ; le texte brut part tel quel (jamais reformulé côté client). Langues du texte libre : français et anglais ; turc en bêta (avertissement `locale_experimental`).
-- Sous le champ, des **suggestions cliquables** (étiquette « Essaie par exemple » : Calme, Cafés, Métro proche). Un clic **envoie un message** dans le chat avec sa `suggestionKey` (`calm`, `cafes`, `metro`), comme si la personne l'avait écrit ; ce ne sont pas des critères que la personne règle. La liste est fixe, fournie par le code et localisée. Côté backend, une suggestion connue applique des critères prédéfinis **sans appeler le modèle** : elle produit un résultat même quand `AI_ENABLED=false` ou que CLEF est `unavailable`.
+- Un champ de saisie ; le texte brut part tel quel (jamais reformulé côté client). Langues du texte libre : français et anglais ; turc en bêta (avertissement `locale_experimental`). Les anciennes suggestions cliquables (« Calme », « Cafés », « Métro proche ») ont été retirées de l'interface le 5 décembre 2026 : elles ressemblaient à des critères à régler. L'API accepte toujours `suggestionKey` (`calm`, `cafes`, `metro`) sans appel au modèle ; ne réintroduire un point d'entrée que si l'expérience le justifie.
 - Résultat d'un tour : 5 à 10 cartes de quartier avec `matchPercent` et les raisons principales, et un message gabarit « J'ai compris : … » en **lecture seule**.
 - Critère incertain (`coverage.uncertain`) : une **question gabarit** sous les résultats (« Plus ou moins de {sujet} ? », boutons Plus, Moins, Peu importe). Le clic compose un **nouveau message** à partir du texte original et d'un suffixe gabarit (« plus de {sujet} », « moins de {sujet} », « aucune préférence sur {sujet} »), puis l'envoie par le flux normal de `chat/turn` ; le frontend n'écrit aucune autre phrase (décidé le 26 novembre 2026).
 - Réponse : `message` (déjà composé par gabarit côté backend, affiché tel quel) et `actions[]`. Le frontend **n'écrit jamais de phrase d'explication lui-même**.
 - Les `actions[]` sont validées avec zod puis exécutées : `ask`, `showMatches`, `openCard`, `fitBounds`. Une action inconnue est ignorée et journalisée en développement, jamais exécutée au hasard.
 - `ask` : question de clarification avec choix rapides (par exemple choisir un quartier précis d'un district, ou résoudre `reference_ambiguous`).
-- IA indisponible (`ai_disabled`, `ai_unavailable`, `ai_busy`, `ai_timeout`) : le chat **reste affiché** avec son état (« l'assistant est indisponible ») et ses suggestions cliquables, qui n'ont pas besoin du modèle et produisent quand même un résultat ; la carte, la vue Données et la recherche par nom de quartier continuent de marcher. Message hors sujet (`not_a_neighborhood_request`) : un message neutre invitant à décrire le quartier recherché.
+- IA indisponible (`ai_disabled`, `ai_unavailable`, `ai_busy`, `ai_timeout`) : le chat **reste affiché** avec son état (« l'assistant est indisponible ») et un bouton « Réessayer » ; la carte, la vue Données et la recherche par nom de quartier continuent de marcher. Message hors sujet (`not_a_neighborhood_request`) : un message neutre invitant à décrire le quartier recherché.
 - Référence de niveau district : afficher la puce « moyenne du district X » (`reference.profile = "district_weighted_mean"`) avec l'option de choisir un mahalle précis.
 
 ## Vue Carte
@@ -242,5 +241,5 @@ vp exec fbtee translate --source-strings source_strings.json --translations "tra
 1. `vp check` et `vp test` passent, une seule fois avant le résumé final.
 2. Types régénérés si le contrat a changé ; aucun fichier de `generated/` édité à la main.
 3. Aucune couleur en dur, aucun texte en dur (fbtee), aucun barrel file ; chaînes traduites dans `translations/*.json` et `mise i18n` relancé.
-4. La carte et la vue Données fonctionnent **sans IA** ; le chat affiche l'état « IA indisponible », garde ses suggestions cliquables et celles-ci produisent un résultat sans modèle.
+4. La carte et la vue Données fonctionnent **sans IA** ; le chat affiche l'état « IA indisponible » avec un bouton « Réessayer ».
 5. Budgets de performance respectés ; attribution visible.

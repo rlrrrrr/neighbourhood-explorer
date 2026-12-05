@@ -1,6 +1,5 @@
 import { createContext, useContext } from "react";
 import type { ChatTurnResult } from "./chat-api-schema";
-import type { ChatSuggestionKey } from "./chat-suggestions";
 
 export type ChatTurnState =
   | { status: "idle" }
@@ -11,7 +10,6 @@ export type ChatTurnState =
 
 export type ChatSubmitInput = {
   text: string;
-  suggestionKey?: ChatSuggestionKey;
 };
 
 export type ChatTurnContextValue = {

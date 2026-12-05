@@ -7,12 +7,10 @@ import {
   chatStageLabel,
   clarificationMessage,
   conceptLabel,
-  isAiUnavailableCode,
   metricNameFor,
   unsupportedAspectLabel,
   type DirectionTarget,
 } from "./chat-copy";
-import { CHAT_SUGGESTIONS, type ChatSuggestionKey } from "./chat-suggestions";
 import type { ChatTurnState } from "./use-chat-turn";
 
 type CityState = "loading" | "ready" | "error";
@@ -23,7 +21,7 @@ export interface ChatScreenProps {
   lastMessage: string;
   locale: string;
   metricNames: ReadonlyMap<string, string>;
-  onSend: (message: string, suggestionKey?: ChatSuggestionKey) => void;
+  onSend: (message: string) => void;
   onCancel: () => void;
   onRetry: () => void;
   onReloadCity: () => void;
@@ -132,7 +130,7 @@ function OptionButtons({
   onSend,
 }: {
   action: ChatAction;
-  onSend: (message: string, suggestionKey?: ChatSuggestionKey) => void;
+  onSend: (message: string) => void;
 }) {
   return (
     <ul className="mt-3 flex flex-wrap gap-2">
@@ -150,13 +148,7 @@ function OptionButtons({
   );
 }
 
-function AskAction({
-  action,
-  onSend,
-}: {
-  action: ChatAction;
-  onSend: (message: string, suggestionKey?: ChatSuggestionKey) => void;
-}) {
+function AskAction({ action, onSend }: { action: ChatAction; onSend: (message: string) => void }) {
   if (action.options.length === 0) {
     return null;
   }
@@ -182,7 +174,7 @@ function Clarifications({
   coverage: ChatCoverage;
   original: string;
   metricNames: ReadonlyMap<string, string>;
-  onSend: (message: string, suggestionKey?: ChatSuggestionKey) => void;
+  onSend: (message: string) => void;
 }) {
   if (coverage.uncertain.length === 0) {
     return null;
@@ -333,7 +325,7 @@ function ChatResult({
   lastMessage: string;
   locale: string;
   metricNames: ReadonlyMap<string, string>;
-  onSend: (message: string, suggestionKey?: ChatSuggestionKey) => void;
+  onSend: (message: string) => void;
   onShowOnMap: (neighborhoodId: number) => void;
   onOpenMap: () => void;
 }) {
@@ -467,26 +459,6 @@ export function ChatScreen({
         </section>
       )}
 
-      <section className="mt-4">
-        <h2 className="text-xs font-semibold text-text-secondary">
-          <fbt desc="Label above the example messages in the chat view">Essaie par exemple</fbt>
-        </h2>
-        <ul className="mt-2 flex flex-wrap gap-2">
-          {CHAT_SUGGESTIONS.map((suggestion) => (
-            <li key={suggestion.key}>
-              <Button
-                size="sm"
-                variant="outline"
-                disabled={!canWrite}
-                onClick={() => onSend(suggestion.message(), suggestion.key)}
-              >
-                {suggestion.label()}
-              </Button>
-            </li>
-          ))}
-        </ul>
-      </section>
-
       {(state.status === "starting" || state.status === "running") && (
         <section
           className="mt-6 flex items-center gap-3 rounded-2xl bg-surface p-4 text-sm shadow-elevated"
@@ -507,14 +479,6 @@ export function ChatScreen({
       {state.status === "error" && (
         <section className="mt-6 rounded-2xl border border-border p-4 text-sm" role="alert">
           <p>{chatErrorMessage(state.code)}</p>
-          {isAiUnavailableCode(state.code) && (
-            <p className="mt-2 text-xs text-text-secondary">
-              <fbt desc="Hint shown when the AI is unavailable, pointing to the static suggestions">
-                Les suggestions ci-dessus restent disponibles même quand l'assistant est
-                indisponible.
-              </fbt>
-            </p>
-          )}
           <div className="mt-3 flex flex-wrap gap-2">
             {lastMessage.length > 0 &&
               state.code !== "invalid_text" &&

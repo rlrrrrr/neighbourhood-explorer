@@ -8,7 +8,6 @@ const requestBodySchema = z.object({
   locale: z.string(),
   mapContext: z.object({ cityId: z.number() }),
   clientRequestId: z.string(),
-  suggestionKey: z.string().optional(),
 });
 
 type JsonPayload =
@@ -98,33 +97,6 @@ describe("chat client", () => {
       mapContext: { cityId: 34 },
       clientRequestId: "turn-1",
     });
-  });
-
-  it("sends the predefined suggestion key", async () => {
-    let capturedInit: RequestInit | undefined;
-
-    await withFetch(
-      (_input, init) => {
-        capturedInit = init;
-
-        return Promise.resolve(
-          jsonResponse({ jobId: "job-2", status: "queued", queuePosition: 0 }, 202),
-        );
-      },
-      async () => {
-        await startChatTurn({
-          sessionId: "3f2504e0-4f89-11d3-9a0c-0305e82c3301",
-          cityId: 34,
-          text: "Un quartier calme",
-          locale: "fr",
-          clientRequestId: "turn-2",
-          suggestionKey: "calm",
-          signal: new AbortController().signal,
-        });
-      },
-    );
-
-    expect(requestBody(capturedInit)).toMatchObject({ suggestionKey: "calm" });
   });
 
   it("resumes the active job when one is already running", async () => {

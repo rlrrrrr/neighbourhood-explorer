@@ -69,15 +69,6 @@ export function chatErrorMessage(code: string): TranslatedString {
   }
 }
 
-export function isAiUnavailableCode(code: string): boolean {
-  return (
-    code === "ai_disabled" ||
-    code === "ai_unavailable" ||
-    code === "ai_busy" ||
-    code === "ai_timeout"
-  );
-}
-
 export function chatStageLabel(stage: string | null): TranslatedString {
   switch (stage) {
     case "gates":

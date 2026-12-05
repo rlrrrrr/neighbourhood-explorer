@@ -2641,17 +2641,6 @@
       ],
       "types": []
     },
-    "wKkp3HYCJg1UYy1RGv1oJQ==": {
-      "description": "Label above the example messages in the chat view",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "Örneğin dene",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
     "dhdHCgRIi/cze3qMDdVjuw==": {
       "description": "Chat status while the turn is submitted",
       "tokens": [],
@@ -2691,72 +2680,6 @@
       "translations": [
         {
           "translation": "Henüz sonuç yok: başlamak için aradığın mahalleyi anlat.",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
-    "wNv/1i8ma6T006UXa8RPhg==": {
-      "description": "Chat suggestion label: a calm neighborhood",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "Sakin",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
-    "objD6Yz5tCxUf0ArtYc+IA==": {
-      "description": "Chat suggestion message sent when the visitor clicks Calme",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "Yeşil alanı ve kafeleri olan sakin bir mahalle",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
-    "mh+qnRQEtZAS2ya3cVGBvQ==": {
-      "description": "Chat suggestion label: cafés and restaurants",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "Kafeler",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
-    "q49U1S54lXIy4C2GeJxHWg==": {
-      "description": "Chat suggestion message sent when the visitor clicks Cafés",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "Bol kafe ve restoranı olan canlı bir mahalle",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
-    "EZdTD+uhzY8D2wUDqtgnng==": {
-      "description": "Chat suggestion label: close to public transport",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "Metroya yakın",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
-    "HlYQKpfyZEfagg9dkyybBQ==": {
-      "description": "Chat suggestion message sent when the visitor clicks Métro proche",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "Ulaşımı iyi, metroya yakın bir mahalle",
           "variations": {}
         }
       ],
@@ -2911,17 +2834,6 @@
       "translations": [
         {
           "translation": "Haritada gör",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
-    "Hmis3omTShUXzsRQuHxO0g==": {
-      "description": "Hint shown when the AI is unavailable, pointing to the static suggestions",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "Yukarıdaki öneriler asistan kullanılamasa da kullanılabilir.",
           "variations": {}
         }
       ],
