@@ -26,7 +26,7 @@ export function chatErrorMessage(code: string): TranslatedString {
         "L'analyse a pris trop de temps. Réessaie avec une demande plus courte.",
         "Chat error when the analysis exceeds its deadline",
       );
-    case "not_neighborhood_request":
+    case "not_a_neighborhood_request":
       return fbt(
         "Ce message ne décrit pas un quartier où vivre. Décris l'ambiance, les commerces ou les transports qui comptent pour toi.",
         "Chat error when the message is not a neighborhood request",
@@ -82,17 +82,18 @@ export function chatStageLabel(stage: string | null): TranslatedString {
   switch (stage) {
     case "gates":
       return fbt("Je vérifie que ta demande parle bien d'un quartier…", "Chat job stage: gates");
-    case "concepts":
-      return fbt("Je repère les critères de ta demande…", "Chat job stage: concepts");
-    case "directions":
-      return fbt("Je précise le sens de chaque critère…", "Chat job stage: directions");
-    case "adjustments":
+    case "understanding":
       return fbt(
-        "J'ajuste les critères par rapport au quartier de référence…",
-        "Chat job stage: adjustments",
+        "Je repère ce qui compte pour toi et dans quel sens…",
+        "Chat job stage: understanding the criteria",
       );
-    case "scoring":
-      return fbt("Je classe les quartiers…", "Chat job stage: scoring");
+    case "wish":
+      return fbt(
+        "Je vérifie ce que tu veux retrouver ou éviter…",
+        "Chat job stage: reading the wishes",
+      );
+    case "matching":
+      return fbt("Je classe les quartiers…", "Chat job stage: matching");
     default:
       return fbt("J'analyse ta demande…", "Chat job stage while queued");
   }

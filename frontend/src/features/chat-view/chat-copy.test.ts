@@ -42,7 +42,8 @@ describe("chat copy", () => {
   });
 
   it("translates a job stage", () => {
-    expect(chatStageLabel("scoring")).toContain("classe");
+    expect(chatStageLabel("matching")).toContain("classe");
+    expect(chatStageLabel("understanding")).toContain("compte");
     expect(chatStageLabel(null)).toContain("analyse");
   });
 

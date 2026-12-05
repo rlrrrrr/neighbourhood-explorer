@@ -70,4 +70,17 @@ describe("app shell", () => {
     expect(header).toContain("material-panel");
     expect(header).not.toContain("border-b");
   });
+
+  it("marks the chat entry when a result is waiting", () => {
+    const markup = renderToStaticMarkup(
+      <QueryClientProvider client={createQueryClient()}>
+        <AppShell view="map" onNavigate={() => {}} chatAlert>
+          <p>Contenu</p>
+        </AppShell>
+      </QueryClientProvider>,
+    );
+
+    expect(markup).toContain("Nouveau résultat disponible");
+    expect(markup).toMatch(/aria-hidden="true"/);
+  });
 });

@@ -1,24 +1,27 @@
+import { useEffect } from "react";
 import { useLocaleContext } from "fbtee";
 import { localizedMetricName } from "../metrics/metric-presentation";
 import { useCity } from "../metrics/use-city";
 import { useMetricDefinitions } from "../metrics/use-metric-definitions";
-import { judgmentLocale } from "./chat-locale";
 import { ChatScreen } from "./chat-screen";
 import { useChatTurn } from "./use-chat-turn";
 
 interface ChatViewProps {
   onShowOnMap: (neighborhoodId: number) => void;
+  onOpenMap: () => void;
 }
 
-export function ChatView({ onShowOnMap }: ChatViewProps) {
+export function ChatView({ onShowOnMap, onOpenMap }: ChatViewProps) {
   const { locale } = useLocaleContext();
   const { state: city, reload: reloadCity } = useCity();
   const { state: definitions, reload: reloadDefinitions } = useMetricDefinitions();
+  const { state, lastMessage, submit, cancel, retry, markResultSeen } = useChatTurn();
 
-  const { state, lastMessage, submit, cancel, retry } = useChatTurn({
-    cityId: city.status === "ready" ? city.city.plateCode : null,
-    locale: judgmentLocale(locale),
-  });
+  useEffect(() => {
+    if (state.status === "ready") {
+      markResultSeen();
+    }
+  }, [state.status, markResultSeen]);
 
   const metricNames = new Map(
     definitions.status === "ready"
@@ -35,8 +38,8 @@ export function ChatView({ onShowOnMap }: ChatViewProps) {
       lastMessage={lastMessage}
       locale={locale}
       metricNames={metricNames}
-      onSend={(message) => {
-        void submit(message);
+      onSend={(message, suggestionKey) => {
+        submit({ text: message, suggestionKey });
       }}
       onCancel={cancel}
       onRetry={retry}
@@ -48,6 +51,7 @@ export function ChatView({ onShowOnMap }: ChatViewProps) {
         }
       }}
       onShowOnMap={onShowOnMap}
+      onOpenMap={onOpenMap}
     />
   );
 }

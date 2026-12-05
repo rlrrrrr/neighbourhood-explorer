@@ -6,14 +6,20 @@ import {
   chatTurnAcceptedSchema,
   type AiJobResponse,
   type ChatTurnAcceptedResponse,
+  type ChatTurnRequest,
 } from "./chat-api-schema";
+import type { ChatSuggestionKey } from "./chat-suggestions";
+import type { JudgmentLocale } from "./chat-locale";
 
 const API_BASE_URL = import.meta.env.VITE_API_URL ?? "";
 
-async function readProblemDetails(response: Response) {
+const conflictSchema = z.object({
+  jobId: z.string().min(1),
+});
+
+async function problemFrom(response: Response) {
   try {
-    const payload: unknown = await response.json();
-    const parsed = problemDetailsSchema.safeParse(payload);
+    const parsed = problemDetailsSchema.safeParse(await response.json());
 
     return parsed.success ? parsed.data : null;
   } catch {
@@ -21,86 +27,116 @@ async function readProblemDetails(response: Response) {
   }
 }
 
-async function chatRequest<Output>({
-  path,
-  method,
-  body,
-  schema,
+export async function startChatTurn({
+  sessionId,
+  cityId,
+  text,
+  locale,
+  clientRequestId,
+  suggestionKey,
   signal,
 }: {
-  path: string;
-  method: "GET" | "POST" | "DELETE";
-  body?: unknown;
-  schema: z.ZodType<Output>;
+  sessionId: string;
+  cityId: number;
+  text: string;
+  locale: JudgmentLocale;
+  clientRequestId: string;
+  suggestionKey?: ChatSuggestionKey | null;
   signal: AbortSignal;
-}): Promise<Output> {
-  const headers: Record<string, string> = { Accept: "application/json" };
+}): Promise<ChatTurnAcceptedResponse> {
+  const body: ChatTurnRequest = {
+    sessionId,
+    text,
+    locale,
+    mapContext: { cityId },
+    clientRequestId,
+  };
 
-  if (body !== undefined) {
-    headers["Content-Type"] = "application/json";
+  if (suggestionKey) {
+    body.suggestionKey = suggestionKey;
   }
 
-  const response = await fetch(`${API_BASE_URL}${path}`, {
-    method,
+  const response = await fetch(`${API_BASE_URL}/api/v1/chat/turn`, {
+    method: "POST",
     signal,
-    headers,
-    body: body === undefined ? undefined : JSON.stringify(body),
+    headers: { Accept: "application/json", "Content-Type": "application/json" },
+    body: JSON.stringify(body),
   });
 
+  if (response.status === 409) {
+    const payload = await response.json().catch(() => null);
+    const conflict = conflictSchema.safeParse(payload);
+
+    if (conflict.success) {
+      return { jobId: conflict.data.jobId, status: "running", queuePosition: 0 };
+    }
+
+    const problem = problemDetailsSchema.safeParse(payload);
+
+    throw new ApiRequestError({
+      code: problem.success ? (problem.data.code ?? "job_already_running") : "job_already_running",
+      message: problem.success
+        ? (problem.data.detail ?? "Une analyse est déjà en cours.")
+        : "Une analyse est déjà en cours.",
+    });
+  }
+
   if (!response.ok) {
-    const problem = await readProblemDetails(response);
+    const problem = await problemFrom(response);
+
     throw new ApiRequestError({
       code: problem?.code ?? `http_${response.status}`,
       message: problem?.detail ?? `L'API a répondu ${response.status}.`,
     });
   }
 
-  const payload: unknown = response.status === 204 ? null : await response.json();
-  const parsed = schema.safeParse(payload);
+  const payload = await response.json().catch(() => null);
+
+  const parsed = chatTurnAcceptedSchema.safeParse(payload);
 
   if (!parsed.success) {
     throw new ApiRequestError({
       code: "invalid_response",
-      message: `La réponse de ${path} est invalide.`,
+      message: "La réponse de /api/v1/chat/turn est invalide.",
     });
   }
 
   return parsed.data;
 }
 
-export function startChatTurn({
-  cityId,
-  message,
-  locale,
-  signal,
-}: {
-  cityId: number;
-  message: string;
-  locale: "fr" | "en" | "tr";
-  signal: AbortSignal;
-}): Promise<ChatTurnAcceptedResponse> {
-  return chatRequest({
-    path: "/api/v1/chat/turn",
-    method: "POST",
-    body: { cityId, message, locale },
-    schema: chatTurnAcceptedSchema,
-    signal,
-  });
-}
-
-export function readChatJob({
+export async function readChatJob({
   jobId,
   signal,
 }: {
   jobId: string;
   signal: AbortSignal;
 }): Promise<AiJobResponse> {
-  return chatRequest({
-    path: `/api/v1/ai/jobs/${encodeURIComponent(jobId)}`,
-    method: "GET",
-    schema: aiJobResponseSchema,
+  const response = await fetch(`${API_BASE_URL}/api/v1/ai/jobs/${encodeURIComponent(jobId)}`, {
     signal,
+    headers: { Accept: "application/json" },
   });
+
+  if (!response.ok) {
+    const problem = await problemFrom(response);
+
+    throw new ApiRequestError({
+      code: problem?.code ?? `http_${response.status}`,
+      message: problem?.detail ?? `L'API a répondu ${response.status}.`,
+    });
+  }
+
+  const payload = await response.json().catch(() => null);
+
+  const parsed = aiJobResponseSchema.safeParse(payload);
+
+  if (!parsed.success) {
+    throw new ApiRequestError({
+      code: "invalid_response",
+      message: `La réponse de /api/v1/ai/jobs/${jobId} est invalide.`,
+    });
+  }
+
+  return parsed.data;
 }
 
 export async function cancelChatJob({
@@ -110,10 +146,18 @@ export async function cancelChatJob({
   jobId: string;
   signal: AbortSignal;
 }): Promise<void> {
-  await chatRequest({
-    path: `/api/v1/ai/jobs/${encodeURIComponent(jobId)}`,
+  const response = await fetch(`${API_BASE_URL}/api/v1/ai/jobs/${encodeURIComponent(jobId)}`, {
     method: "DELETE",
-    schema: z.null(),
     signal,
+    headers: { Accept: "application/json" },
   });
+
+  if (!response.ok) {
+    const problem = await problemFrom(response);
+
+    throw new ApiRequestError({
+      code: problem?.code ?? `http_${response.status}`,
+      message: problem?.detail ?? `L'API a répondu ${response.status}.`,
+    });
+  }
 }

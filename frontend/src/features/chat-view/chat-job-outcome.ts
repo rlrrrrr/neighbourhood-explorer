@@ -11,7 +11,7 @@ export function chatJobOutcome(job: AiJobResponse): ChatJobOutcome {
     return { status: "waiting" };
   }
 
-  if (job.status === "succeeded") {
+  if (job.status === "done") {
     return job.result
       ? { status: "ready", result: job.result }
       : { status: "error", code: "invalid_response", detail: null };

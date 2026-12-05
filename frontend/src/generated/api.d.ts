@@ -305,7 +305,7 @@ export interface paths {
         put?: never;
         /**
          * Start an asynchronous matching turn from a natural-language message
-         * @description The client sends only the person's message and the city. The server asks the judgment model, applies versioned thresholds and concepts, then ranks neighborhoods. Poll the returned job URL for the result.
+         * @description The client sends the person's message, a session id and the map context. The server applies the obvious cases without the model, asks CLEF in three requests of at most 20 questions, applies versioned thresholds and concepts, then ranks neighborhoods. A known suggestionKey runs predefined criteria without calling the model, even when the AI is disabled. Poll the returned job URL every 2 s for the result.
          */
         post: operations["startChatTurn"];
         delete?: never;
@@ -568,45 +568,65 @@ export interface components {
         };
         ChatTurnRequest: {
             /**
-             * Format: int32
-             * @description Province plate code (1-81)
+             * Format: uuid
+             * @description Opaque client-generated session id (not a secret), used only to attach the previous understood criteria
              */
-            cityId: number;
+            sessionId: string;
             /** @description The person's own words; the server never receives criteria */
-            message: string;
+            text: string;
             /**
              * @description Interface language for the judgment model; defaults to fr
              * @enum {string|null}
              */
             locale?: "fr" | "en" | "tr" | null;
+            mapContext: {
+                /**
+                 * Format: int32
+                 * @description Province plate code (1-81); the only accepted key
+                 */
+                cityId: number;
+            };
+            /** @description Idempotency key: the same value returns the same job */
+            clientRequestId?: string | null;
+            /**
+             * @description Predefined suggestion; runs fixed criteria through the engine without calling the model
+             * @enum {string|null}
+             */
+            suggestionKey?: "calm" | "cafes" | "metro" | null;
         };
         ChatTurnAcceptedResponse: {
             jobId: string;
             /** @enum {string} */
-            status: "queued";
+            status: "queued" | "running";
+            /** @description Number of queued jobs ahead of this one; 0 means next */
+            queuePosition: number;
         };
         AiJobResponse: {
             jobId: string;
             /** @enum {string} */
-            status: "queued" | "running" | "succeeded" | "failed" | "cancelled";
+            status: "queued" | "running" | "done" | "failed" | "cancelled";
             /**
              * @description Current pipeline stage while the job runs
              * @enum {string|null}
              */
-            stage?: "queued" | "gates" | "concepts" | "directions" | "adjustments" | "scoring" | null;
+            stage?: "gates" | "understanding" | "wish" | "matching" | null;
+            queuePosition: number;
             result?: components["schemas"]["ChatTurnResult"] | null;
             error?: components["schemas"]["AiJobError"] | null;
         };
         AiJobError: {
-            /** @description Stable code: ai_unavailable, ai_timeout, ai_busy, no_metrics, not_neighborhood_request, city_not_found, invalid_city, database_unavailable */
+            /** @description Stable code: ai_timeout, ai_unavailable, not_a_neighborhood_request, no_metrics, city_not_found, invalid_city, database_unavailable, internal */
             code: string;
             detail: string;
         };
         ChatTurnResult: {
+            /** @description Composed by server-side templates from computed results; never written by the model */
+            message: string;
             matches: components["schemas"]["ChatMatch"][];
             reference?: components["schemas"]["ChatReference"] | null;
             coverage: components["schemas"]["ChatCoverage"];
             actions: components["schemas"]["ChatAction"][];
+            /** @example preferences-v4 */
             methodVersion: string;
         };
         ChatMatch: {
@@ -626,12 +646,17 @@ export interface components {
             effect: "positive" | "negative";
         };
         ChatReference: {
-            /** Format: int64 */
-            neighborhoodId: number;
+            /**
+             * Format: int64
+             * @description Absent for a district reference
+             */
+            neighborhoodId?: number | null;
             name: string;
-            districtName: string;
+            districtName?: string | null;
             /** @enum {string} */
-            profile: "own";
+            level: "neighborhood" | "district";
+            /** @enum {string} */
+            profile: "own" | "district_weighted_mean";
         };
         ChatCoverage: {
             /** @description Concept keys understood approximately (calm, lively, family, student, everyday); they are not metric keys */
@@ -639,16 +664,20 @@ export interface components {
             uncertain: components["schemas"]["ChatClarification"][];
             /** @description Metric keys mentioned with contradictory directions */
             conflicts: string[];
-            /** @description Requested aspects the MVP cannot measure (e.g. price) */
-            notCovered: string[];
+            /** @description Requested aspects the MVP cannot measure */
+            notCovered: components["schemas"]["ChatNotCovered"][];
         };
         ChatClarification: {
             metricKey: string;
         };
+        ChatNotCovered: {
+            /** @example price */
+            topic: string;
+        };
         ChatAction: {
             /** @enum {string} */
-            type: "ask" | "open" | "notice";
-            /** @description Stable code interpreted by the client: clarify, direction_uncertain, reference_is_district, reference_ambiguous, reference_not_found, unsupported_price, neighborhood */
+            type: "ask" | "showMatches" | "openCard" | "fitBounds";
+            /** @description Stable code interpreted by the client: clarify, direction_uncertain, reference_ambiguous, reference_not_found, unsupported_price, not_matching; empty for openCard and fitBounds */
             code: string;
             options: components["schemas"]["ChatActionOption"][];
             metricKeys: string[];
@@ -667,7 +696,7 @@ export interface components {
             status?: number;
             detail?: string;
             instance?: string;
-            /** @description Code stable : metrics_required, unknown_metric, city_not_found, neighborhood_not_found, database_unavailable, internal_error, invalid_request, preferences_required, too_many_preferences, invalid_preference, duplicate_metric, invalid_weight, invalid_target, no_scorable_preference, invalid_limit, invalid_city, invalid_text, invalid_reference, invalid_adjustment, duplicate_adjustment, too_many_adjustments, reference_not_found, no_scorable_reference, ai_disabled, ai_busy, job_not_found */
+            /** @description Code stable : metrics_required, unknown_metric, city_not_found, neighborhood_not_found, database_unavailable, internal_error, invalid_request, preferences_required, too_many_preferences, invalid_preference, duplicate_metric, invalid_weight, invalid_target, no_scorable_preference, invalid_limit, invalid_city, invalid_text, invalid_reference, invalid_adjustment, duplicate_adjustment, too_many_adjustments, reference_not_found, no_scorable_reference, ai_disabled, ai_unavailable, ai_busy, invalid_session, invalid_map_context, invalid_suggestion, invalid_request_id, job_already_running, job_not_found */
             code?: string;
         };
     };
@@ -1452,7 +1481,7 @@ export interface operations {
             };
         };
         responses: {
-            /** @description Turn accepted; the job is queued */
+            /** @description Turn accepted; the job is queued or already running */
             202: {
                 headers: {
                     /** @description Job resource to poll */
@@ -1463,7 +1492,7 @@ export interface operations {
                     "application/json": components["schemas"]["ChatTurnAcceptedResponse"];
                 };
             };
-            /** @description Invalid city or message (invalid_city, invalid_text) */
+            /** @description Invalid request (invalid_city, invalid_session, invalid_map_context, invalid_suggestion, invalid_request_id) */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -1472,8 +1501,8 @@ export interface operations {
                     "application/problem+json": components["schemas"]["ProblemDetails"];
                 };
             };
-            /** @description The bounded job queue is full (ai_busy) */
-            429: {
+            /** @description A chat turn is already running (job_already_running); the problem extension carries the active jobId */
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -1481,7 +1510,16 @@ export interface operations {
                     "application/problem+json": components["schemas"]["ProblemDetails"];
                 };
             };
-            /** @description Chat disabled on this instance (ai_disabled) or database unavailable */
+            /** @description Empty, too short or too long message (invalid_text) */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Chat disabled or model unavailable (ai_disabled, ai_unavailable), queue full (ai_busy) or database unavailable */
             503: {
                 headers: {
                     [name: string]: unknown;
@@ -1503,7 +1541,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description Current job state; result is present only when status is succeeded */
+            /** @description Current job state; result is present only when status is done. Poll every 2 s while queued or running; the response is never cached. */
             200: {
                 headers: {
                     [name: string]: unknown;

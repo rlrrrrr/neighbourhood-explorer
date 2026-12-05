@@ -2,6 +2,7 @@ import { describe, expect, it } from "vite-plus/test";
 import { aiJobResponseSchema, chatTurnResultSchema } from "./chat-api-schema";
 
 const result = {
+  message: "J'ai compris : le calme.",
   matches: [
     {
       neighborhoodId: 1,
@@ -17,13 +18,14 @@ const result = {
     neighborhoodId: 1,
     name: "Caferağa Mahallesi",
     districtName: "Kadıköy",
+    level: "neighborhood",
     profile: "own",
   },
   coverage: {
-    approximated: ["greenery"],
+    approximated: ["calm"],
     uncertain: [{ metricKey: "nightlife" }],
     conflicts: ["population_density"],
-    notCovered: ["price"],
+    notCovered: [{ topic: "price" }],
   },
   actions: [
     {
@@ -33,7 +35,7 @@ const result = {
       metricKeys: ["nightlife"],
     },
   ],
-  methodVersion: "preferences-v3",
+  methodVersion: "preferences-v4",
 };
 
 describe("chat API schema", () => {
@@ -41,11 +43,26 @@ describe("chat API schema", () => {
     expect(chatTurnResultSchema.parse(result)).toEqual(result);
   });
 
+  it("accepts a district reference", () => {
+    const parsed = chatTurnResultSchema.parse({
+      ...result,
+      reference: {
+        name: "Kadıköy",
+        districtName: null,
+        level: "district",
+        profile: "district_weighted_mean",
+      },
+    });
+
+    expect(parsed.reference?.level).toBe("district");
+  });
+
   it("accepts a job with a null result and a null stage", () => {
     const parsed = aiJobResponseSchema.parse({
       jobId: "abc",
       status: "queued",
       stage: null,
+      queuePosition: 1,
       result: null,
       error: null,
     });
@@ -53,11 +70,26 @@ describe("chat API schema", () => {
     expect(parsed.status).toBe("queued");
   });
 
+  it("accepts a finished job with its result", () => {
+    const parsed = aiJobResponseSchema.parse({
+      jobId: "abc",
+      status: "done",
+      stage: "matching",
+      queuePosition: 0,
+      result,
+      error: null,
+    });
+
+    expect(parsed.status).toBe("done");
+    expect(parsed.result?.message).toBe(result.message);
+  });
+
   it("accepts a failed job with its stable error code", () => {
     const parsed = aiJobResponseSchema.parse({
       jobId: "abc",
       status: "failed",
       stage: null,
+      queuePosition: 0,
       result: null,
       error: { code: "ai_timeout", detail: "Trop long." },
     });
@@ -83,6 +115,15 @@ describe("chat API schema", () => {
     const invalid = {
       ...result,
       matches: [{ ...result.matches[0], matchPercent: 120 }],
+    };
+
+    expect(chatTurnResultSchema.safeParse(invalid).success).toBe(false);
+  });
+
+  it("rejects an action type that the contract does not define", () => {
+    const invalid = {
+      ...result,
+      actions: [{ type: "notice", code: "unsupported_price", options: [], metricKeys: [] }],
     };
 
     expect(chatTurnResultSchema.safeParse(invalid).success).toBe(false);

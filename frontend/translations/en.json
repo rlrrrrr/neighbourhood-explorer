@@ -2421,50 +2421,6 @@
       ],
       "types": []
     },
-    "a/vj3xPUOXWmGN6YiES+Fg==": {
-      "description": "Chat job stage: concepts",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "Finding the criteria in your request…",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
-    "KdrdLDqs0VtC7kumUL0BVg==": {
-      "description": "Chat job stage: directions",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "Working out the direction of each criterion…",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
-    "ZuFc1TvwrN4q59Mu+P/tlw==": {
-      "description": "Chat job stage: adjustments",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "Adjusting the criteria against the reference neighborhood…",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
-    "zsJRjbpVbvr3qfc3QinZWg==": {
-      "description": "Chat job stage: scoring",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "Ranking the neighborhoods…",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
     "hJH3pXhwEtzvyq9MPD3N8Q==": {
       "description": "Chat job stage while queued",
       "tokens": [],
@@ -2542,50 +2498,6 @@
       ],
       "types": []
     },
-    "EwG4GmT1b/JYZ2vx7+olDA==": {
-      "description": "Question shown when the person named a district instead of a neighborhood",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "This name is a district. Choose a specific neighborhood:",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
-    "/gnM7XK/J16xApV0ZiYmhg==": {
-      "description": "Question shown when several neighborhoods share the same name",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "Several neighborhoods match this name. Which one do you want to use?",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
-    "rr5tmE1O4c+Lt/bo6d0gTQ==": {
-      "description": "Message shown when the named neighborhood cannot be found in the city",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "I cannot find this neighborhood in this city. Try another mahalle name, or simply describe what you are looking for.",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
-    "p1etz5MihYRTYqmOjswHRQ==": {
-      "description": "Message shown when the request needs more detail to produce matches",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "Say what matters most to you: atmosphere, shops, greenery or transport.",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
     "QPk3sHxioriwGM0A6wukbg==": {
       "description": "Heading of the clarification questions about uncertain criteria",
       "tokens": [],
@@ -2658,39 +2570,6 @@
       "translations": [
         {
           "translation": "Your tastes are compared with {name} ( {district}).",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
-    "Rcx/pqtkDZWf9ezpd56K/Q==": {
-      "description": "Sentence shown when the message only names a neighborhood",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "Opening {name} on the map.",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
-    "SnCDZZvpxIXvxs65z6+H/g==": {
-      "description": "Button opening the named neighborhood on the map",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "View on the map",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
-    "I8zeDouyO4XxyerM93D0Ow==": {
-      "description": "Notice shown when the person mentions price, which the MVP does not measure",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "Price is not taken into account yet: results only cover shops, greenery, transport and the environment.",
           "variations": {}
         }
       ],
@@ -2790,17 +2669,6 @@
       "translations": [
         {
           "translation": "Cancel",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
-    "95uJ7ueJFzxKct9tLFJ5Zg==": {
-      "description": "Hint shown when the AI is unavailable, pointing to the static suggestions",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "The suggestions above will be available again as soon as the assistant is back.",
           "variations": {}
         }
       ],
@@ -2966,6 +2834,105 @@
       "translations": [
         {
           "translation": "Criteria that count against it:",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "p7ofJKC46YvwZqTEChycVQ==": {
+      "description": "Chat job stage: understanding the criteria",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "I check what matters to you and in which direction…",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "DE1YlPwSzqNpwn7YUZhJ3g==": {
+      "description": "Chat job stage: reading the wishes",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "I check what you want to find or avoid…",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "musQig7ARMaM5ooVKLW2OQ==": {
+      "description": "Chat job stage: matching",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "I rank the neighborhoods…",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "FHvmAvcmzH2mFaTAlhQDJA==": {
+      "description": "Question shown when several places share the same name",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Several places share this name. Which one do you want to use?",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "B/higU4sBL020Dy8jMWQnw==": {
+      "description": "Chip showing that the result is compared with a district average",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Average of the {district} district",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "XyZCiU/4pgN0IP2k9XWg3Q==": {
+      "description": "Sentence showing which neighborhood the person's tastes are compared to",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Your tastes are compared with {name}.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "eBFrelERrcUROCYkOJDo2g==": {
+      "description": "Button opening the named place on the map",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "See on the map",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "Hmis3omTShUXzsRQuHxO0g==": {
+      "description": "Hint shown when the AI is unavailable, pointing to the static suggestions",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "The suggestions above stay available even when the assistant is unavailable.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "3ddfQuSyCJ1shAJuZi7EjA==": {
+      "description": "Screen reader hint that a chat result is waiting",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "New result available",
           "variations": {}
         }
       ],

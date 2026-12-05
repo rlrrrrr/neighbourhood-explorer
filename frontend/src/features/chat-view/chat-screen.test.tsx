@@ -11,7 +11,10 @@ const metricNames = new Map([
   ["population_density", "densité de population"],
 ]);
 
+const emptyCoverage = { approximated: [], uncertain: [], conflicts: [], notCovered: [] };
+
 const result: ChatTurnResult = {
+  message: "J'ai compris : le calme.",
   matches: [
     {
       neighborhoodId: 1,
@@ -27,13 +30,14 @@ const result: ChatTurnResult = {
     neighborhoodId: 1,
     name: "Caferağa Mahallesi",
     districtName: "Kadıköy",
+    level: "neighborhood",
     profile: "own",
   },
   coverage: {
     approximated: ["calm"],
     uncertain: [{ metricKey: "nightlife" }],
     conflicts: ["population_density"],
-    notCovered: ["price"],
+    notCovered: [{ topic: "price" }],
   },
   actions: [
     {
@@ -42,9 +46,8 @@ const result: ChatTurnResult = {
       options: [],
       metricKeys: ["nightlife"],
     },
-    { type: "notice", code: "unsupported_price", options: [], metricKeys: [] },
   ],
-  methodVersion: "preferences-v3",
+  methodVersion: "preferences-v4",
 };
 
 function renderScreen(overrides: Partial<ChatScreenProps> = {}) {
@@ -60,6 +63,7 @@ function renderScreen(overrides: Partial<ChatScreenProps> = {}) {
       onRetry={() => {}}
       onReloadCity={() => {}}
       onShowOnMap={() => {}}
+      onOpenMap={() => {}}
       {...overrides}
     />,
   );
@@ -77,9 +81,10 @@ describe("chat screen", () => {
     expect(markup).toContain("Aucun résultat pour l&#x27;instant");
   });
 
-  it("shows matches with their percentage, reasons, limits and map action", () => {
+  it("shows the composed message, matches, reasons, limits and map action", () => {
     const markup = renderScreen({ state: { status: "ready", result } });
 
+    expect(markup).toContain("J&#x27;ai compris : le calme.");
     expect(markup).toContain("Caferağa Mahallesi");
     expect(markup).toContain("Kadıköy");
     expect(markup).toContain("82");
@@ -89,7 +94,7 @@ describe("chat screen", () => {
     expect(markup).toContain("vie nocturne");
     expect(markup).toContain("Tes goûts sont comparés à");
     expect(markup.match(/Voir sur la carte/g)).toHaveLength(1);
-    expect(markup).toContain("preferences-v3");
+    expect(markup).toContain("preferences-v4");
   });
 
   it("asks for an uncertain direction and shows what the result covers", () => {
@@ -101,18 +106,39 @@ describe("chat screen", () => {
     expect(markup).toContain("le calme");
     expect(markup).toContain("Souhaits contradictoires");
     expect(markup).toContain("densité de population");
-    expect(markup).toContain("Le prix n&#x27;est pas encore pris en compte");
+    expect(markup).toContain("le prix");
   });
 
-  it("offers the neighborhoods of a district instead of guessing", () => {
+  it("labels a district reference with the district average chip", () => {
     const districtResult: ChatTurnResult = {
+      ...result,
+      matches: [],
+      reference: {
+        name: "Kadıköy",
+        districtName: null,
+        level: "district",
+        profile: "district_weighted_mean",
+      },
+      coverage: emptyCoverage,
+      actions: [],
+    };
+
+    const markup = renderScreen({ state: { status: "ready", result: districtResult } });
+
+    expect(markup).toContain("Moyenne du district");
+    expect(markup).toContain("Kadıköy");
+  });
+
+  it("offers the matching places instead of guessing on an ambiguous name", () => {
+    const ambiguousResult: ChatTurnResult = {
+      message: "J'ai besoin d'une précision avant de classer les quartiers.",
       matches: [],
       reference: null,
-      coverage: { approximated: [], uncertain: [], conflicts: [], notCovered: [] },
+      coverage: emptyCoverage,
       actions: [
         {
           type: "ask",
-          code: "reference_is_district",
+          code: "reference_ambiguous",
           options: [
             { id: 2, name: "Caferağa Mahallesi", districtName: "Kadıköy", level: "neighborhood" },
             { id: 3, name: "Fenerbahçe Mahallesi", districtName: "Kadıköy", level: "neighborhood" },
@@ -120,38 +146,38 @@ describe("chat screen", () => {
           metricKeys: [],
         },
       ],
-      methodVersion: "preferences-v3",
+      methodVersion: "preferences-v4",
     };
 
-    const markup = renderScreen({ state: { status: "ready", result: districtResult } });
+    const markup = renderScreen({ state: { status: "ready", result: ambiguousResult } });
 
-    expect(markup).toContain("Ce nom est un district");
+    expect(markup).toContain("Plusieurs lieux correspondent");
     expect(markup).toContain("Caferağa Mahallesi");
     expect(markup).toContain("Fenerbahçe Mahallesi");
   });
 
   it("opens a named neighborhood without showing a match list", () => {
     const openResult: ChatTurnResult = {
+      message: "J'ouvre Caferağa Mahallesi sur la carte.",
       matches: [],
       reference: null,
-      coverage: { approximated: [], uncertain: [], conflicts: [], notCovered: [] },
+      coverage: emptyCoverage,
       actions: [
         {
-          type: "open",
-          code: "neighborhood",
+          type: "openCard",
+          code: "",
           options: [
             { id: 2, name: "Caferağa Mahallesi", districtName: "Kadıköy", level: "neighborhood" },
           ],
           metricKeys: [],
         },
       ],
-      methodVersion: "preferences-v3",
+      methodVersion: "preferences-v4",
     };
 
     const markup = renderScreen({ state: { status: "ready", result: openResult } });
 
-    expect(markup).toContain("J&#x27;ouvre");
-    expect(markup).toContain("Caferağa Mahallesi");
+    expect(markup).toContain("J&#x27;ouvre Caferağa Mahallesi");
     expect(markup).toContain("Voir sur la carte");
   });
 
@@ -168,7 +194,7 @@ describe("chat screen", () => {
 
   it("does not offer to retry a message that is out of scope", () => {
     const markup = renderScreen({
-      state: { status: "error", code: "not_neighborhood_request", detail: null },
+      state: { status: "error", code: "not_a_neighborhood_request", detail: null },
       lastMessage: "Quelle heure est-il ?",
     });
 
@@ -178,7 +204,7 @@ describe("chat screen", () => {
 
   it("shows the current pipeline stage and a cancel action", () => {
     const markup = renderScreen({
-      state: { status: "running", jobId: "job-1", stage: "scoring" },
+      state: { status: "running", jobId: "job-1", stage: "matching" },
     });
 
     expect(markup).toContain("classe les quartiers");

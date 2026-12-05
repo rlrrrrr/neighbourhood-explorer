@@ -12,7 +12,7 @@ import {
   unsupportedAspectLabel,
   type DirectionTarget,
 } from "./chat-copy";
-import { CHAT_SUGGESTIONS } from "./chat-suggestions";
+import { CHAT_SUGGESTIONS, type ChatSuggestionKey } from "./chat-suggestions";
 import type { ChatTurnState } from "./use-chat-turn";
 
 type CityState = "loading" | "ready" | "error";
@@ -23,11 +23,12 @@ export interface ChatScreenProps {
   lastMessage: string;
   locale: string;
   metricNames: ReadonlyMap<string, string>;
-  onSend: (message: string) => void;
+  onSend: (message: string, suggestionKey?: ChatSuggestionKey) => void;
   onCancel: () => void;
   onRetry: () => void;
   onReloadCity: () => void;
   onShowOnMap: (neighborhoodId: number) => void;
+  onOpenMap: () => void;
 }
 
 function metricList(
@@ -131,7 +132,7 @@ function OptionButtons({
   onSend,
 }: {
   action: ChatAction;
-  onSend: (message: string) => void;
+  onSend: (message: string, suggestionKey?: ChatSuggestionKey) => void;
 }) {
   return (
     <ul className="mt-3 flex flex-wrap gap-2">
@@ -149,55 +150,27 @@ function OptionButtons({
   );
 }
 
-function AskAction({ action, onSend }: { action: ChatAction; onSend: (message: string) => void }) {
-  switch (action.code) {
-    case "reference_is_district":
-      return (
-        <section className="rounded-2xl bg-surface p-5 shadow-elevated">
-          <h2 className="font-semibold">
-            <fbt desc="Question shown when the person named a district instead of a neighborhood">
-              Ce nom est un district. Choisis un quartier précis :
-            </fbt>
-          </h2>
-          <OptionButtons action={action} onSend={onSend} />
-        </section>
-      );
-    case "reference_ambiguous":
-      return (
-        <section className="rounded-2xl bg-surface p-5 shadow-elevated">
-          <h2 className="font-semibold">
-            <fbt desc="Question shown when several neighborhoods share the same name">
-              Plusieurs quartiers correspondent à ce nom. Lequel veux-tu utiliser ?
-            </fbt>
-          </h2>
-          <OptionButtons action={action} onSend={onSend} />
-        </section>
-      );
-    case "reference_not_found":
-      return (
-        <section className="rounded-2xl bg-surface p-5 shadow-elevated">
-          <p className="text-sm">
-            <fbt desc="Message shown when the named neighborhood cannot be found in the city">
-              Je ne trouve pas ce quartier dans cette ville. Essaie un autre nom de mahalle, ou
-              décris simplement ce que tu cherches.
-            </fbt>
-          </p>
-        </section>
-      );
-    case "clarify":
-      return (
-        <section className="rounded-2xl bg-surface p-5 shadow-elevated">
-          <p className="text-sm">
-            <fbt desc="Message shown when the request needs more detail to produce matches">
-              Précise ce qui compte le plus pour toi : l'ambiance, les commerces, la verdure ou les
-              transports.
-            </fbt>
-          </p>
-        </section>
-      );
-    default:
-      return null;
+function AskAction({
+  action,
+  onSend,
+}: {
+  action: ChatAction;
+  onSend: (message: string, suggestionKey?: ChatSuggestionKey) => void;
+}) {
+  if (action.options.length === 0) {
+    return null;
   }
+
+  return (
+    <section className="rounded-2xl bg-surface p-5 shadow-elevated">
+      <h2 className="font-semibold">
+        <fbt desc="Question shown when several places share the same name">
+          Plusieurs lieux correspondent à ce nom. Lequel veux-tu utiliser ?
+        </fbt>
+      </h2>
+      <OptionButtons action={action} onSend={onSend} />
+    </section>
+  );
 }
 
 function Clarifications({
@@ -209,7 +182,7 @@ function Clarifications({
   coverage: ChatCoverage;
   original: string;
   metricNames: ReadonlyMap<string, string>;
-  onSend: (message: string) => void;
+  onSend: (message: string, suggestionKey?: ChatSuggestionKey) => void;
 }) {
   if (coverage.uncertain.length === 0) {
     return null;
@@ -310,11 +283,40 @@ function CoverageNote({
             <fbt desc="Coverage note: an aspect of the request is not measured yet">
               Pas encore pris en compte :
             </fbt>{" "}
-            {coverage.notCovered.map((aspect) => unsupportedAspectLabel(aspect)).join(", ")}
+            {coverage.notCovered
+              .map((notCovered) => unsupportedAspectLabel(notCovered.topic))
+              .join(", ")}
           </li>
         )}
       </ul>
     </section>
+  );
+}
+
+function ReferenceNote({ reference }: { reference: NonNullable<ChatTurnResult["reference"]> }) {
+  if (reference.level === "district") {
+    return (
+      <p className="inline-flex rounded-full bg-highlight px-3 py-1 text-sm font-semibold text-highlight-text">
+        <fbt desc="Chip showing that the result is compared with a district average">
+          Moyenne du district <fbt:param name="district">{reference.name}</fbt:param>
+        </fbt>
+      </p>
+    );
+  }
+
+  return (
+    <p className="text-sm text-text-secondary">
+      {reference.districtName ? (
+        <fbt desc="Sentence showing which neighborhood the person's tastes are compared to">
+          Tes goûts sont comparés à <fbt:param name="name">{reference.name}</fbt:param> (
+          <fbt:param name="district">{reference.districtName}</fbt:param>).
+        </fbt>
+      ) : (
+        <fbt desc="Sentence showing which neighborhood the person's tastes are compared to">
+          Tes goûts sont comparés à <fbt:param name="name">{reference.name}</fbt:param>.
+        </fbt>
+      )}
+    </p>
   );
 }
 
@@ -325,45 +327,46 @@ function ChatResult({
   metricNames,
   onSend,
   onShowOnMap,
+  onOpenMap,
 }: {
   result: ChatTurnResult;
   lastMessage: string;
   locale: string;
   metricNames: ReadonlyMap<string, string>;
-  onSend: (message: string) => void;
+  onSend: (message: string, suggestionKey?: ChatSuggestionKey) => void;
   onShowOnMap: (neighborhoodId: number) => void;
+  onOpenMap: () => void;
 }) {
-  const openAction = result.actions.find((action) => action.type === "open");
-  const openedPlace = openAction?.options[0] ?? null;
+  const openedPlace =
+    result.actions.find((action) => action.type === "openCard")?.options[0] ?? null;
+
+  const framedPlace =
+    result.actions.find((action) => action.type === "fitBounds")?.options[0] ?? null;
+
   const reference = result.reference ?? null;
   const askActions = result.actions.filter((action) => action.type === "ask");
-  const notices = result.actions.filter((action) => action.type === "notice");
+  const targetedPlace = openedPlace ?? framedPlace;
 
   return (
     <section className="mt-8 flex flex-col gap-5" aria-live="polite">
-      {reference && (
-        <p className="text-sm text-text-secondary">
-          <fbt desc="Sentence showing which neighborhood the person's tastes are compared to">
-            Tes goûts sont comparés à <fbt:param name="name">{reference.name}</fbt:param> (
-            <fbt:param name="district">{reference.districtName}</fbt:param>).
-          </fbt>
-        </p>
-      )}
+      <p className="text-sm">{result.message}</p>
 
-      {openedPlace && (
+      {reference && <ReferenceNote reference={reference} />}
+
+      {targetedPlace && (
         <section className="rounded-2xl bg-surface p-5 shadow-elevated">
-          <p className="text-sm">
-            <fbt desc="Sentence shown when the message only names a neighborhood">
-              J'ouvre <fbt:param name="name">{openedPlace.name}</fbt:param> sur la carte.
-            </fbt>
-          </p>
           <Button
             variant="outline"
             size="sm"
-            className="mt-3"
-            onClick={() => onShowOnMap(openedPlace.id)}
+            onClick={() => {
+              if (openedPlace) {
+                onShowOnMap(openedPlace.id);
+              } else {
+                onOpenMap();
+              }
+            }}
           >
-            <fbt desc="Button opening the named neighborhood on the map">Voir sur la carte</fbt>
+            <fbt desc="Button opening the named place on the map">Voir sur la carte</fbt>
           </Button>
         </section>
       )}
@@ -395,20 +398,6 @@ function ChatResult({
         metricNames={metricNames}
         onSend={onSend}
       />
-
-      {notices.map((notice) =>
-        notice.code === "unsupported_price" ? (
-          <section
-            key={`${notice.type}-${notice.code}`}
-            className="rounded-2xl border border-border p-4 text-sm text-text-secondary"
-          >
-            <fbt desc="Notice shown when the person mentions price, which the MVP does not measure">
-              Le prix n'est pas encore pris en compte : les résultats ne portent que sur les
-              commerces, la verdure, les transports et l'environnement.
-            </fbt>
-          </section>
-        ) : null,
-      )}
 
       <CoverageNote coverage={result.coverage} metricNames={metricNames} />
 
@@ -444,6 +433,7 @@ export function ChatScreen({
   onRetry,
   onReloadCity,
   onShowOnMap,
+  onOpenMap,
 }: ChatScreenProps) {
   const canWrite = cityState === "ready";
 
@@ -488,7 +478,7 @@ export function ChatScreen({
                 size="sm"
                 variant="outline"
                 disabled={!canWrite}
-                onClick={() => onSend(suggestion.message())}
+                onClick={() => onSend(suggestion.message(), suggestion.key)}
               >
                 {suggestion.label()}
               </Button>
@@ -520,14 +510,15 @@ export function ChatScreen({
           {isAiUnavailableCode(state.code) && (
             <p className="mt-2 text-xs text-text-secondary">
               <fbt desc="Hint shown when the AI is unavailable, pointing to the static suggestions">
-                Les suggestions ci-dessus restent disponibles dès que l'assistant revient.
+                Les suggestions ci-dessus restent disponibles même quand l'assistant est
+                indisponible.
               </fbt>
             </p>
           )}
           <div className="mt-3 flex flex-wrap gap-2">
             {lastMessage.length > 0 &&
               state.code !== "invalid_text" &&
-              state.code !== "not_neighborhood_request" && (
+              state.code !== "not_a_neighborhood_request" && (
                 <Button variant="outline" size="sm" onClick={onRetry}>
                   <fbt desc="Button retrying the last chat message">Réessayer</fbt>
                 </Button>
@@ -544,6 +535,7 @@ export function ChatScreen({
           metricNames={metricNames}
           onSend={onSend}
           onShowOnMap={onShowOnMap}
+          onOpenMap={onOpenMap}
         />
       )}
 

@@ -14,6 +14,7 @@ interface AppShellProps {
   view: ViewName;
   onNavigate: (view: ViewName) => void;
   accountSlot?: ReactNode;
+  chatAlert?: boolean;
   children: ReactNode;
 }
 
@@ -28,7 +29,13 @@ function navigationLabel(view: NavigationView): TranslatedString {
   }
 }
 
-export function AppShell({ view, onNavigate, accountSlot, children }: AppShellProps) {
+export function AppShell({
+  view,
+  onNavigate,
+  accountSlot,
+  chatAlert = false,
+  children,
+}: AppShellProps) {
   const [theme, setTheme] = useState<ThemeName>(readCurrentTheme);
 
   const changeTheme = (nextTheme: ThemeName) => {
@@ -66,6 +73,16 @@ export function AppShell({ view, onNavigate, accountSlot, children }: AppShellPr
                 onClick={() => onNavigate(navigationView)}
               >
                 {navigationLabel(navigationView)}
+                {navigationView === "chat" && chatAlert && (
+                  <>
+                    <span className="size-2 rounded-full bg-action" aria-hidden="true" />
+                    <span className="sr-only">
+                      <fbt desc="Screen reader hint that a chat result is waiting">
+                        Nouveau résultat disponible
+                      </fbt>
+                    </span>
+                  </>
+                )}
               </Button>
             ))}
           </nav>

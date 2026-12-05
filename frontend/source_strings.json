@@ -3578,14 +3578,14 @@
       "filename": "src/features/chat-view/chat-composer.tsx",
       "loc": {
         "start": {
-          "line": 49,
+          "line": 50,
           "column": 20,
-          "index": 1423
+          "index": 1488
         },
         "end": {
-          "line": 52,
+          "line": 53,
           "column": 9,
-          "index": 1536
+          "index": 1601
         }
       },
       "project": "",
@@ -3607,14 +3607,14 @@
       "filename": "src/features/chat-view/chat-composer.tsx",
       "loc": {
         "start": {
-          "line": 53,
+          "line": 54,
           "column": 21,
-          "index": 1559
+          "index": 1624
         },
         "end": {
-          "line": 56,
+          "line": 57,
           "column": 9,
-          "index": 1705
+          "index": 1770
         }
       },
       "project": "",
@@ -3636,14 +3636,14 @@
       "filename": "src/features/chat-view/chat-composer.tsx",
       "loc": {
         "start": {
-          "line": 63,
+          "line": 64,
           "column": 20,
-          "index": 2073
+          "index": 2138
         },
         "end": {
-          "line": 63,
+          "line": 64,
           "column": 67,
-          "index": 2120
+          "index": 2185
         }
       },
       "project": "",
@@ -3665,14 +3665,14 @@
       "filename": "src/features/chat-view/chat-copy.ts",
       "loc": {
         "start": {
-          "line": 8,
+          "line": 10,
           "column": 13,
-          "index": 230
+          "index": 270
         },
         "end": {
-          "line": 11,
+          "line": 13,
           "column": 7,
-          "index": 415
+          "index": 455
         }
       },
       "project": "",
@@ -3694,14 +3694,14 @@
       "filename": "src/features/chat-view/chat-copy.ts",
       "loc": {
         "start": {
-          "line": 13,
+          "line": 15,
           "column": 13,
-          "index": 457
+          "index": 497
         },
         "end": {
-          "line": 16,
+          "line": 18,
           "column": 7,
-          "index": 637
+          "index": 677
         }
       },
       "project": "",
@@ -3723,14 +3723,14 @@
       "filename": "src/features/chat-view/chat-copy.ts",
       "loc": {
         "start": {
-          "line": 18,
+          "line": 20,
           "column": 13,
-          "index": 672
+          "index": 712
         },
         "end": {
-          "line": 21,
+          "line": 23,
           "column": 7,
-          "index": 815
+          "index": 855
         }
       },
       "project": "",
@@ -3752,14 +3752,14 @@
       "filename": "src/features/chat-view/chat-copy.ts",
       "loc": {
         "start": {
-          "line": 23,
+          "line": 25,
           "column": 13,
-          "index": 853
+          "index": 893
         },
         "end": {
-          "line": 26,
+          "line": 28,
           "column": 7,
-          "index": 1008
+          "index": 1048
         }
       },
       "project": "",
@@ -3781,14 +3781,14 @@
       "filename": "src/features/chat-view/chat-copy.ts",
       "loc": {
         "start": {
-          "line": 28,
+          "line": 30,
           "column": 13,
-          "index": 1060
+          "index": 1102
         },
         "end": {
-          "line": 31,
+          "line": 33,
           "column": 7,
-          "index": 1273
+          "index": 1315
         }
       },
       "project": "",
@@ -3810,14 +3810,14 @@
       "filename": "src/features/chat-view/chat-copy.ts",
       "loc": {
         "start": {
-          "line": 33,
+          "line": 35,
           "column": 13,
-          "index": 1313
+          "index": 1355
         },
         "end": {
-          "line": 36,
+          "line": 38,
           "column": 7,
-          "index": 1458
+          "index": 1500
         }
       },
       "project": "",
@@ -3839,14 +3839,14 @@
       "filename": "src/features/chat-view/chat-copy.ts",
       "loc": {
         "start": {
-          "line": 38,
+          "line": 40,
           "column": 13,
-          "index": 1498
+          "index": 1540
         },
         "end": {
-          "line": 41,
+          "line": 43,
           "column": 7,
-          "index": 1628
+          "index": 1670
         }
       },
       "project": "",
@@ -3868,14 +3868,14 @@
       "filename": "src/features/chat-view/chat-copy.ts",
       "loc": {
         "start": {
-          "line": 43,
+          "line": 45,
           "column": 13,
-          "index": 1670
+          "index": 1712
         },
         "end": {
-          "line": 46,
+          "line": 48,
           "column": 7,
-          "index": 1798
+          "index": 1840
         }
       },
       "project": "",
@@ -3897,14 +3897,14 @@
       "filename": "src/features/chat-view/chat-copy.ts",
       "loc": {
         "start": {
-          "line": 48,
+          "line": 50,
           "column": 13,
-          "index": 1846
+          "index": 1888
         },
         "end": {
-          "line": 51,
+          "line": 53,
           "column": 7,
-          "index": 2001
+          "index": 2043
         }
       },
       "project": "",
@@ -3926,14 +3926,14 @@
       "filename": "src/features/chat-view/chat-copy.ts",
       "loc": {
         "start": {
-          "line": 53,
+          "line": 55,
           "column": 13,
-          "index": 2042
+          "index": 2084
         },
         "end": {
-          "line": 56,
+          "line": 58,
           "column": 7,
-          "index": 2163
+          "index": 2205
         }
       },
       "project": "",
@@ -3955,14 +3955,14 @@
       "filename": "src/features/chat-view/chat-copy.ts",
       "loc": {
         "start": {
-          "line": 58,
+          "line": 60,
           "column": 13,
-          "index": 2204
+          "index": 2246
         },
         "end": {
-          "line": 61,
+          "line": 63,
           "column": 7,
-          "index": 2350
+          "index": 2392
         }
       },
       "project": "",
@@ -3984,14 +3984,14 @@
       "filename": "src/features/chat-view/chat-copy.ts",
       "loc": {
         "start": {
-          "line": 63,
+          "line": 65,
           "column": 13,
-          "index": 2378
+          "index": 2420
         },
         "end": {
-          "line": 66,
+          "line": 68,
           "column": 7,
-          "index": 2501
+          "index": 2543
         }
       },
       "project": "",
@@ -4013,14 +4013,14 @@
       "filename": "src/features/chat-view/chat-copy.ts",
       "loc": {
         "start": {
-          "line": 82,
+          "line": 84,
           "column": 13,
-          "index": 2828
+          "index": 2870
         },
         "end": {
-          "line": 82,
+          "line": 84,
           "column": 96,
-          "index": 2911
+          "index": 2953
         }
       },
       "project": "",
@@ -4034,38 +4034,9 @@
     },
     {
       "hashToLeaf": {
-        "a/vj3xPUOXWmGN6YiES+Fg==": {
-          "desc": "Chat job stage: concepts",
-          "text": "Je repère les critères de ta demande…"
-        }
-      },
-      "filename": "src/features/chat-view/chat-copy.ts",
-      "loc": {
-        "start": {
-          "line": 84,
-          "column": 13,
-          "index": 2947
-        },
-        "end": {
-          "line": 84,
-          "column": 85,
-          "index": 3019
-        }
-      },
-      "project": "",
-      "jsfbt": {
-        "m": [],
-        "t": {
-          "desc": "Chat job stage: concepts",
-          "text": "Je repère les critères de ta demande…"
-        }
-      }
-    },
-    {
-      "hashToLeaf": {
-        "KdrdLDqs0VtC7kumUL0BVg==": {
-          "desc": "Chat job stage: directions",
-          "text": "Je précise le sens de chaque critère…"
+        "p7ofJKC46YvwZqTEChycVQ==": {
+          "desc": "Chat job stage: understanding the criteria",
+          "text": "Je repère ce qui compte pour toi et dans quel sens…"
         }
       },
       "filename": "src/features/chat-view/chat-copy.ts",
@@ -4073,77 +4044,77 @@
         "start": {
           "line": 86,
           "column": 13,
-          "index": 3057
+          "index": 2994
         },
         "end": {
-          "line": 86,
-          "column": 87,
-          "index": 3131
-        }
-      },
-      "project": "",
-      "jsfbt": {
-        "m": [],
-        "t": {
-          "desc": "Chat job stage: directions",
-          "text": "Je précise le sens de chaque critère…"
-        }
-      }
-    },
-    {
-      "hashToLeaf": {
-        "ZuFc1TvwrN4q59Mu+P/tlw==": {
-          "desc": "Chat job stage: adjustments",
-          "text": "J'ajuste les critères par rapport au quartier de référence…"
-        }
-      },
-      "filename": "src/features/chat-view/chat-copy.ts",
-      "loc": {
-        "start": {
-          "line": 88,
-          "column": 13,
-          "index": 3170
-        },
-        "end": {
-          "line": 91,
+          "line": 89,
           "column": 7,
-          "index": 3292
+          "index": 3123
         }
       },
       "project": "",
       "jsfbt": {
         "m": [],
         "t": {
-          "desc": "Chat job stage: adjustments",
-          "text": "J'ajuste les critères par rapport au quartier de référence…"
+          "desc": "Chat job stage: understanding the criteria",
+          "text": "Je repère ce qui compte pour toi et dans quel sens…"
         }
       }
     },
     {
       "hashToLeaf": {
-        "zsJRjbpVbvr3qfc3QinZWg==": {
-          "desc": "Chat job stage: scoring",
+        "DE1YlPwSzqNpwn7YUZhJ3g==": {
+          "desc": "Chat job stage: reading the wishes",
+          "text": "Je vérifie ce que tu veux retrouver ou éviter…"
+        }
+      },
+      "filename": "src/features/chat-view/chat-copy.ts",
+      "loc": {
+        "start": {
+          "line": 91,
+          "column": 13,
+          "index": 3155
+        },
+        "end": {
+          "line": 94,
+          "column": 7,
+          "index": 3271
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Chat job stage: reading the wishes",
+          "text": "Je vérifie ce que tu veux retrouver ou éviter…"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "musQig7ARMaM5ooVKLW2OQ==": {
+          "desc": "Chat job stage: matching",
           "text": "Je classe les quartiers…"
         }
       },
       "filename": "src/features/chat-view/chat-copy.ts",
       "loc": {
         "start": {
-          "line": 93,
+          "line": 96,
           "column": 13,
-          "index": 3327
+          "index": 3307
         },
         "end": {
-          "line": 93,
-          "column": 71,
-          "index": 3385
+          "line": 96,
+          "column": 72,
+          "index": 3366
         }
       },
       "project": "",
       "jsfbt": {
         "m": [],
         "t": {
-          "desc": "Chat job stage: scoring",
+          "desc": "Chat job stage: matching",
           "text": "Je classe les quartiers…"
         }
       }
@@ -4158,14 +4129,14 @@
       "filename": "src/features/chat-view/chat-copy.ts",
       "loc": {
         "start": {
-          "line": 95,
+          "line": 98,
           "column": 13,
-          "index": 3413
+          "index": 3394
         },
         "end": {
-          "line": 95,
+          "line": 98,
           "column": 72,
-          "index": 3472
+          "index": 3453
         }
       },
       "project": "",
@@ -4187,14 +4158,14 @@
       "filename": "src/features/chat-view/chat-copy.ts",
       "loc": {
         "start": {
-          "line": 106,
+          "line": 109,
           "column": 13,
-          "index": 3760
+          "index": 3741
         },
         "end": {
-          "line": 106,
+          "line": 109,
           "column": 76,
-          "index": 3823
+          "index": 3804
         }
       },
       "project": "",
@@ -4216,14 +4187,14 @@
       "filename": "src/features/chat-view/chat-copy.ts",
       "loc": {
         "start": {
-          "line": 108,
+          "line": 111,
           "column": 13,
-          "index": 3854
+          "index": 3835
         },
         "end": {
-          "line": 108,
+          "line": 111,
           "column": 77,
-          "index": 3918
+          "index": 3899
         }
       },
       "project": "",
@@ -4245,14 +4216,14 @@
       "filename": "src/features/chat-view/chat-copy.ts",
       "loc": {
         "start": {
-          "line": 110,
+          "line": 113,
           "column": 13,
-          "index": 3949
+          "index": 3930
         },
         "end": {
-          "line": 110,
+          "line": 113,
           "column": 99,
-          "index": 4035
+          "index": 4016
         }
       },
       "project": "",
@@ -4274,14 +4245,14 @@
       "filename": "src/features/chat-view/chat-copy.ts",
       "loc": {
         "start": {
-          "line": 128,
+          "line": 134,
           "column": 11,
-          "index": 4403
+          "index": 4504
         },
         "end": {
-          "line": 128,
+          "line": 134,
           "column": 62,
-          "index": 4454
+          "index": 4555
         }
       },
       "project": "",
@@ -4303,14 +4274,14 @@
       "filename": "src/features/chat-view/chat-copy.ts",
       "loc": {
         "start": {
-          "line": 137,
+          "line": 143,
           "column": 13,
-          "index": 4616
+          "index": 4717
         },
         "end": {
-          "line": 137,
+          "line": 143,
           "column": 73,
-          "index": 4676
+          "index": 4777
         }
       },
       "project": "",
@@ -4332,14 +4303,14 @@
       "filename": "src/features/chat-view/chat-copy.ts",
       "loc": {
         "start": {
-          "line": 139,
+          "line": 145,
           "column": 13,
-          "index": 4710
+          "index": 4811
         },
         "end": {
-          "line": 139,
+          "line": 145,
           "column": 78,
-          "index": 4775
+          "index": 4876
         }
       },
       "project": "",
@@ -4361,14 +4332,14 @@
       "filename": "src/features/chat-view/chat-copy.ts",
       "loc": {
         "start": {
-          "line": 141,
+          "line": 147,
           "column": 13,
-          "index": 4809
+          "index": 4910
         },
         "end": {
-          "line": 141,
+          "line": 147,
           "column": 93,
-          "index": 4889
+          "index": 4990
         }
       },
       "project": "",
@@ -4390,14 +4361,14 @@
       "filename": "src/features/chat-view/chat-copy.ts",
       "loc": {
         "start": {
-          "line": 143,
+          "line": 149,
           "column": 13,
-          "index": 4924
+          "index": 5025
         },
         "end": {
-          "line": 143,
+          "line": 149,
           "column": 94,
-          "index": 5005
+          "index": 5106
         }
       },
       "project": "",
@@ -4419,14 +4390,14 @@
       "filename": "src/features/chat-view/chat-copy.ts",
       "loc": {
         "start": {
-          "line": 145,
+          "line": 151,
           "column": 13,
-          "index": 5041
+          "index": 5142
         },
         "end": {
-          "line": 148,
+          "line": 154,
           "column": 7,
-          "index": 5164
+          "index": 5265
         }
       },
       "project": "",
@@ -4448,14 +4419,14 @@
       "filename": "src/features/chat-view/chat-screen.tsx",
       "loc": {
         "start": {
-          "line": 83,
+          "line": 84,
           "column": 10,
-          "index": 2539
+          "index": 2623
         },
         "end": {
-          "line": 85,
+          "line": 86,
           "column": 16,
-          "index": 2712
+          "index": 2796
         }
       },
       "project": "",
@@ -4477,14 +4448,14 @@
       "filename": "src/features/chat-view/chat-screen.tsx",
       "loc": {
         "start": {
-          "line": 92,
+          "line": 93,
           "column": 12,
-          "index": 2865
+          "index": 2949
         },
         "end": {
-          "line": 94,
+          "line": 95,
           "column": 18,
-          "index": 3004
+          "index": 3088
         }
       },
       "project": "",
@@ -4506,14 +4477,14 @@
       "filename": "src/features/chat-view/chat-screen.tsx",
       "loc": {
         "start": {
-          "line": 106,
+          "line": 107,
           "column": 12,
-          "index": 3321
+          "index": 3405
         },
         "end": {
-          "line": 108,
+          "line": 109,
           "column": 18,
-          "index": 3455
+          "index": 3539
         }
       },
       "project": "",
@@ -4535,14 +4506,14 @@
       "filename": "src/features/chat-view/chat-screen.tsx",
       "loc": {
         "start": {
-          "line": 123,
+          "line": 124,
           "column": 8,
-          "index": 3778
+          "index": 3862
         },
         "end": {
-          "line": 123,
+          "line": 124,
           "column": 92,
-          "index": 3862
+          "index": 3946
         }
       },
       "project": "",
@@ -4556,117 +4527,30 @@
     },
     {
       "hashToLeaf": {
-        "EwG4GmT1b/JYZ2vx7+olDA==": {
-          "desc": "Question shown when the person named a district instead of a neighborhood",
-          "text": "Ce nom est un district. Choisis un quartier précis :"
+        "FHvmAvcmzH2mFaTAlhQDJA==": {
+          "desc": "Question shown when several places share the same name",
+          "text": "Plusieurs lieux correspondent à ce nom. Lequel veux-tu utiliser ?"
         }
       },
       "filename": "src/features/chat-view/chat-screen.tsx",
       "loc": {
         "start": {
-          "line": 158,
-          "column": 12,
-          "index": 4756
+          "line": 167,
+          "column": 8,
+          "index": 4904
         },
         "end": {
-          "line": 160,
-          "column": 18,
-          "index": 4928
-        }
-      },
-      "project": "",
-      "jsfbt": {
-        "m": [],
-        "t": {
-          "desc": "Question shown when the person named a district instead of a neighborhood",
-          "text": "Ce nom est un district. Choisis un quartier précis :"
-        }
-      }
-    },
-    {
-      "hashToLeaf": {
-        "/gnM7XK/J16xApV0ZiYmhg==": {
-          "desc": "Question shown when several neighborhoods share the same name",
-          "text": "Plusieurs quartiers correspondent à ce nom. Lequel veux-tu utiliser ?"
-        }
-      },
-      "filename": "src/features/chat-view/chat-screen.tsx",
-      "loc": {
-        "start": {
           "line": 169,
-          "column": 12,
-          "index": 5206
-        },
-        "end": {
-          "line": 171,
-          "column": 18,
-          "index": 5383
+          "column": 14,
+          "index": 5062
         }
       },
       "project": "",
       "jsfbt": {
         "m": [],
         "t": {
-          "desc": "Question shown when several neighborhoods share the same name",
-          "text": "Plusieurs quartiers correspondent à ce nom. Lequel veux-tu utiliser ?"
-        }
-      }
-    },
-    {
-      "hashToLeaf": {
-        "rr5tmE1O4c+Lt/bo6d0gTQ==": {
-          "desc": "Message shown when the named neighborhood cannot be found in the city",
-          "text": "Je ne trouve pas ce quartier dans cette ville. Essaie un autre nom de mahalle, ou décris simplement ce que tu cherches."
-        }
-      },
-      "filename": "src/features/chat-view/chat-screen.tsx",
-      "loc": {
-        "start": {
-          "line": 180,
-          "column": 12,
-          "index": 5654
-        },
-        "end": {
-          "line": 183,
-          "column": 18,
-          "index": 5903
-        }
-      },
-      "project": "",
-      "jsfbt": {
-        "m": [],
-        "t": {
-          "desc": "Message shown when the named neighborhood cannot be found in the city",
-          "text": "Je ne trouve pas ce quartier dans cette ville. Essaie un autre nom de mahalle, ou décris simplement ce que tu cherches."
-        }
-      }
-    },
-    {
-      "hashToLeaf": {
-        "p1etz5MihYRTYqmOjswHRQ==": {
-          "desc": "Message shown when the request needs more detail to produce matches",
-          "text": "Précise ce qui compte le plus pour toi : l'ambiance, les commerces, la verdure ou les transports."
-        }
-      },
-      "filename": "src/features/chat-view/chat-screen.tsx",
-      "loc": {
-        "start": {
-          "line": 191,
-          "column": 12,
-          "index": 6101
-        },
-        "end": {
-          "line": 194,
-          "column": 18,
-          "index": 6326
-        }
-      },
-      "project": "",
-      "jsfbt": {
-        "m": [],
-        "t": {
-          "desc": "Message shown when the request needs more detail to produce matches",
-          "text": "Précise ce qui compte le plus pour toi : l'ambiance, les commerces, la verdure ou les transports."
+          "desc": "Question shown when several places share the same name",
+          "text": "Plusieurs lieux correspondent à ce nom. Lequel veux-tu utiliser ?"
         }
       }
     },
@@ -4680,14 +4564,14 @@
       "filename": "src/features/chat-view/chat-screen.tsx",
       "loc": {
         "start": {
-          "line": 221,
+          "line": 194,
           "column": 8,
-          "index": 6809
+          "index": 5589
         },
         "end": {
-          "line": 223,
+          "line": 196,
           "column": 14,
-          "index": 6932
+          "index": 5712
         }
       },
       "project": "",
@@ -4709,14 +4593,14 @@
       "filename": "src/features/chat-view/chat-screen.tsx",
       "loc": {
         "start": {
-          "line": 232,
+          "line": 205,
           "column": 16,
-          "index": 7243
+          "index": 6023
         },
         "end": {
-          "line": 234,
+          "line": 207,
           "column": 22,
-          "index": 7425
+          "index": 6205
         }
       },
       "project": "",
@@ -4738,14 +4622,14 @@
       "filename": "src/features/chat-view/chat-screen.tsx",
       "loc": {
         "start": {
-          "line": 289,
+          "line": 262,
           "column": 8,
-          "index": 9013
+          "index": 7793
         },
         "end": {
-          "line": 289,
+          "line": 262,
           "column": 94,
-          "index": 9099
+          "index": 7879
         }
       },
       "project": "",
@@ -4767,14 +4651,14 @@
       "filename": "src/features/chat-view/chat-screen.tsx",
       "loc": {
         "start": {
-          "line": 294,
+          "line": 267,
           "column": 12,
-          "index": 9217
+          "index": 7997
         },
         "end": {
-          "line": 296,
+          "line": 269,
           "column": 18,
-          "index": 9355
+          "index": 8135
         }
       },
       "project": "",
@@ -4796,14 +4680,14 @@
       "filename": "src/features/chat-view/chat-screen.tsx",
       "loc": {
         "start": {
-          "line": 302,
+          "line": 275,
           "column": 12,
-          "index": 9535
+          "index": 8315
         },
         "end": {
-          "line": 304,
+          "line": 277,
           "column": 18,
-          "index": 9681
+          "index": 8461
         }
       },
       "project": "",
@@ -4825,14 +4709,14 @@
       "filename": "src/features/chat-view/chat-screen.tsx",
       "loc": {
         "start": {
-          "line": 310,
+          "line": 283,
           "column": 12,
-          "index": 9826
+          "index": 8606
         },
         "end": {
-          "line": 312,
+          "line": 285,
           "column": 18,
-          "index": 9959
+          "index": 8739
         }
       },
       "project": "",
@@ -4846,6 +4730,35 @@
     },
     {
       "hashToLeaf": {
+        "B/higU4sBL020Dy8jMWQnw==": {
+          "desc": "Chip showing that the result is compared with a district average",
+          "text": "Moyenne du district {district}"
+        }
+      },
+      "filename": "src/features/chat-view/chat-screen.tsx",
+      "loc": {
+        "start": {
+          "line": 300,
+          "column": 8,
+          "index": 9214
+        },
+        "end": {
+          "line": 302,
+          "column": 14,
+          "index": 9392
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Chip showing that the result is compared with a district average",
+          "text": "Moyenne du district {district}"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
         "IP3njRHna71MyKUAsnD44Q==": {
           "desc": "Sentence showing which neighborhood the person's tastes are compared to",
           "text": "Tes goûts sont comparés à {name} ( {district})."
@@ -4854,14 +4767,14 @@
       "filename": "src/features/chat-view/chat-screen.tsx",
       "loc": {
         "start": {
-          "line": 346,
-          "column": 10,
-          "index": 10926
+          "line": 310,
+          "column": 8,
+          "index": 9517
         },
         "end": {
-          "line": 349,
-          "column": 16,
-          "index": 11197
+          "line": 313,
+          "column": 14,
+          "index": 9782
         }
       },
       "project": "",
@@ -4875,88 +4788,59 @@
     },
     {
       "hashToLeaf": {
-        "Rcx/pqtkDZWf9ezpd56K/Q==": {
-          "desc": "Sentence shown when the message only names a neighborhood",
-          "text": "J'ouvre {name} sur la carte."
+        "XyZCiU/4pgN0IP2k9XWg3Q==": {
+          "desc": "Sentence showing which neighborhood the person's tastes are compared to",
+          "text": "Tes goûts sont comparés à {name}."
         }
       },
       "filename": "src/features/chat-view/chat-screen.tsx",
       "loc": {
         "start": {
-          "line": 356,
-          "column": 12,
-          "index": 11364
+          "line": 315,
+          "column": 8,
+          "index": 9803
         },
         "end": {
-          "line": 358,
-          "column": 18,
-          "index": 11543
+          "line": 317,
+          "column": 14,
+          "index": 9991
         }
       },
       "project": "",
       "jsfbt": {
         "m": [],
         "t": {
-          "desc": "Sentence shown when the message only names a neighborhood",
-          "text": "J'ouvre {name} sur la carte."
+          "desc": "Sentence showing which neighborhood the person's tastes are compared to",
+          "text": "Tes goûts sont comparés à {name}."
         }
       }
     },
     {
       "hashToLeaf": {
-        "SnCDZZvpxIXvxs65z6+H/g==": {
-          "desc": "Button opening the named neighborhood on the map",
+        "eBFrelERrcUROCYkOJDo2g==": {
+          "desc": "Button opening the named place on the map",
           "text": "Voir sur la carte"
         }
       },
       "filename": "src/features/chat-view/chat-screen.tsx",
       "loc": {
         "start": {
-          "line": 366,
+          "line": 369,
           "column": 12,
-          "index": 11738
+          "index": 11367
         },
         "end": {
-          "line": 366,
-          "column": 96,
-          "index": 11822
+          "line": 369,
+          "column": 89,
+          "index": 11444
         }
       },
       "project": "",
       "jsfbt": {
         "m": [],
         "t": {
-          "desc": "Button opening the named neighborhood on the map",
+          "desc": "Button opening the named place on the map",
           "text": "Voir sur la carte"
-        }
-      }
-    },
-    {
-      "hashToLeaf": {
-        "I8zeDouyO4XxyerM93D0Ow==": {
-          "desc": "Notice shown when the person mentions price, which the MVP does not measure",
-          "text": "Le prix n'est pas encore pris en compte : les résultats ne portent que sur les commerces, la verdure, les transports et l'environnement."
-        }
-      },
-      "filename": "src/features/chat-view/chat-screen.tsx",
-      "loc": {
-        "start": {
-          "line": 405,
-          "column": 12,
-          "index": 12927
-        },
-        "end": {
-          "line": 408,
-          "column": 18,
-          "index": 13199
-        }
-      },
-      "project": "",
-      "jsfbt": {
-        "m": [],
-        "t": {
-          "desc": "Notice shown when the person mentions price, which the MVP does not measure",
-          "text": "Le prix n'est pas encore pris en compte : les résultats ne portent que sur les commerces, la verdure, les transports et l'environnement."
         }
       }
     },
@@ -4970,14 +4854,14 @@
       "filename": "src/features/chat-view/chat-screen.tsx",
       "loc": {
         "start": {
-          "line": 417,
+          "line": 406,
           "column": 10,
-          "index": 13461
+          "index": 12500
         },
         "end": {
-          "line": 419,
+          "line": 408,
           "column": 16,
-          "index": 13595
+          "index": 12634
         }
       },
       "project": "",
@@ -4999,14 +4883,14 @@
       "filename": "src/features/chat-view/chat-screen.tsx",
       "loc": {
         "start": {
-          "line": 422,
+          "line": 411,
           "column": 10,
-          "index": 13654
+          "index": 12693
         },
         "end": {
-          "line": 426,
+          "line": 415,
           "column": 16,
-          "index": 13937
+          "index": 12976
         }
       },
       "project": "",
@@ -5028,14 +4912,14 @@
       "filename": "src/features/chat-view/chat-screen.tsx",
       "loc": {
         "start": {
-          "line": 427,
+          "line": 416,
           "column": 10,
-          "index": 13953
+          "index": 12992
         },
         "end": {
-          "line": 429,
+          "line": 418,
           "column": 16,
-          "index": 14106
+          "index": 13145
         }
       },
       "project": "",
@@ -5057,14 +4941,14 @@
       "filename": "src/features/chat-view/chat-screen.tsx",
       "loc": {
         "start": {
-          "line": 453,
+          "line": 443,
           "column": 8,
-          "index": 14556
+          "index": 13608
         },
         "end": {
-          "line": 453,
+          "line": 443,
           "column": 100,
-          "index": 14648
+          "index": 13700
         }
       },
       "project": "",
@@ -5086,14 +4970,14 @@
       "filename": "src/features/chat-view/chat-screen.tsx",
       "loc": {
         "start": {
-          "line": 456,
+          "line": 446,
           "column": 8,
-          "index": 14724
+          "index": 13776
         },
         "end": {
-          "line": 459,
+          "line": 449,
           "column": 14,
-          "index": 14931
+          "index": 13983
         }
       },
       "project": "",
@@ -5115,14 +4999,14 @@
       "filename": "src/features/chat-view/chat-screen.tsx",
       "loc": {
         "start": {
-          "line": 469,
+          "line": 459,
           "column": 12,
-          "index": 15191
+          "index": 14243
         },
         "end": {
-          "line": 472,
+          "line": 462,
           "column": 18,
-          "index": 15400
+          "index": 14452
         }
       },
       "project": "",
@@ -5144,14 +5028,14 @@
       "filename": "src/features/chat-view/chat-screen.tsx",
       "loc": {
         "start": {
-          "line": 475,
+          "line": 465,
           "column": 12,
-          "index": 15515
+          "index": 14567
         },
         "end": {
-          "line": 475,
+          "line": 465,
           "column": 72,
-          "index": 15575
+          "index": 14627
         }
       },
       "project": "",
@@ -5173,14 +5057,14 @@
       "filename": "src/features/chat-view/chat-screen.tsx",
       "loc": {
         "start": {
-          "line": 482,
+          "line": 472,
           "column": 10,
-          "index": 15735
+          "index": 14787
         },
         "end": {
-          "line": 482,
+          "line": 472,
           "column": 96,
-          "index": 15821
+          "index": 14873
         }
       },
       "project": "",
@@ -5202,14 +5086,14 @@
       "filename": "src/features/chat-view/chat-screen.tsx",
       "loc": {
         "start": {
-          "line": 508,
+          "line": 498,
           "column": 16,
-          "index": 16705
+          "index": 15773
         },
         "end": {
-          "line": 508,
+          "line": 498,
           "column": 85,
-          "index": 16774
+          "index": 15842
         }
       },
       "project": "",
@@ -5231,14 +5115,14 @@
       "filename": "src/features/chat-view/chat-screen.tsx",
       "loc": {
         "start": {
-          "line": 512,
+          "line": 502,
           "column": 12,
-          "index": 16911
+          "index": 15979
         },
         "end": {
-          "line": 512,
+          "line": 502,
           "column": 81,
-          "index": 16980
+          "index": 16048
         }
       },
       "project": "",
@@ -5252,22 +5136,22 @@
     },
     {
       "hashToLeaf": {
-        "95uJ7ueJFzxKct9tLFJ5Zg==": {
+        "Hmis3omTShUXzsRQuHxO0g==": {
           "desc": "Hint shown when the AI is unavailable, pointing to the static suggestions",
-          "text": "Les suggestions ci-dessus restent disponibles dès que l'assistant revient."
+          "text": "Les suggestions ci-dessus restent disponibles même quand l'assistant est indisponible."
         }
       },
       "filename": "src/features/chat-view/chat-screen.tsx",
       "loc": {
         "start": {
-          "line": 522,
+          "line": 512,
           "column": 14,
-          "index": 17331
+          "index": 16399
         },
         "end": {
-          "line": 524,
+          "line": 515,
           "column": 20,
-          "index": 17529
+          "index": 16625
         }
       },
       "project": "",
@@ -5275,7 +5159,7 @@
         "m": [],
         "t": {
           "desc": "Hint shown when the AI is unavailable, pointing to the static suggestions",
-          "text": "Les suggestions ci-dessus restent disponibles dès que l'assistant revient."
+          "text": "Les suggestions ci-dessus restent disponibles même quand l'assistant est indisponible."
         }
       }
     },
@@ -5289,14 +5173,14 @@
       "filename": "src/features/chat-view/chat-screen.tsx",
       "loc": {
         "start": {
-          "line": 532,
+          "line": 523,
           "column": 18,
-          "index": 17850
+          "index": 16948
         },
         "end": {
-          "line": 532,
+          "line": 523,
           "column": 83,
-          "index": 17915
+          "index": 17013
         }
       },
       "project": "",
@@ -5318,14 +5202,14 @@
       "filename": "src/features/chat-view/chat-screen.tsx",
       "loc": {
         "start": {
-          "line": 552,
+          "line": 544,
           "column": 10,
-          "index": 18378
+          "index": 17508
         },
         "end": {
-          "line": 554,
+          "line": 546,
           "column": 16,
-          "index": 18550
+          "index": 17680
         }
       },
       "project": "",
@@ -5347,14 +5231,14 @@
       "filename": "src/features/chat-view/chat-suggestions.ts",
       "loc": {
         "start": {
-          "line": 12,
+          "line": 14,
           "column": 17,
-          "index": 270
+          "index": 342
         },
         "end": {
-          "line": 12,
+          "line": 14,
           "column": 75,
-          "index": 328
+          "index": 400
         }
       },
       "project": "",
@@ -5376,14 +5260,14 @@
       "filename": "src/features/chat-view/chat-suggestions.ts",
       "loc": {
         "start": {
-          "line": 14,
+          "line": 16,
           "column": 6,
-          "index": 355
+          "index": 427
         },
         "end": {
-          "line": 17,
+          "line": 19,
           "column": 7,
-          "index": 498
+          "index": 570
         }
       },
       "project": "",
@@ -5405,14 +5289,14 @@
       "filename": "src/features/chat-view/chat-suggestions.ts",
       "loc": {
         "start": {
-          "line": 21,
+          "line": 23,
           "column": 17,
-          "index": 544
+          "index": 616
         },
         "end": {
-          "line": 21,
+          "line": 23,
           "column": 77,
-          "index": 604
+          "index": 676
         }
       },
       "project": "",
@@ -5434,14 +5318,14 @@
       "filename": "src/features/chat-view/chat-suggestions.ts",
       "loc": {
         "start": {
-          "line": 23,
+          "line": 25,
           "column": 6,
-          "index": 631
+          "index": 703
         },
         "end": {
-          "line": 26,
+          "line": 28,
           "column": 7,
-          "index": 783
+          "index": 855
         }
       },
       "project": "",
@@ -5463,14 +5347,14 @@
       "filename": "src/features/chat-view/chat-suggestions.ts",
       "loc": {
         "start": {
-          "line": 30,
+          "line": 32,
           "column": 17,
-          "index": 829
+          "index": 901
         },
         "end": {
-          "line": 30,
+          "line": 32,
           "column": 88,
-          "index": 900
+          "index": 972
         }
       },
       "project": "",
@@ -5492,14 +5376,14 @@
       "filename": "src/features/chat-view/chat-suggestions.ts",
       "loc": {
         "start": {
-          "line": 32,
+          "line": 34,
           "column": 6,
-          "index": 927
+          "index": 999
         },
         "end": {
-          "line": 35,
+          "line": 37,
           "column": 7,
-          "index": 1087
+          "index": 1159
         }
       },
       "project": "",
@@ -7493,14 +7377,14 @@
       "filename": "src/app/app-shell.tsx",
       "loc": {
         "start": {
-          "line": 23,
+          "line": 24,
           "column": 13,
-          "index": 754
+          "index": 777
         },
         "end": {
-          "line": 23,
+          "line": 24,
           "column": 62,
-          "index": 803
+          "index": 826
         }
       },
       "project": "",
@@ -7522,14 +7406,14 @@
       "filename": "src/app/app-shell.tsx",
       "loc": {
         "start": {
-          "line": 25,
+          "line": 26,
           "column": 13,
-          "index": 834
+          "index": 857
         },
         "end": {
-          "line": 25,
+          "line": 26,
           "column": 62,
-          "index": 883
+          "index": 906
         }
       },
       "project": "",
@@ -7551,14 +7435,14 @@
       "filename": "src/app/app-shell.tsx",
       "loc": {
         "start": {
-          "line": 27,
+          "line": 28,
           "column": 13,
-          "index": 915
+          "index": 938
         },
         "end": {
-          "line": 27,
+          "line": 28,
           "column": 65,
-          "index": 967
+          "index": 990
         }
       },
       "project": "",
@@ -7580,14 +7464,14 @@
       "filename": "src/app/app-shell.tsx",
       "loc": {
         "start": {
-          "line": 45,
+          "line": 52,
           "column": 8,
-          "index": 1541
+          "index": 1594
         },
         "end": {
-          "line": 45,
+          "line": 52,
           "column": 72,
-          "index": 1605
+          "index": 1658
         }
       },
       "project": "",
@@ -7609,14 +7493,14 @@
       "filename": "src/app/app-shell.tsx",
       "loc": {
         "start": {
-          "line": 54,
+          "line": 61,
           "column": 12,
-          "index": 2186
+          "index": 2239
         },
         "end": {
-          "line": 54,
+          "line": 61,
           "column": 85,
-          "index": 2259
+          "index": 2312
         }
       },
       "project": "",
@@ -7638,14 +7522,14 @@
       "filename": "src/app/app-shell.tsx",
       "loc": {
         "start": {
-          "line": 57,
+          "line": 64,
           "column": 24,
-          "index": 2319
+          "index": 2372
         },
         "end": {
-          "line": 57,
+          "line": 64,
           "column": 99,
-          "index": 2394
+          "index": 2447
         }
       },
       "project": "",
@@ -7654,6 +7538,35 @@
         "t": {
           "desc": "Accessibility label for the main navigation",
           "text": "Navigation principale"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "3ddfQuSyCJ1shAJuZi7EjA==": {
+          "desc": "Screen reader hint that a chat result is waiting",
+          "text": "Nouveau résultat disponible"
+        }
+      },
+      "filename": "src/app/app-shell.tsx",
+      "loc": {
+        "start": {
+          "line": 80,
+          "column": 22,
+          "index": 3238
+        },
+        "end": {
+          "line": 82,
+          "column": 28,
+          "index": 3380
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Screen reader hint that a chat result is waiting",
+          "text": "Nouveau résultat disponible"
         }
       }
     },
@@ -7841,14 +7754,14 @@
       "filename": "src/app/routes.tsx",
       "loc": {
         "start": {
-          "line": 114,
+          "line": 129,
           "column": 11,
-          "index": 3528
+          "index": 3865
         },
         "end": {
-          "line": 114,
+          "line": 129,
           "column": 82,
-          "index": 3599
+          "index": 3936
         }
       },
       "project": "",
@@ -7870,14 +7783,14 @@
       "filename": "src/app/routes.tsx",
       "loc": {
         "start": {
-          "line": 301,
+          "line": 316,
           "column": 27,
-          "index": 9481
+          "index": 9818
         },
         "end": {
-          "line": 304,
+          "line": 319,
           "column": 3,
-          "index": 9580
+          "index": 9917
         }
       },
       "project": "",
@@ -7899,14 +7812,14 @@
       "filename": "src/app/routes.tsx",
       "loc": {
         "start": {
-          "line": 306,
+          "line": 321,
           "column": 26,
-          "index": 9609
+          "index": 9946
         },
         "end": {
-          "line": 309,
+          "line": 324,
           "column": 3,
-          "index": 9723
+          "index": 10060
         }
       },
       "project": "",

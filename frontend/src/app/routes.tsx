@@ -41,6 +41,7 @@ import { LoginPage } from "../features/accounts/login-page";
 import { SignupPage } from "../features/accounts/signup-page";
 import { FavoritesPage } from "../features/favorites/favorites-page";
 import { AdminUsersPage } from "../features/administration/admin-users-page";
+import { useChatTurn } from "../features/chat-view/use-chat-turn";
 
 const MapView = lazy(() =>
   import("../features/map-view/map-view").then((module) => ({ default: module.MapView })),
@@ -81,10 +82,16 @@ export function AppLayout() {
   const location = useLocation();
   const openView = useOpenView();
   const view = viewForPath(location.pathname);
+  const { hasUnseenResult } = useChatTurn();
   useDocumentMeta(view);
 
   return (
-    <AppShell view={view} onNavigate={openView} accountSlot={<AccountMenu />}>
+    <AppShell
+      view={view}
+      onNavigate={openView}
+      accountSlot={<AccountMenu />}
+      chatAlert={hasUnseenResult}
+    >
       <Outlet />
     </AppShell>
   );
@@ -98,8 +105,16 @@ export function HomeRoute() {
 
 export function ChatRoute() {
   const openMapAt = useOpenMapAt();
+  const navigate = useNavigate();
 
-  return <ChatView onShowOnMap={openMapAt} />;
+  return (
+    <ChatView
+      onShowOnMap={openMapAt}
+      onOpenMap={() => {
+        void navigate({ to: viewPath("map"), search: (previous) => previous });
+      }}
+    />
+  );
 }
 
 export function MapRoute() {

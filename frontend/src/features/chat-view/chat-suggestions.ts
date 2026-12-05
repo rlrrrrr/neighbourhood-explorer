@@ -1,7 +1,9 @@
 import { fbt, type TranslatedString } from "fbtee";
 
+export type ChatSuggestionKey = "calm" | "cafes" | "metro";
+
 export type ChatSuggestion = {
-  key: string;
+  key: ChatSuggestionKey;
   label: () => TranslatedString;
   message: () => TranslatedString;
 };

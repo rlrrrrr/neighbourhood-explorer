@@ -15,6 +15,8 @@ export type ChatActionOption = components["schemas"]["ChatActionOption"];
 
 export type ChatTurnAcceptedResponse = components["schemas"]["ChatTurnAcceptedResponse"];
 
+export type ChatTurnRequest = components["schemas"]["ChatTurnRequest"];
+
 export type AiJobResponse = components["schemas"]["AiJobResponse"];
 
 export type AiJobError = components["schemas"]["AiJobError"];
@@ -35,21 +37,26 @@ const chatMatchSchema = z.object({
 });
 
 const chatReferenceSchema = z.object({
-  neighborhoodId: z.number(),
+  neighborhoodId: z.number().nullish(),
   name: z.string(),
-  districtName: z.string(),
-  profile: z.literal("own"),
+  districtName: z.string().nullish(),
+  level: z.enum(["neighborhood", "district"]),
+  profile: z.enum(["own", "district_weighted_mean"]),
 });
 
 const chatClarificationSchema = z.object({
   metricKey: z.string(),
 });
 
+const chatNotCoveredSchema = z.object({
+  topic: z.string(),
+});
+
 const chatCoverageSchema = z.object({
   approximated: z.array(z.string()),
   uncertain: z.array(chatClarificationSchema),
   conflicts: z.array(z.string()),
-  notCovered: z.array(z.string()),
+  notCovered: z.array(chatNotCoveredSchema),
 });
 
 const chatActionOptionSchema = z.object({
@@ -60,13 +67,14 @@ const chatActionOptionSchema = z.object({
 });
 
 const chatActionSchema = z.object({
-  type: z.enum(["ask", "open", "notice"]),
+  type: z.enum(["ask", "showMatches", "openCard", "fitBounds"]),
   code: z.string(),
   options: z.array(chatActionOptionSchema),
   metricKeys: z.array(z.string()),
 });
 
 export const chatTurnResultSchema = z.object({
+  message: z.string(),
   matches: z.array(chatMatchSchema),
   reference: chatReferenceSchema.nullish(),
   coverage: chatCoverageSchema,
@@ -76,7 +84,8 @@ export const chatTurnResultSchema = z.object({
 
 export const chatTurnAcceptedSchema = z.object({
   jobId: z.string().min(1),
-  status: z.literal("queued"),
+  status: z.enum(["queued", "running"]),
+  queuePosition: z.number().int().min(0),
 }) satisfies z.ZodType<ChatTurnAcceptedResponse>;
 
 const aiJobErrorSchema = z.object({
@@ -86,8 +95,9 @@ const aiJobErrorSchema = z.object({
 
 export const aiJobResponseSchema = z.object({
   jobId: z.string().min(1),
-  status: z.enum(["queued", "running", "succeeded", "failed", "cancelled"]),
-  stage: z.enum(["queued", "gates", "concepts", "directions", "adjustments", "scoring"]).nullish(),
+  status: z.enum(["queued", "running", "done", "failed", "cancelled"]),
+  stage: z.enum(["gates", "understanding", "wish", "matching"]).nullish(),
+  queuePosition: z.number().int().min(0),
   result: chatTurnResultSchema.nullish(),
   error: aiJobErrorSchema.nullish(),
 }) satisfies z.ZodType<AiJobResponse>;

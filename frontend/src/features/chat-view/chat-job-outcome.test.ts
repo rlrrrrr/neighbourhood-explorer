@@ -3,11 +3,12 @@ import type { AiJobResponse } from "./chat-api-schema";
 import { chatJobOutcome } from "./chat-job-outcome";
 
 const result = {
+  message: "J'ai compris : le calme.",
   matches: [],
   reference: null,
   coverage: { approximated: [], uncertain: [], conflicts: [], notCovered: [] },
   actions: [],
-  methodVersion: "preferences-v3",
+  methodVersion: "preferences-v4",
 };
 
 function job(overrides: Partial<AiJobResponse>): AiJobResponse {
@@ -15,6 +16,7 @@ function job(overrides: Partial<AiJobResponse>): AiJobResponse {
     jobId: "job-1",
     status: "queued",
     stage: null,
+    queuePosition: 0,
     result: null,
     error: null,
     ...overrides,
@@ -24,17 +26,17 @@ function job(overrides: Partial<AiJobResponse>): AiJobResponse {
 describe("chat job outcome", () => {
   it("keeps waiting while the job is queued or running", () => {
     expect(chatJobOutcome(job({ status: "queued" })).status).toBe("waiting");
-    expect(chatJobOutcome(job({ status: "running", stage: "concepts" })).status).toBe("waiting");
+    expect(chatJobOutcome(job({ status: "running", stage: "wish" })).status).toBe("waiting");
   });
 
-  it("returns the result once the job succeeds", () => {
-    const outcome = chatJobOutcome(job({ status: "succeeded", result }));
+  it("returns the result once the job is done", () => {
+    const outcome = chatJobOutcome(job({ status: "done", result }));
 
     expect(outcome).toEqual({ status: "ready", result });
   });
 
-  it("reports a succeeded job without a result as an invalid response", () => {
-    expect(chatJobOutcome(job({ status: "succeeded", result: null }))).toEqual({
+  it("reports a done job without a result as an invalid response", () => {
+    expect(chatJobOutcome(job({ status: "done", result: null }))).toEqual({
       status: "error",
       code: "invalid_response",
       detail: null,
@@ -46,12 +48,12 @@ describe("chat job outcome", () => {
       chatJobOutcome(
         job({
           status: "failed",
-          error: { code: "not_neighborhood_request", detail: "Hors sujet." },
+          error: { code: "not_a_neighborhood_request", detail: "Hors sujet." },
         }),
       ),
     ).toEqual({
       status: "error",
-      code: "not_neighborhood_request",
+      code: "not_a_neighborhood_request",
       detail: "Hors sujet.",
     });
   });
