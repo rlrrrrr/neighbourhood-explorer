@@ -294,6 +294,133 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/match": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Classement expliqué à partir de critères internes
+         * @description Endpoint de calcul interne : il reçoit des critères déjà décodés (préférences, référence, ajustements) et renvoie un classement avec contributions. Le client ne l'appelle pas ; le chat passe par ce même moteur.
+         */
+        post: operations["matchNeighborhoods"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/chat/turn": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Start an asynchronous matching turn from a natural-language message
+         * @description The client sends the person's message, a session id and the map context. The server applies the obvious cases without the model, asks CLEF in three requests of at most 20 questions, applies versioned thresholds and concepts, then ranks neighborhoods. A known suggestionKey runs predefined criteria without calling the model, even when the AI is disabled. Poll the returned job URL every 2 s for the result.
+         */
+        post: operations["startChatTurn"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/ai/jobs/{jobId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read the state and result of a chat turn */
+        get: operations["getAiJob"];
+        put?: never;
+        post?: never;
+        /** Cancel a chat turn and forget it */
+        delete: operations["cancelAiJob"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/reviews/{reviewId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Supprimer un avis (admin) */
+        delete: operations["adminDeleteReview"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/neighborhoods/{id}/reviews": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Avis d'un quartier */
+        get: operations["listNeighborhoodReviews"];
+        /** Publier ou modifier son avis sur un quartier */
+        put: operations["upsertNeighborhoodReview"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/neighborhoods/{id}/reviews/{reviewId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Supprimer un avis sur un quartier */
+        delete: operations["deleteNeighborhoodReview"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/trending": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Quartiers tendances selon les avis */
+        get: operations["getTrendingNeighborhoods"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -534,8 +661,215 @@ export interface components {
             status?: number;
             detail?: string;
             instance?: string;
-            /** @description Code stable : metrics_required, unknown_metric, city_not_found, neighborhood_not_found, database_unavailable, internal_error */
+            /** @description Code stable : metrics_required, unknown_metric, city_not_found, neighborhood_not_found, database_unavailable, internal_error, invalid_request, preferences_required, too_many_preferences, invalid_preference, duplicate_metric, invalid_weight, invalid_target, no_scorable_preference, invalid_limit, invalid_city, invalid_text, invalid_reference, invalid_adjustment, duplicate_adjustment, too_many_adjustments, reference_not_found, no_scorable_reference, ai_disabled, ai_unavailable, ai_busy, invalid_session, invalid_map_context, invalid_suggestion, invalid_request_id, job_already_running, job_not_found */
             code?: string;
+        };
+        ChatTurnRequest: {
+            /**
+             * Format: uuid
+             * @description Opaque client-generated session id (not a secret), used only to attach the previous understood criteria
+             */
+            sessionId: string;
+            /** @description The person's own words; the server never receives criteria */
+            text: string;
+            /**
+             * @description Interface language for the judgment model; defaults to fr
+             * @enum {string|null}
+             */
+            locale?: "fr" | "en" | "tr" | null;
+            mapContext: {
+                /**
+                 * Format: int32
+                 * @description Province plate code (1-81); the only accepted key
+                 */
+                cityId: number;
+            };
+            /** @description Idempotency key: the same value returns the same job */
+            clientRequestId?: string | null;
+            /**
+             * @description Predefined suggestion; runs fixed criteria through the engine without calling the model
+             * @enum {string|null}
+             */
+            suggestionKey?: "calm" | "cafes" | "metro" | null;
+        };
+        ChatTurnAcceptedResponse: {
+            jobId: string;
+            /** @enum {string} */
+            status: "queued" | "running";
+            /** @description Number of queued jobs ahead of this one; 0 means next */
+            queuePosition: number;
+        };
+        AiJobResponse: {
+            jobId: string;
+            /** @enum {string} */
+            status: "queued" | "running" | "done" | "failed" | "cancelled";
+            /**
+             * @description Current pipeline stage while the job runs
+             * @enum {string|null}
+             */
+            stage?: "gates" | "understanding" | "wish" | "matching" | null;
+            queuePosition: number;
+            result?: components["schemas"]["ChatTurnResult"] | null;
+            error?: components["schemas"]["AiJobError"] | null;
+        };
+        AiJobError: {
+            /** @description Stable code: ai_timeout, ai_unavailable, not_a_neighborhood_request, no_metrics, city_not_found, invalid_city, database_unavailable, internal */
+            code: string;
+            detail: string;
+        };
+        ChatTurnResult: {
+            /** @description Composed by server-side templates from computed results; never written by the model */
+            message: string;
+            matches: components["schemas"]["ChatMatch"][];
+            reference?: components["schemas"]["ChatReference"] | null;
+            coverage: components["schemas"]["ChatCoverage"];
+            actions: components["schemas"]["ChatAction"][];
+            /** @example preferences-v5 */
+            methodVersion: string;
+        };
+        ChatMatch: {
+            /** Format: int64 */
+            neighborhoodId: number;
+            name: string;
+            districtName: string;
+            matchPercent: number;
+            /** @description True when some criteria could not be evaluated for this neighborhood */
+            isPartial: boolean;
+            reasons: components["schemas"]["ChatReason"][];
+            limits: components["schemas"]["ChatReason"][];
+        };
+        ChatReason: {
+            metricKey: string;
+            /** @enum {string} */
+            effect: "positive" | "negative";
+        };
+        ChatReference: {
+            /**
+             * Format: int64
+             * @description Absent for a district reference
+             */
+            neighborhoodId?: number | null;
+            name: string;
+            districtName?: string | null;
+            /** @enum {string} */
+            level: "neighborhood" | "district";
+            /** @enum {string} */
+            profile: "own" | "district_weighted_mean";
+        };
+        ChatCoverage: {
+            /** @description Concept keys understood approximately (calm, lively, family, student, everyday); they are not metric keys */
+            approximated: string[];
+            uncertain: components["schemas"]["ChatClarification"][];
+            /** @description Metric keys mentioned with contradictory directions */
+            conflicts: string[];
+            /** @description Requested aspects the MVP cannot measure */
+            notCovered: components["schemas"]["ChatNotCovered"][];
+        };
+        ChatClarification: {
+            metricKey: string;
+        };
+        ChatNotCovered: {
+            /** @example price */
+            topic: string;
+        };
+        ChatAction: {
+            /** @enum {string} */
+            type: "ask" | "showMatches" | "openCard" | "fitBounds";
+            /** @description Stable code interpreted by the client: clarify, direction_uncertain, reference_ambiguous, reference_not_found, unsupported_price, not_matching; empty for openCard and fitBounds */
+            code: string;
+            options: components["schemas"]["ChatActionOption"][];
+            metricKeys: string[];
+        };
+        ChatActionOption: {
+            /** Format: int64 */
+            id: number;
+            name: string;
+            districtName?: string | null;
+            /** @enum {string} */
+            level: "district" | "neighborhood";
+        };
+        MatchRequest: {
+            /** @description Code de plaque de la province (1 à 81) */
+            cityId: number;
+            preferences?: components["schemas"]["MatchPreferenceRequest"][] | null;
+            limit?: number | null;
+            reference?: components["schemas"]["MatchReferenceRequest"] | null;
+        };
+        MatchPreferenceRequest: {
+            metricKey?: string | null;
+            weight?: number;
+            /** @enum {string|null} */
+            target?: "high" | "low" | "any" | null;
+        };
+        MatchAdjustmentRequest: {
+            metricKey?: string | null;
+            /** @enum {string|null} */
+            adjustment?: "same" | "more" | "less" | null;
+        };
+        MatchReferenceRequest: {
+            /** Format: int64 */
+            neighborhoodId: number;
+            adjustments?: components["schemas"]["MatchAdjustmentRequest"][] | null;
+        };
+        MatchResponse: {
+            results: components["schemas"]["MatchResult"][];
+            /** @example match-v1 */
+            methodVersion: string;
+        };
+        MatchResult: {
+            /** Format: int64 */
+            neighborhoodId: number;
+            score: number;
+            coverage: number;
+            isPartial: boolean;
+            contributions: components["schemas"]["MatchContribution"][];
+            strengths: string[];
+            weaknesses: string[];
+        };
+        MatchContribution: {
+            metricKey: string;
+            contribution: number;
+            normalized: number;
+        };
+        ReviewResponse: {
+            /** Format: int64 */
+            id: number;
+            targetId: string;
+            authorDisplayName: string;
+            rating: number;
+            tags: string[];
+            body: string;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+            isMine: boolean;
+        };
+        NeighborhoodReviewsResponse: {
+            targetId: string;
+            totalCount: number;
+            averageRating: number | null;
+            reviews: components["schemas"]["ReviewResponse"][];
+        };
+        UpsertReviewRequest: {
+            rating: number;
+            tags?: string[] | null;
+            body: string;
+        };
+        TrendingNeighborhoodResponse: {
+            /** Format: int64 */
+            neighborhoodId: number;
+            name: string;
+            districtName: string;
+            reviewCount: number;
+            averageRating: number;
+            score: number;
+            /** Format: date-time */
+            latestReviewAt: string;
+        };
+        TrendingResponse: {
+            items: components["schemas"]["TrendingNeighborhoodResponse"][];
+            methodVersion: string;
         };
     };
     responses: never;
@@ -1302,6 +1636,398 @@ export interface operations {
                 };
                 content: {
                     "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    matchNeighborhoods: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MatchRequest"];
+            };
+        };
+        responses: {
+            /** @description Classement calculé */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MatchResponse"];
+                };
+            };
+            /** @description Requête invalide (invalid_request, preferences_required, too_many_preferences, invalid_preference, duplicate_metric, invalid_weight, invalid_target, no_scorable_preference, invalid_limit, invalid_city, unknown_metric, invalid_reference, invalid_adjustment, duplicate_adjustment, too_many_adjustments, no_scorable_reference) */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Ville ou quartier de référence introuvable (city_not_found, reference_not_found) */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Base de données indisponible (database_unavailable) */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    startChatTurn: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChatTurnRequest"];
+            };
+        };
+        responses: {
+            /** @description The same clientRequestId already finished; the terminal job is returned instead of starting a new one */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AiJobResponse"];
+                };
+            };
+            /** @description Turn accepted; the job is queued or already running */
+            202: {
+                headers: {
+                    /** @description Job resource to poll */
+                    Location?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChatTurnAcceptedResponse"];
+                };
+            };
+            /** @description Invalid request (invalid_city, invalid_session, invalid_map_context, invalid_suggestion, invalid_request_id) */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description A chat turn is already running (job_already_running); the problem extension carries the active jobId */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Empty, too short or too long message (invalid_text) */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Chat disabled or model unavailable (ai_disabled, ai_unavailable), queue full (ai_busy) or database unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    getAiJob: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                jobId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Current job state; result is present only when status is done. Poll every 2 s while queued or running; the response is never cached. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AiJobResponse"];
+                };
+            };
+            /** @description Unknown or expired job (job_not_found) */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    cancelAiJob: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                jobId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Job cancelled (or already finished) and removed */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unknown or expired job (job_not_found) */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    adminDeleteReview: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Token returned by GET /api/v1/auth/csrf, required for every authenticated write */
+                "X-CSRF-TOKEN": components["parameters"]["CsrfToken"];
+            };
+            path: {
+                reviewId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Review deleted */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not signed in */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Signed in without the admin role */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Review not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    listNeighborhoodReviews: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Visible reviews for the neighborhood */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NeighborhoodReviewsResponse"];
+                };
+            };
+            /** @description Neighborhood not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    upsertNeighborhoodReview: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Token returned by GET /api/v1/auth/csrf, required for every authenticated write */
+                "X-CSRF-TOKEN": components["parameters"]["CsrfToken"];
+            };
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpsertReviewRequest"];
+            };
+        };
+        responses: {
+            /** @description Saved review */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReviewResponse"];
+                };
+            };
+            /** @description Validation failed */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Not signed in */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Neighborhood not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    deleteNeighborhoodReview: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Token returned by GET /api/v1/auth/csrf, required for every authenticated write */
+                "X-CSRF-TOKEN": components["parameters"]["CsrfToken"];
+            };
+            path: {
+                id: number;
+                reviewId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Review deleted */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not signed in */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Not the author or an admin */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Review not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    getTrendingNeighborhoods: {
+        parameters: {
+            query?: {
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Ranked neighborhoods based on reviews */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TrendingResponse"];
                 };
             };
         };

@@ -15,6 +15,8 @@ import type { ChoroplethColors } from "./choropleth-style";
 import { ChoroplethLayers } from "./choropleth-layers";
 import { mapCameraAnimationDuration } from "./map-camera-duration";
 import {
+  displaySourceField,
+  displaySourceLink,
   formatMetricValue,
   localizedMetricName,
   localizedUnit,
@@ -27,6 +29,7 @@ import type { NeighborhoodMetricsState } from "./use-neighborhood-metrics";
 import { buildNeighborhoodMetricRows } from "./neighborhood-metric-rows";
 import { NeighborhoodMetricsPanel } from "./neighborhood-metrics-panel";
 import { LensPanel } from "./lens-panel";
+import { MapReviewsPanel } from "../reviews/map-reviews-panel";
 
 const CITY_MAP_ZOOM = 10;
 
@@ -67,6 +70,7 @@ export function MapViewContent({
 }: MapViewContentProps) {
   const [showPanel, setShowPanel] = useState(true);
   const [showLens, setShowLens] = useState(false);
+  const [showReviews, setShowReviews] = useState(false);
   const mapRef = useRef<MapRef | null>(null);
   const { locale } = useLocaleContext();
 
@@ -194,9 +198,23 @@ export function MapViewContent({
           size="sm"
           variant={showLens ? "primary" : "outline"}
           aria-pressed={showLens}
-          onClick={() => setShowLens((open) => !open)}
+          onClick={() => {
+            setShowLens((open) => !open);
+            setShowReviews(false);
+          }}
         >
           <fbt desc="Toggle showing the lens panel">La lentille</fbt>
+        </Button>
+        <Button
+          size="sm"
+          variant={showReviews ? "primary" : "outline"}
+          aria-pressed={showReviews}
+          onClick={() => {
+            setShowReviews((open) => !open);
+            setShowLens(false);
+          }}
+        >
+          <fbt desc="Toggle showing the reviews panel">Avis</fbt>
         </Button>
       </div>
 
@@ -205,7 +223,7 @@ export function MapViewContent({
         inert={!showPanel}
         className={cn(
           "anchored-panel anchored-panel-origin-start material-panel grain absolute start-4 top-16 z-20 max-h-[calc(100%-6rem)] w-72 overflow-y-auto rounded-2xl p-3 shadow-elevated",
-          showLens && "max-sm:hidden",
+          (showLens || showReviews) && "max-sm:hidden",
         )}
         aria-label={panelTitle}
       >
@@ -289,10 +307,34 @@ export function MapViewContent({
                   Source et méthode
                 </fbt>
               </summary>
-              <p className="mt-2">{data.metric.source.name}</p>
-              <p className="mt-1">{data.metric.source.attribution}</p>
-              <p className="mt-1">{data.metric.source.license}</p>
-              <p className="mt-1">{data.metric.source.methodology}</p>
+              <p className="mt-2">
+                {displaySourceField({
+                  metricKey: data.metric.key,
+                  field: "name",
+                  value: data.metric.source.name,
+                })}
+              </p>
+              <p className="mt-1">
+                {displaySourceField({
+                  metricKey: data.metric.key,
+                  field: "attribution",
+                  value: data.metric.source.attribution,
+                })}
+              </p>
+              <p className="mt-1">
+                {displaySourceField({
+                  metricKey: data.metric.key,
+                  field: "license",
+                  value: data.metric.source.license,
+                })}
+              </p>
+              <p className="mt-1">
+                {displaySourceField({
+                  metricKey: data.metric.key,
+                  field: "methodology",
+                  value: data.metric.source.methodology,
+                })}
+              </p>
               <p className="mt-1">
                 <fbt desc="Observation date label in the source panel">Observation :</fbt>{" "}
                 {data.metric.observedAt ?? "—"}
@@ -307,7 +349,7 @@ export function MapViewContent({
                 rel="noreferrer"
                 className="mt-2 block break-all underline"
               >
-                {data.metric.source.url}
+                {displaySourceLink({ metricKey: data.metric.key, url: data.metric.source.url })}
               </a>
             </details>
           </>
@@ -326,14 +368,42 @@ export function MapViewContent({
         onClose={() => setShowLens(false)}
       />
 
+      <MapReviewsPanel
+        open={showReviews}
+        onClose={() => setShowReviews(false)}
+        selectedNeighborhood={
+          selectedFeature !== undefined
+            ? {
+                id: selectedFeature.properties.id,
+                name: selectedFeature.properties.name,
+                districtName: selectedFeature.properties.districtName,
+              }
+            : null
+        }
+        metricName={metricName}
+        criteria={criteria}
+        metrics={data?.metrics ?? []}
+      />
+
       <div className="pointer-events-none absolute bottom-0 left-0 z-10 flex max-w-[min(100%,28rem)] flex-col gap-2 p-3 sm:p-4">
         {data !== null ? (
           <p
             key={data.metric.key}
             className="metric-caption-enter material-panel pointer-events-auto rounded-2xl px-3 py-1.5 text-xs text-text-secondary"
           >
-            {metricName} · {data.metric.source.organization} ·{" "}
-            {shortLicense(data.metric.source.license)} · {data.metric.observedAt ?? "—"}
+            {metricName} ·{" "}
+            {displaySourceField({
+              metricKey: data.metric.key,
+              field: "organization",
+              value: data.metric.source.organization,
+            })}{" "}
+            ·{" "}
+            {displaySourceField({
+              metricKey: data.metric.key,
+              field: "license",
+              value: shortLicense(data.metric.source.license),
+            })}{" "}
+            · {data.metric.observedAt ?? "—"}
           </p>
         ) : null}
         <div className="material-panel pointer-events-auto flex flex-col gap-2 rounded-2xl border border-border px-3 py-2 text-xs">

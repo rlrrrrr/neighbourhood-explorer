@@ -36,7 +36,7 @@ export function FavoriteWidgetView({
       triggerLabel={fbs("Favoris", "Accessibility label of the header favorites button")}
       triggerSize="icon"
       // Sur petit écran, l'étoile n'est pas au bord : le panneau se cale sur la largeur de l'en-tête.
-      panelClassName="max-h-[calc(100dvh-5rem)] w-[min(24rem,calc(100vw-2rem))] overflow-y-auto max-md:fixed max-md:inset-x-4 max-md:top-14 max-md:w-auto"
+      panelClassName="max-h-[min(32rem,calc(100dvh-5rem))] w-[min(24rem,calc(100vw-2rem))] overflow-y-auto overscroll-contain max-md:fixed max-md:inset-x-4 max-md:top-14 max-md:w-auto"
       trigger={<Star aria-hidden="true" className="size-5" />}
     >
       {(close) => (

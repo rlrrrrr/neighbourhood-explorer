@@ -1,4 +1,6 @@
+using NeighbourhoodExplorer.Etl.Aliases;
 using NeighbourhoodExplorer.Etl.Greenery;
+using NeighbourhoodExplorer.Etl.Housing;
 using NeighbourhoodExplorer.Etl.Ibb;
 using NeighbourhoodExplorer.Etl.Infrastructure;
 using NeighbourhoodExplorer.Etl.Osm;
@@ -23,11 +25,16 @@ public static class EtlCompositionRoot
     {
         var target = OsmDatabaseTarget.FromConnectionString(options.ConnectionString);
         var toolRunner = new ProcessExternalToolRunner();
-        var aliasTable = IbbNeighborhoodAliasTable.Load(Path.Combine(
+        var ibbAliases = NeighborhoodAliasTable.Load(Path.Combine(
             AppContext.BaseDirectory,
             "Ibb",
             "Aliases",
             "ibb-neighborhood-aliases.json"));
+        var endeksaAliases = NeighborhoodAliasTable.Load(Path.Combine(
+            AppContext.BaseDirectory,
+            "Housing",
+            "Aliases",
+            "endeksa-neighborhood-aliases.json"));
 
         return new Dictionary<PipelineId, IEtlPipeline>
         {
@@ -41,7 +48,7 @@ public static class EtlCompositionRoot
                 options.DataSource,
                 options.Console,
                 options.TimeProvider,
-                new IbbNeighborhoodMatcher(aliasTable)),
+                new IbbNeighborhoodMatcher(ibbAliases)),
             [PipelineId.TuikAdnks] = new TuikAdnksPipeline(
                 options.DataSource,
                 options.Console,
@@ -70,6 +77,11 @@ public static class EtlCompositionRoot
                 options.DataSource,
                 options.Console,
                 options.TimeProvider),
+            [PipelineId.EndeksaHousingPrices] = new HousingPricePipeline(
+                options.DataSource,
+                options.Console,
+                options.TimeProvider,
+                endeksaAliases),
         };
     }
 }

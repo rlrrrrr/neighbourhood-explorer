@@ -10,5 +10,6 @@ export function accountActionResultFromError(error: unknown): AccountActionError
   if (error instanceof ApiError) {
     return { status: "error", code: error.code, errors: error.errors };
   }
+
   return { status: "error", code: "unexpected_error", errors: [] };
 }

@@ -3,7 +3,7 @@ import type { TableSort } from "../features/data-view/table-sort";
 import { isMetricKey, MAX_METRIC_KEY_LENGTH, type Criteria } from "../features/criteria/criteria";
 import { decodeCriteria, encodeCriteria } from "../features/criteria/criteria-url";
 
-export type ViewName = "home" | "chat" | "map" | "data";
+export type ViewName = "home" | "chat" | "map" | "data" | "trending";
 
 export type UrlSearch = {
   neighborhood?: number;
@@ -17,6 +17,7 @@ const VIEW_PATHS = {
   chat: "/chat",
   map: "/map",
   data: "/data",
+  trending: "/trending",
 } as const satisfies Record<ViewName, string>;
 
 export type ViewPath = (typeof VIEW_PATHS)[ViewName];

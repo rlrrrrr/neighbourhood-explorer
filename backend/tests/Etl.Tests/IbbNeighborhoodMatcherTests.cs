@@ -1,10 +1,11 @@
+using NeighbourhoodExplorer.Etl.Aliases;
 using NeighbourhoodExplorer.Etl.Ibb;
 
 namespace NeighbourhoodExplorer.Etl.Tests;
 
 public class IbbNeighborhoodMatcherTests
 {
-    private static readonly IbbNeighborhoodAliasTable Aliases = IbbNeighborhoodAliasTable.Load(
+    private static readonly NeighborhoodAliasTable Aliases = NeighborhoodAliasTable.Load(
         Path.Combine(
             AppContext.BaseDirectory,
             "Ibb",
@@ -83,6 +84,6 @@ public class IbbNeighborhoodMatcherTests
         BuildingsWith1To4Floors: 0,
         BuildingsWith5To9Floors: 0,
         BuildingsWith9To19Floors: 0,
-        DistrictNormalized: IbbNameNormalizer.NormalizeDistrict(district),
-        NeighborhoodNormalized: IbbNameNormalizer.NormalizeNeighborhood(neighborhood));
+        DistrictNormalized: NeighborhoodNameNormalizer.NormalizeDistrict(district),
+        NeighborhoodNormalized: NeighborhoodNameNormalizer.NormalizeNeighborhood(neighborhood));
 }

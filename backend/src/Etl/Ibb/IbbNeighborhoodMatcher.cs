@@ -1,3 +1,5 @@
+using NeighbourhoodExplorer.Etl.Aliases;
+
 namespace NeighbourhoodExplorer.Etl.Ibb;
 
 public sealed record OsmNeighborhood(
@@ -27,7 +29,7 @@ public sealed record IbbMatchResult(
     IReadOnlyList<IbbUnmatchedRow> Unmatched,
     IReadOnlyList<IbbAliasMatch> AliasMatches);
 
-public sealed class IbbNeighborhoodMatcher(IbbNeighborhoodAliasTable aliases)
+public sealed class IbbNeighborhoodMatcher(NeighborhoodAliasTable aliases)
 {
     public IbbMatchResult Match(
         IReadOnlyList<IbbBuildingRow> rows,
@@ -96,7 +98,7 @@ public sealed class IbbNeighborhoodMatcher(IbbNeighborhoodAliasTable aliases)
         var withCandidates = unmatched
             .Select(row =>
             {
-                var district = IbbNameNormalizer.NormalizeDistrict(row.District);
+                var district = NeighborhoodNameNormalizer.NormalizeDistrict(row.District);
                 return row with
                 {
                     Candidates = candidatesByDistrict.TryGetValue(district, out var candidates)

@@ -1,3 +1,5 @@
+using NeighbourhoodExplorer.Etl.Aliases;
+
 using NeighbourhoodExplorer.Etl.Database;
 using NeighbourhoodExplorer.Etl.Ibb;
 using Npgsql;
@@ -140,6 +142,6 @@ public sealed class IbbStagingLoaderTests : IAsyncLifetime
         BuildingsWith1To4Floors: 4,
         BuildingsWith5To9Floors: 1,
         BuildingsWith9To19Floors: 1,
-        DistrictNormalized: IbbNameNormalizer.NormalizeDistrict("KADIKÖY"),
-        NeighborhoodNormalized: IbbNameNormalizer.NormalizeNeighborhood(neighborhood));
+        DistrictNormalized: NeighborhoodNameNormalizer.NormalizeDistrict("KADIKÖY"),
+        NeighborhoodNormalized: NeighborhoodNameNormalizer.NormalizeNeighborhood(neighborhood));
 }

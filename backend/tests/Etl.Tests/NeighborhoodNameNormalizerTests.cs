@@ -1,8 +1,10 @@
+using NeighbourhoodExplorer.Etl.Aliases;
+
 using NeighbourhoodExplorer.Etl.Ibb;
 
 namespace NeighbourhoodExplorer.Etl.Tests;
 
-public class IbbNameNormalizerTests
+public class NeighborhoodNameNormalizerTests
 {
     [Theory]
     [InlineData("Caferağa Mahallesi", "caferaga")]
@@ -11,7 +13,7 @@ public class IbbNameNormalizerTests
     [InlineData("Akevler Mahallesi 7 Sokak", "akevler mahallesi 7 sokak")]
     [InlineData("19.May", "19.may")]
     public void NormalizeNeighborhood_strips_repeated_suffixes(string value, string expected) =>
-        Assert.Equal(expected, IbbNameNormalizer.NormalizeNeighborhood(value));
+        Assert.Equal(expected, NeighborhoodNameNormalizer.NormalizeNeighborhood(value));
 
     [Theory]
     [InlineData("EYÜP", "eyupsultan")]
@@ -19,5 +21,5 @@ public class IbbNameNormalizerTests
     [InlineData("Kâğıthane", "kagithane")]
     [InlineData("KAĞITHANE", "kagithane")]
     public void NormalizeDistrict_applies_the_eyup_alias(string value, string expected) =>
-        Assert.Equal(expected, IbbNameNormalizer.NormalizeDistrict(value));
+        Assert.Equal(expected, NeighborhoodNameNormalizer.NormalizeDistrict(value));
 }

@@ -1,4 +1,5 @@
 using System.Text;
+using NeighbourhoodExplorer.Etl.Aliases;
 using NeighbourhoodExplorer.Etl.Manifests;
 
 namespace NeighbourhoodExplorer.Etl.Ibb;
@@ -86,8 +87,8 @@ public static class IbbBuildingsPreparer
                 record.BuildingsWith1To4Floors,
                 record.BuildingsWith5To9Floors,
                 record.BuildingsWith9To19Floors,
-                IbbNameNormalizer.NormalizeDistrict(district),
-                IbbNameNormalizer.NormalizeNeighborhood(neighborhood));
+                NeighborhoodNameNormalizer.NormalizeDistrict(district),
+                NeighborhoodNameNormalizer.NormalizeNeighborhood(neighborhood));
 
             if (row.BuildingsByAge != row.BuildingsByFloors)
             {

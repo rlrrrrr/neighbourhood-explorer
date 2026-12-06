@@ -1,7 +1,11 @@
 import { useMemo, useState, type ReactNode } from "react";
 import { fbs } from "fbtee";
 import { Button } from "../../components/ui/button";
-import { formatMetricValue, metricQualityLabel } from "../metrics/metric-presentation";
+import {
+  displaySourceField,
+  formatMetricValue,
+  metricQualityLabel,
+} from "../metrics/metric-presentation";
 import {
   filterNeighborhoodMetricRows,
   type NeighborhoodMetricRow,
@@ -155,8 +159,10 @@ function NeighborhoodMetricLine({ row, locale }: { row: NeighborhoodMetricRow; l
         <div className="pb-2 pt-1 text-[10px] text-text-secondary">
           <p>
             {row.category} ·{" "}
-            {row.sourceName ?? (
+            {row.sourceName === null ? (
               <fbt desc="Shown when a neighborhood metric has no source name">Source inconnue</fbt>
+            ) : (
+              displaySourceField({ metricKey: row.key, field: "name", value: row.sourceName })
             )}
           </p>
           <p>

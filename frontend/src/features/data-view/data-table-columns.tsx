@@ -11,7 +11,7 @@ import {
   rowSortingFeature,
   tableFeatures,
 } from "@tanstack/react-table";
-import { Map } from "lucide-react";
+import { Map, MessageSquare } from "lucide-react";
 import { localizedMetricName } from "../metrics/metric-presentation";
 import type { DataTableData, DataTableRow } from "./data-table-client";
 import type { MetricQualityFlag } from "./data-table-quality";
@@ -39,6 +39,7 @@ export function createDataTableColumns({
   highlightsMerit,
   showDistrict,
   onShowOnMap,
+  onOpenReviews,
 }: {
   data: DataTableData;
   locale: string;
@@ -48,6 +49,7 @@ export function createDataTableColumns({
   highlightsMerit: boolean;
   showDistrict: boolean;
   onShowOnMap: (neighborhoodId: number) => void;
+  onOpenReviews?: (neighborhood: { id: number; name: string; districtName: string }) => void;
 }) {
   const visibleMetrics = visibleMetricKeys.flatMap((key) => {
     const metric = data.metrics.find((candidate) => candidate.key === key);
@@ -109,18 +111,42 @@ export function createDataTableColumns({
       ),
       enableSorting: false,
       cell: ({ row }) => {
-        const label = fbs("Voir sur la carte", "Button opening the map view from a data row");
+        const mapLabel = fbs("Voir sur la carte", "Button opening the map view from a data row");
+
+        const reviewsLabel = fbs(
+          "Voir les avis",
+          "Button opening the reviews panel from a data row",
+        );
 
         return (
-          <button
-            type="button"
-            aria-label={label}
-            title={label}
-            onClick={() => onShowOnMap(row.original.neighborhoodId)}
-            className="inline-flex size-8 cursor-pointer items-center justify-center rounded-md text-text-secondary transition-colors duration-150 ease-out hover:bg-bg hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-          >
-            <Map aria-hidden="true" className="size-4" />
-          </button>
+          <div className="inline-flex items-center justify-end gap-1">
+            {onOpenReviews ? (
+              <button
+                type="button"
+                aria-label={reviewsLabel}
+                title={reviewsLabel}
+                onClick={() =>
+                  onOpenReviews({
+                    id: row.original.neighborhoodId,
+                    name: row.original.name,
+                    districtName: row.original.districtName,
+                  })
+                }
+                className="inline-flex size-8 cursor-pointer items-center justify-center rounded-md text-text-secondary transition-colors duration-150 ease-out hover:bg-bg hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >
+                <MessageSquare aria-hidden="true" className="size-4" />
+              </button>
+            ) : null}
+            <button
+              type="button"
+              aria-label={mapLabel}
+              title={mapLabel}
+              onClick={() => onShowOnMap(row.original.neighborhoodId)}
+              className="inline-flex size-8 cursor-pointer items-center justify-center rounded-md text-text-secondary transition-colors duration-150 ease-out hover:bg-bg hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              <Map aria-hidden="true" className="size-4" />
+            </button>
+          </div>
         );
       },
     }),

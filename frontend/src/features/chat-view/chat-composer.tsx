@@ -1,12 +1,14 @@
 import { fbs } from "fbtee";
 import { useState, type ChangeEvent, type FormEvent, type KeyboardEvent } from "react";
 import { Button } from "../../components/ui/button";
+import { MAX_MESSAGE_LENGTH } from "./chat-copy";
 
 interface ChatComposerProps {
   onSubmit?: (text: string) => void;
+  disabled?: boolean;
 }
 
-export function ChatComposer({ onSubmit }: ChatComposerProps) {
+export function ChatComposer({ onSubmit, disabled = false }: ChatComposerProps) {
   const [draft, setDraft] = useState("");
 
   function handleChange(event: ChangeEvent<HTMLTextAreaElement>) {
@@ -17,7 +19,7 @@ export function ChatComposer({ onSubmit }: ChatComposerProps) {
     event.preventDefault();
     const text = draft.trim();
 
-    if (text.length === 0 || !onSubmit) {
+    if (text.length === 0 || !onSubmit || disabled) {
       return;
     }
 
@@ -43,6 +45,8 @@ export function ChatComposer({ onSubmit }: ChatComposerProps) {
         onChange={handleChange}
         onKeyDown={handleKeyDown}
         rows={1}
+        maxLength={MAX_MESSAGE_LENGTH}
+        disabled={disabled}
         aria-label={fbs(
           "Décris le quartier que tu cherches",
           "Accessibility label of the chat input",
@@ -51,12 +55,12 @@ export function ChatComposer({ onSubmit }: ChatComposerProps) {
           "Ex. un quartier calme avec des cafés, près du métro",
           "Placeholder of the chat input, with an example search",
         )}
-        className="field-sizing-content max-h-40 min-h-11 flex-1 resize-none overflow-y-auto bg-transparent px-3 py-2.5 text-base outline-none placeholder:text-text-secondary"
+        className="field-sizing-content max-h-40 min-h-11 flex-1 resize-none overflow-y-auto bg-transparent px-3 py-2.5 text-base outline-none placeholder:text-text-secondary disabled:cursor-not-allowed disabled:opacity-60"
       />
       <Button
         type="submit"
         size="icon"
-        disabled={draft.trim().length === 0}
+        disabled={disabled || draft.trim().length === 0}
         aria-label={fbs("Envoyer", "Label of the chat send button")}
       >
         <svg

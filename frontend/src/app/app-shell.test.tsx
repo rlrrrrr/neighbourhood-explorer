@@ -86,6 +86,26 @@ describe("app shell", () => {
     expect(header).not.toContain("border-b");
   });
 
+  it("marks the chat entry when a result is waiting", () => {
+    const markup = renderToStaticMarkup(
+      <QueryClientProvider client={createQueryClient()}>
+        <AppShell view="map" onNavigate={() => {}} chatAlert>
+          <p>Contenu</p>
+        </AppShell>
+      </QueryClientProvider>,
+    );
+
+    expect(markup).toContain("Nouveau résultat disponible");
+    expect(markup).toMatch(/aria-hidden="true"/);
+  });
+
+  it("stacks the header above sticky table columns and dropdown panels", () => {
+    const markup = renderShell("home");
+    const header = markup.slice(markup.indexOf("<header"), markup.indexOf("</header>"));
+
+    expect(header).toContain("z-30");
+  });
+
   it("renders the favorites slot inside the header controls when provided", () => {
     const markup = renderShell("home", <button aria-label="Favoris" />);
     const header = markup.slice(markup.indexOf("<header"), markup.indexOf("</header>"));

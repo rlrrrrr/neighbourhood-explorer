@@ -11,15 +11,19 @@ Projet **étudiant, non commercial, non destiné à être maintenu à long terme
 - **Les obligations légales restent** même sans but commercial : attribution OpenStreetMap et des fournisseurs, respect des conditions d'utilisation des API et des licences de données, vie privée (KVKK/RGPD).
 - Périmètre réduit : pas de microservices, pas de sur-ingénierie, pas d'anticipation de maintenance sur plusieurs années. Une dépendance jeune (ex. pré-alpha) est acceptable si sa version est épinglée et son usage isolé.
 
-**La carte est le produit.** On ne construit pas un dashboard : la carte est la lentille qui donne un sens à la donnée, les métriques et graphiques servent à expliquer ce qu'on voit dessus. L'application a trois vues (Chat, Carte, Données) qui partagent un seul état de critères ; chaque résultat se projette sur la carte (« Voir sur la carte »). Voir `docs/product-direction.md`.
+**La carte est le produit.** On ne construit pas un dashboard : la carte est la lentille qui donne un sens à la donnée, les métriques et graphiques servent à expliquer ce qu'on voit dessus. L'application a trois vues (Chat, Carte, Données) dont le chat produit un résultat de correspondance (quartiers, pourcentages, raisons : la personne n'édite jamais de critères) ; chaque résultat se projette sur la carte (« Voir sur la carte »). Voir `docs/product-direction.md`.
 
-## État livré (novembre 2026 — le code fait foi)
+## État livré (décembre 2026 — le code fait foi)
 
-- **Carte et Données** sont les deux vues réellement alimentées par PostGIS : villes, géométries des mahalles, onze métriques publiées, filtres, tri, fiche de quartier et sélection partagée dans l'URL (`neighborhood`). Le chat reste une vitrine à données d'exemple ; CLEF, le matching, la comparaison, les isochrones, les tendances, les avis et les lieux ne sont pas encore des fonctionnalités livrées.
+- **Carte et Données** sont les deux vues réellement alimentées par PostGIS : villes, géométries des mahalles, onze métriques publiées, filtres, tri, fiche de quartier et sélection partagée dans l'URL (`neighborhood`). Le chat reste une vitrine à données d'exemple ; CLEF, le matching, la comparaison, les isochrones et les lieux ne sont pas encore des fonctionnalités livrées.
+- **Avis et Tendances** :
+  - Tout visiteur (connecté ou non) peut lire les avis d'un mahalle (`GET /api/v1/neighborhoods/{id}/reviews`) depuis la vue **Données** (action « Voir les avis » par ligne ouvrant le panneau d'avis) et depuis la vue **Carte** (bouton **« Avis »** à côté de « La lentille », affichant les avis du quartier sélectionné et les options actives de la lentille).
+  - Un membre connecté peut publier ou modifier son avis (note 1 à 5, jusqu'à 3 tags, texte ≤ 280 caractères) via `PUT /api/v1/neighborhoods/{id}/reviews` (avec CSRF). L'auteur ou un administrateur (`admin`) peut supprimer un avis (`DELETE /api/v1/neighborhoods/{id}/reviews/{reviewId}` ou `DELETE /api/v1/admin/reviews/{reviewId}`).
+  - La vue **Tendances** (`/trending`, dans l'en-tête) classe les mahalles selon leurs avis (`GET /api/v1/trending`, score bayésien `reviews-v1`) avec lien direct « Voir sur la carte ».
 - **Comptes** : inscription avec confirmation par courrier simulé, connexion/déconnexion par cookie `ne.session`, CSRF sur les écritures, profil `/me`, et administration des comptes (`/admin/users`) réservée au rôle `admin`.
 - **Favoris** : depuis la fiche d'un mahalle sélectionné sur la carte, « Enregistrer » écrit dans `localStorage` pour un visiteur anonyme, ou appelle `PUT /api/v1/me/favorites/neighborhood/{targetId}` pour un membre connecté. Les favoris locaux sont fusionnés dès qu'une session apparaît, y compris après un rechargement. L'étoile de l'en-tête ouvre un widget ancré qui liste les favoris : chacun peut être retiré ou rouvert sur la carte avec `?neighborhood=<id>` ; seule l'entrée « Favoris » du menu du compte mène à `/favorites`. Le `targetId` est l'`admin_area.id` du mahalle, le même identifiant que celui de la carte, des métriques et de la fiche détaillée ; il n'y a plus de catalogue de test figé.
-- **Persistance** : les favoris sont dans la table `"Favorite"` de la base applicative, avec `(UserId, TargetType, TargetId)` pour clé primaire et `CreatedAt`. Le nom et l'ilce affichés dans la liste sont résolus à la lecture depuis `admin_area` ; ils ne sont pas dupliqués dans la table.
-- **Contrat** : `backend/openapi/openapi.v1.json` décrit les endpoints réellement mappés (géographie, métriques, santé, auth, profil, favoris, administration). Les types frontend sont générés dans `frontend/src/generated/` ; `mise.toml` porte les raccourcis pratiques (`mise start`, `mise check`, `mise i18n`), `vp` restant obligatoire pour toute tâche frontend.
+- **Persistance** : les favoris sont dans la table `"Favorite"` (`(UserId, TargetType, TargetId)` + `CreatedAt`) et les avis dans la table `"Review"` (`Id`, `UserId`, `TargetType`, `TargetId`, `Rating`, `Tags`, `Body`, `IsVisible`, `CreatedAt`, `UpdatedAt`, contrainte unique `(UserId, TargetType, TargetId)`). Le nom et l'ilce affichés sont résolus à la lecture depuis `admin_area`.
+- **Contrat** : `backend/openapi/openapi.v1.json` décrit les endpoints réellement mappés (géographie, métriques, santé, auth, profil, favoris, avis, tendances, administration). Les types frontend sont générés dans `frontend/src/generated/` ; `mise.toml` porte les raccourcis pratiques (`mise start`, `mise check`, `mise i18n`), `vp` restant obligatoire pour toute tâche frontend.
 
 ## Où lire quoi
 
@@ -31,6 +35,7 @@ Projet **étudiant, non commercial, non destiné à être maintenu à long terme
 | Direction validée : trois vues, carte, palette, rôle de CLEF | `docs/product-direction.md` |
 | Score de matching | `docs/matching.md` |
 | CLEF-Flash : format, rôle dans le matching, exécution | `docs/clef.md` |
+| Jugements : de la phrase à des quartiers (méthode de l'article, décisions du 22 au 25 novembre) | `docs/judgments.md` |
 | Docker, services, CI, hébergement | `docs/infrastructure.md` |
 | Isochrones (« quartier à 10 min ») | `docs/isochrones.md` |
 | Données, sources, licences, métriques | `docs/data.md` |
@@ -47,15 +52,17 @@ Si ce fichier et un sous-fichier se contredisent, le sous-fichier le plus proche
 
 **Toujours**
 - Faire de la carte la destination de toute donnée : chaque résultat (chat, classement, fiche) a un accès « Voir sur la carte » ; dans la vue Carte, elle reste visible et dominante.
-- Faire fonctionner l'application **sans IA et sans GPU**. L'IA est une couche optionnelle, jamais dans le chemin critique (carte, métriques, filtres, comparaison, navigation).
+- Faire fonctionner la carte, les métriques, la comparaison et la navigation **sans IA et sans GPU**. L'IA (CLEF) est un **composant du produit** (décidé le 22 novembre 2026) : le chat et le matching en dépendent ; son indisponibilité est un cas de panne géré (état affiché, bouton « Réessayer »), pas un mode de fonctionnement.
 - Documenter la provenance de chaque donnée : source, méthodologie, licence, date, transformation, normalisation (voir `docs/data.md`).
 - Rendre les calculs reproductibles et exécutés hors du chemin utilisateur (ETL → PostGIS → API).
 - Séparer valeur brute et valeur normalisée, et conserver la date d'observation.
 - Garder le domaine générique : ne jamais coder Istanbul « en dur » dans la logique métier.
 - Rendre le score explicable : poids explicites, contributions par critère.
+- **Le modèle juge, le code décide.** CLEF ne répond qu'à de petites questions fermées sur le texte (une question = un jugement) ; faits, seuils, règles, combinaison et classement sont du code. Aucune donnée qui change n'est recopiée dans un énoncé (`docs/judgments.md`).
 
 **Jamais**
 - Dépendre d'un modèle d'IA, d'une API payante ou d'un service externe pour afficher la carte.
+- Laisser le modèle calculer un score, trouver un nom de lieu, écrire une phrase ou poser une question large qui cache plusieurs jugements.
 - Afficher un « meilleur quartier » universel ou un score global arbitraire.
 - Afficher une précision artificielle (`8.2 cafés/km²`, pas `8.237491`).
 - Présenter les indicateurs de risque (séisme, inondation…) comme des garanties de sécurité.
@@ -131,7 +138,7 @@ Une tâche est terminée quand :
 3. aucune donnée ni secret n'a été ajouté sans provenance / sans `.env.example` ;
 4. le contrat d'API (`backend/openapi/`) est à jour si l'API a changé, et le frontend a régénéré ses types ;
 5. la documentation concernée (`docs/`, `AGENTS.md`) est mise à jour ;
-6. la fonctionnalité fonctionne sans IA et sans GPU.
+6. la carte, les métriques et la navigation fonctionnent sans IA et sans GPU ; le chat reste utilisable dans l'état « IA indisponible ».
 
 ## Autonomie
 
@@ -180,7 +187,7 @@ Quand tu proposes du travail, demandes un retour ou présentes des changements :
 
 ## Tests (règles communes)
 
-- **Éviter les mocks : tester l'implémentation réelle.** Pas de bibliothèque de mocking. Pour les seules frontières externes non déterministes ou à quota (modèle d'IA, fournisseur d'isochrones), utiliser une **implémentation de remplacement réelle de l'interface** (`FakeDecisionModel`, `FakeIsochroneProvider`) qui renvoie des données déterministes, jamais un mock de comportement.
+- **Éviter les mocks : tester l'implémentation réelle.** Pas de bibliothèque de mocking. Pour les seules frontières externes non déterministes ou à quota (modèle d'IA, fournisseur d'isochrones), utiliser une **implémentation de remplacement réelle de l'interface** (`FakeJudgmentModel`, `FakeIsochroneProvider`) qui renvoie des données déterministes, jamais un mock de comportement.
 - **Déboguer en lançant un seul fichier**, pas toute la suite. Utiliser le chemin complet et `vp test run <fichier>` (une exécution, sans mode watch) pour un retour rapide ; ajouter `.only` pour isoler un test en échec (le retirer avant de terminer).
 - Lancer la suite complète et les vérifications **une seule fois avant le résumé final**.
 - Voir `docs/verification.md` pour les invariants et les tests de propriétés.

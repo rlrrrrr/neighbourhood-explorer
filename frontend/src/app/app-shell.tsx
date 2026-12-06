@@ -8,13 +8,14 @@ import type { ViewName } from "./url-state";
 
 type NavigationView = Exclude<ViewName, "home">;
 
-const NAV_VIEWS: readonly NavigationView[] = ["chat", "map", "data"];
+const NAV_VIEWS: readonly NavigationView[] = ["chat", "map", "data", "trending"];
 
 interface AppShellProps {
   view: ViewName;
   onNavigate: (view: ViewName) => void;
   favoritesSlot?: ReactNode;
   accountSlot?: ReactNode;
+  chatAlert?: boolean;
   children: ReactNode;
 }
 
@@ -26,6 +27,8 @@ function navigationLabel(view: NavigationView): TranslatedString {
       return fbt("Carte", "Navigation label for the map view");
     case "data":
       return fbt("Données", "Navigation label for the data view");
+    case "trending":
+      return fbt("Tendances", "Navigation label for the trending view");
   }
 }
 
@@ -60,6 +63,7 @@ export function AppShell({
   onNavigate,
   favoritesSlot,
   accountSlot,
+  chatAlert = false,
   children,
 }: AppShellProps) {
   const [theme, setTheme] = useState<ThemeName>(readCurrentTheme);
@@ -98,6 +102,19 @@ export function AppShell({
                 onClick={() => onNavigate(navigationView)}
               >
                 {navigationLabel(navigationView)}
+                {navigationView === "chat" && chatAlert && (
+                  <>
+                    <span
+                      className="ms-2 inline-block size-2 rounded-full bg-action"
+                      aria-hidden="true"
+                    />
+                    <span className="sr-only">
+                      <fbt desc="Screen reader hint that a chat result is waiting">
+                        Nouveau résultat disponible
+                      </fbt>
+                    </span>
+                  </>
+                )}
               </NavLink>
             ))}
           </nav>
