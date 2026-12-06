@@ -228,7 +228,7 @@ export function ChatSection({ onPrompt }: { onPrompt: (text: string) => void }) 
                   "Accessibility label of the chat input",
                 )}
                 placeholder={fbs(
-                  "Ex. un quartier calme avec des cafés, près du métro",
+                  "Un quartier calme avec des cafés, près du métro",
                   "Placeholder of the chat input, with an example search",
                 )}
                 className="min-h-12 min-w-0 flex-1 rounded-full border border-border bg-surface px-5 text-base placeholder:text-text-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"

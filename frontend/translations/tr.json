@@ -1464,12 +1464,12 @@
       ],
       "types": []
     },
-    "KbUJEGx+mAOVwyxXOw8Ggw==": {
+    "JYb5IV1ixxhLILmyN7tKsg==": {
       "description": "Placeholder of the chat input, with an example search",
       "tokens": [],
       "translations": [
         {
-          "translation": "Örn. metro yakınında kafeleri olan sessiz bir mahalle",
+          "translation": "Metro yakınında kafeleri olan sessiz bir mahalle",
           "variations": {}
         }
       ],
@@ -4018,6 +4018,28 @@
       "translations": [
         {
           "translation": "Çiniler ve desenler: [kaynaklar ve haklar tamamlanacak]",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "9Drt6KOhYcJwhitMME7vWQ==": {
+      "description": "Alt text of the Bosphore photo on the home page",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Yükseklerden Boğaz ve köprüsünün panoraması",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "xXzvmtlyC5Or4itRRvwe1Q==": {
+      "description": "Caption of the Bosphore photo on the home page",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Boğaz'ın üstünde",
           "variations": {}
         }
       ],

@@ -1464,12 +1464,12 @@
       ],
       "types": []
     },
-    "KbUJEGx+mAOVwyxXOw8Ggw==": {
+    "JYb5IV1ixxhLILmyN7tKsg==": {
       "description": "Placeholder of the chat input, with an example search",
       "tokens": [],
       "translations": [
         {
-          "translation": "E.g. a quiet neighbourhood with cafés, close to the metro",
+          "translation": "A quiet neighbourhood with cafés, close to the metro",
           "variations": {}
         }
       ],
@@ -4018,6 +4018,28 @@
       "translations": [
         {
           "translation": "Tiles and patterns: [sources and rights to be completed]",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "9Drt6KOhYcJwhitMME7vWQ==": {
+      "description": "Alt text of the Bosphore photo on the home page",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Panorama of the Bosphorus and its bridge, seen from the heights",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "xXzvmtlyC5Or4itRRvwe1Q==": {
+      "description": "Caption of the Bosphore photo on the home page",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Above the Bosphorus",
           "variations": {}
         }
       ],

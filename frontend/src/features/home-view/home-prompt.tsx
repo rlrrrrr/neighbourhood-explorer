@@ -42,7 +42,7 @@ export function HomePrompt({ onPrompt }: { onPrompt: (text: string) => void }) {
           rows={1}
           maxLength={500}
           placeholder={fbs(
-            "Ex. un quartier calme avec des cafés, près du métro",
+            "Un quartier calme avec des cafés, près du métro",
             "Placeholder of the chat input, with an example search",
           )}
           className="field-sizing-content max-h-40 min-h-12 min-w-0 flex-1 resize-none overflow-y-auto bg-transparent px-4 py-3 text-base outline-none placeholder:text-text-secondary sm:text-lg"

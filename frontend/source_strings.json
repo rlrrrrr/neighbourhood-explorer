@@ -3338,9 +3338,9 @@
     },
     {
       "hashToLeaf": {
-        "KbUJEGx+mAOVwyxXOw8Ggw==": {
+        "JYb5IV1ixxhLILmyN7tKsg==": {
           "desc": "Placeholder of the chat input, with an example search",
-          "text": "Ex. un quartier calme avec des cafés, près du métro"
+          "text": "Un quartier calme avec des cafés, près du métro"
         }
       },
       "filename": "src/features/home-view/chat-section.tsx",
@@ -3353,7 +3353,7 @@
         "end": {
           "line": 233,
           "column": 17,
-          "index": 9004
+          "index": 9000
         }
       },
       "project": "",
@@ -3361,7 +3361,7 @@
         "m": [],
         "t": {
           "desc": "Placeholder of the chat input, with an example search",
-          "text": "Ex. un quartier calme avec des cafés, près du métro"
+          "text": "Un quartier calme avec des cafés, près du métro"
         }
       }
     },
@@ -3377,12 +3377,12 @@
         "start": {
           "line": 237,
           "column": 17,
-          "index": 9315
+          "index": 9311
         },
         "end": {
           "line": 237,
           "column": 87,
-          "index": 9385
+          "index": 9381
         }
       },
       "project": "",
@@ -4585,6 +4585,180 @@
     },
     {
       "hashToLeaf": {
+        "KBHUqy+CZ1/3kPlQKHva0g==": {
+          "desc": "Alt text of the Ayasofya photo on the home page",
+          "text": "Ayasofya encadrée par des fleurs roses, sous un ciel bleu"
+        }
+      },
+      "filename": "src/features/home-view/home-photo-band.tsx",
+      "loc": {
+        "start": {
+          "line": 10,
+          "column": 6,
+          "index": 266
+        },
+        "end": {
+          "line": 13,
+          "column": 7,
+          "index": 406
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Alt text of the Ayasofya photo on the home page",
+          "text": "Ayasofya encadrée par des fleurs roses, sous un ciel bleu"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "xNleLHuZTf3gLxNP1p+XIQ==": {
+          "desc": "Caption of the Ayasofya photo on the home page",
+          "text": "Ayasofya"
+        }
+      },
+      "filename": "src/features/home-view/home-photo-band.tsx",
+      "loc": {
+        "start": {
+          "line": 14,
+          "column": 19,
+          "index": 427
+        },
+        "end": {
+          "line": 14,
+          "column": 84,
+          "index": 492
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Caption of the Ayasofya photo on the home page",
+          "text": "Ayasofya"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "CkmebRku3FLkwyzbVrhO7g==": {
+          "desc": "Alt text of the Dolmabahçe photo on the home page",
+          "text": "Le portail du palais de Dolmabahçe ouvre une vue sur le Bosphore"
+        }
+      },
+      "filename": "src/features/home-view/home-photo-band.tsx",
+      "loc": {
+        "start": {
+          "line": 21,
+          "column": 6,
+          "index": 636
+        },
+        "end": {
+          "line": 24,
+          "column": 7,
+          "index": 785
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Alt text of the Dolmabahçe photo on the home page",
+          "text": "Le portail du palais de Dolmabahçe ouvre une vue sur le Bosphore"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "BlbhwacvST+ImXuqqlG73g==": {
+          "desc": "Caption of the Dolmabahçe photo on the home page",
+          "text": "Dolmabahçe"
+        }
+      },
+      "filename": "src/features/home-view/home-photo-band.tsx",
+      "loc": {
+        "start": {
+          "line": 25,
+          "column": 19,
+          "index": 806
+        },
+        "end": {
+          "line": 25,
+          "column": 88,
+          "index": 875
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Caption of the Dolmabahçe photo on the home page",
+          "text": "Dolmabahçe"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "9Drt6KOhYcJwhitMME7vWQ==": {
+          "desc": "Alt text of the Bosphore photo on the home page",
+          "text": "Panorama du Bosphore et de son pont, depuis les hauteurs"
+        }
+      },
+      "filename": "src/features/home-view/home-photo-band.tsx",
+      "loc": {
+        "start": {
+          "line": 32,
+          "column": 6,
+          "index": 1022
+        },
+        "end": {
+          "line": 35,
+          "column": 7,
+          "index": 1161
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Alt text of the Bosphore photo on the home page",
+          "text": "Panorama du Bosphore et de son pont, depuis les hauteurs"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "xXzvmtlyC5Or4itRRvwe1Q==": {
+          "desc": "Caption of the Bosphore photo on the home page",
+          "text": "Au-dessus du Bosphore"
+        }
+      },
+      "filename": "src/features/home-view/home-photo-band.tsx",
+      "loc": {
+        "start": {
+          "line": 36,
+          "column": 19,
+          "index": 1182
+        },
+        "end": {
+          "line": 36,
+          "column": 97,
+          "index": 1260
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Caption of the Bosphore photo on the home page",
+          "text": "Au-dessus du Bosphore"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
         "5wPEsJbU9GcH6560K/tSvQ==": {
           "desc": "Title of the chat view, above the input",
           "text": "Décris le quartier que tu cherches"
@@ -4614,9 +4788,9 @@
     },
     {
       "hashToLeaf": {
-        "KbUJEGx+mAOVwyxXOw8Ggw==": {
+        "JYb5IV1ixxhLILmyN7tKsg==": {
           "desc": "Placeholder of the chat input, with an example search",
-          "text": "Ex. un quartier calme avec des cafés, près du métro"
+          "text": "Un quartier calme avec des cafés, près du métro"
         }
       },
       "filename": "src/features/home-view/home-prompt.tsx",
@@ -4629,7 +4803,7 @@
         "end": {
           "line": 47,
           "column": 11,
-          "index": 1754
+          "index": 1750
         }
       },
       "project": "",
@@ -4637,7 +4811,7 @@
         "m": [],
         "t": {
           "desc": "Placeholder of the chat input, with an example search",
-          "text": "Ex. un quartier calme avec des cafés, près du métro"
+          "text": "Un quartier calme avec des cafés, près du métro"
         }
       }
     },
@@ -4653,12 +4827,12 @@
         "start": {
           "line": 53,
           "column": 12,
-          "index": 2189
+          "index": 2185
         },
         "end": {
           "line": 53,
           "column": 92,
-          "index": 2269
+          "index": 2265
         }
       },
       "project": "",
@@ -6934,9 +7108,9 @@
     },
     {
       "hashToLeaf": {
-        "KbUJEGx+mAOVwyxXOw8Ggw==": {
+        "JYb5IV1ixxhLILmyN7tKsg==": {
           "desc": "Placeholder of the chat input, with an example search",
-          "text": "Ex. un quartier calme avec des cafés, près du métro"
+          "text": "Un quartier calme avec des cafés, près du métro"
         }
       },
       "filename": "src/features/chat-view/chat-composer.tsx",
@@ -6949,7 +7123,7 @@
         "end": {
           "line": 57,
           "column": 9,
-          "index": 1770
+          "index": 1766
         }
       },
       "project": "",
@@ -6957,7 +7131,7 @@
         "m": [],
         "t": {
           "desc": "Placeholder of the chat input, with an example search",
-          "text": "Ex. un quartier calme avec des cafés, près du métro"
+          "text": "Un quartier calme avec des cafés, près du métro"
         }
       }
     },
@@ -6973,12 +7147,12 @@
         "start": {
           "line": 64,
           "column": 20,
-          "index": 2138
+          "index": 2134
         },
         "end": {
           "line": 64,
           "column": 67,
-          "index": 2185
+          "index": 2181
         }
       },
       "project": "",

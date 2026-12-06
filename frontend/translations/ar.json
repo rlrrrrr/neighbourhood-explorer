@@ -1464,12 +1464,12 @@
       ],
       "types": []
     },
-    "KbUJEGx+mAOVwyxXOw8Ggw==": {
+    "JYb5IV1ixxhLILmyN7tKsg==": {
       "description": "Placeholder of the chat input, with an example search",
       "tokens": [],
       "translations": [
         {
-          "translation": "مثال: حي هادئ ومقاهيه قريبة من المترو",
+          "translation": "حي هادئ ومقاهيه قريبة من المترو",
           "variations": {}
         }
       ],
@@ -4018,6 +4018,28 @@
       "translations": [
         {
           "translation": "البلاط والزخارف: [المصادر والحقوق قيد الاستكمال]",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "9Drt6KOhYcJwhitMME7vWQ==": {
+      "description": "Alt text of the Bosphore photo on the home page",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "بانوراما البوسفور وجسره من المرتفعات",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "xXzvmtlyC5Or4itRRvwe1Q==": {
+      "description": "Caption of the Bosphore photo on the home page",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "فوق البوسفور",
           "variations": {}
         }
       ],

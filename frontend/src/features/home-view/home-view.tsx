@@ -4,6 +4,7 @@ import type { EntryView } from "./entry-copy";
 import { GardenBand } from "./garden-band";
 import { HeroSection } from "./hero-section";
 import { HomeFooter } from "./home-footer";
+import { HomePhotoBand } from "./home-photo-band";
 import { NeighborhoodsSection } from "./neighborhoods-section";
 import { SourcesSection } from "./sources-section";
 import { useSpecularHighlight } from "./use-specular-highlight";
@@ -21,6 +22,7 @@ export function HomeView({ onNavigate, onPrompt, onOpenNeighborhood }: HomeViewP
     <div className="home-view flex-1 overflow-clip">
       <HeroSection onPrompt={onPrompt} onOpenMap={() => onNavigate("map")} />
       <ConceptSection onOpenMap={() => onNavigate("map")} onOpenNeighborhood={onOpenNeighborhood} />
+      <HomePhotoBand />
       <GardenBand name="damask" />
       <ChatSection onPrompt={onPrompt} />
       <GardenBand name="tulips" />
