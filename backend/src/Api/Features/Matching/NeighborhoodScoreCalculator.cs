@@ -146,8 +146,20 @@ public static class NeighborhoodScoreCalculator
     private static int CompareResults(NeighborhoodScoreResult left, NeighborhoodScoreResult right)
     {
         var scoreComparison = right.Score.CompareTo(left.Score);
-        return scoreComparison != 0
-            ? scoreComparison
+        if (scoreComparison != 0)
+        {
+            return scoreComparison;
+        }
+
+        var partialComparison = left.IsPartial.CompareTo(right.IsPartial);
+        if (partialComparison != 0)
+        {
+            return partialComparison;
+        }
+
+        var coverageComparison = right.Coverage.CompareTo(left.Coverage);
+        return coverageComparison != 0
+            ? coverageComparison
             : left.NeighborhoodId.CompareTo(right.NeighborhoodId);
     }
 

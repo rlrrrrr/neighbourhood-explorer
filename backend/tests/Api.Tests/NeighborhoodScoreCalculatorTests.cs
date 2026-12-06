@@ -53,6 +53,64 @@ public class NeighborhoodScoreCalculatorTests
     }
 
     [Fact]
+    public void Missing_metric_is_not_treated_as_zero_but_partial_and_coverage_break_ties()
+    {
+        var ranking = NeighborhoodScoreCalculator.ScoreNeighborhoods(
+            new NeighborhoodScoreRequest(
+                Preferences:
+                [
+                    new MatchPreference("housing_price_per_m2", 1, MatchTarget.Low),
+                    new MatchPreference("cafes_density", 1, MatchTarget.High),
+                ],
+                Neighborhoods:
+                [
+                    // Same score on cafes; missing housing means coverage 0.5 and partial.
+                    Neighborhood(2, ("cafes_density", 0.5)),
+                    Neighborhood(1, ("cafes_density", 0.5), ("housing_price_per_m2", 0.5)),
+                ],
+                Limit: 20));
+
+        var first = ranking.Results[0];
+        var second = ranking.Results[1];
+
+        Assert.Equal(1L, first.NeighborhoodId);
+        Assert.Equal(2L, second.NeighborhoodId);
+        Assert.Equal(first.Score, second.Score, 10);
+        Assert.Equal(1, first.Coverage, 10);
+        Assert.False(first.IsPartial);
+        Assert.Equal(0.5, second.Coverage, 10);
+        Assert.True(second.IsPartial);
+        Assert.DoesNotContain(second.Contributions, contribution => contribution.MetricKey == "housing_price_per_m2");
+        Assert.DoesNotContain(second.Contributions, contribution => contribution.Normalized == 0);
+    }
+
+    [Fact]
+    public void Missing_metric_does_not_penalize_more_than_partial_and_coverage_ranking()
+    {
+        var ranking = NeighborhoodScoreCalculator.ScoreNeighborhoods(
+            new NeighborhoodScoreRequest(
+                Preferences:
+                [
+                    new MatchPreference("housing_price_per_m2", 1, MatchTarget.Low),
+                ],
+                Neighborhoods:
+                [
+                    Neighborhood(1, ("housing_price_per_m2", 0.2)),
+                    Neighborhood(2),
+                ],
+                Limit: 20));
+
+        // No renormalization to fake a 0 for housing; missing housing scores 0 with no contribution.
+        var measured = ranking.Results.Single(result => result.NeighborhoodId == 1);
+        var missing = ranking.Results.Single(result => result.NeighborhoodId == 2);
+
+        Assert.True(measured.Score > missing.Score);
+        Assert.Empty(missing.Contributions);
+        Assert.Equal(0, missing.Score, 10);
+        Assert.Equal(0, missing.Coverage, 10);
+    }
+
+    [Fact]
     public void Any_and_zero_weight_preferences_do_not_affect_the_score()
     {
         var ranking = NeighborhoodScoreCalculator.ScoreNeighborhoods(

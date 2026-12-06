@@ -180,7 +180,7 @@ Détails dans `../docs/matching.md`. Points impératifs pour l'implémentation :
 - Fonction pure `ScoreNeighborhoods(preferences, metricValues) -> results`.
 - Poids explicites ; les poids sont renormalisés (somme = 1) avant le calcul.
 - Valeurs manquantes : le critère est **exclu** pour ce quartier et les poids restants sont renormalisés ; `coverage` est renvoyé ; sous un seuil de couverture le quartier est signalé, pas masqué silencieusement.
-- Tri total et déterministe (égalité de score → `neighborhoodId` croissant).
+- Tri total et déterministe : `score` décroissant, puis `isPartial` après, puis `coverage` décroissant, puis `neighborhoodId` croissant. `match-v1`.
 - Le moteur ne connaît ni l'IA, ni la base, ni HTTP.
 
 ## IA (CLEF-Flash) : un composant du produit
