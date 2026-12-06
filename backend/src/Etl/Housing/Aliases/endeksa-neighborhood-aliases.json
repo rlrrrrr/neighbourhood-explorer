@@ -1,0 +1,122 @@
+[
+  {
+    "district": "arnavutkoy",
+    "neighborhood": "nenehatun",
+    "osmNeighborhood": "nene hatun"
+  },
+  {
+    "district": "avcilar",
+    "neighborhood": "mustafa kemalpasa",
+    "osmNeighborhood": "mustafa kemal pasa"
+  },
+  {
+    "district": "beykoz",
+    "neighborhood": "ciftlik",
+    "osmNeighborhood": "cavusbasi ciftlik"
+  },
+  {
+    "district": "beykoz",
+    "neighborhood": "cumhuriyet",
+    "osmNeighborhood": "cumhuriyetkoy"
+  },
+  {
+    "district": "beyoglu",
+    "neighborhood": "katipmustafa celebi",
+    "osmNeighborhood": "katip mustafa celebi"
+  },
+  {
+    "district": "beyoglu",
+    "neighborhood": "kemankes karamustafapasa",
+    "osmNeighborhood": "kemankes karamustafa pasa"
+  },
+  {
+    "district": "beyoglu",
+    "neighborhood": "mueyyetzade",
+    "osmNeighborhood": "mueyyedzade"
+  },
+  {
+    "district": "beyoglu",
+    "neighborhood": "piripasa",
+    "osmNeighborhood": "piri pasa"
+  },
+  {
+    "district": "esenler",
+    "neighborhood": "havaalani",
+    "osmNeighborhood": "atisalani"
+  },
+  {
+    "district": "kartal",
+    "neighborhood": "topselvi",
+    "osmNeighborhood": "topselvi mahalesi"
+  },
+  {
+    "district": "kagithane",
+    "neighborhood": "emniyet evleri",
+    "osmNeighborhood": "emniyetevleri"
+  },
+  {
+    "district": "sariyer",
+    "neighborhood": "sariyer merkez",
+    "osmNeighborhood": "merkez"
+  },
+  {
+    "district": "sile",
+    "neighborhood": "degirmencayiri",
+    "osmNeighborhood": "degirmen cayiri"
+  },
+  {
+    "district": "sile",
+    "neighborhood": "kizilca",
+    "osmNeighborhood": "kizilcakoy"
+  },
+  {
+    "district": "sisli",
+    "neighborhood": "izzet pasa",
+    "osmNeighborhood": "izzetpasa"
+  },
+  {
+    "district": "bakirkoy",
+    "neighborhood": "atakoy 2 5 6. kisim",
+    "osmNeighborhood": "atakoy 2-5-6. kisim"
+  },
+  {
+    "district": "bakirkoy",
+    "neighborhood": "atakoy 7 8 9 10. kisim",
+    "osmNeighborhood": "atakoy 7-8-9-10. kisim"
+  },
+  {
+    "district": "bakirkoy",
+    "neighborhood": "atakoy 3 4 11. kisim",
+    "osmNeighborhood": "atakoy 3-4-11. kisim"
+  },
+  {
+    "district": "beyoglu",
+    "neighborhood": "kadimehmet efendi",
+    "osmNeighborhood": "kadi mehmet efendi"
+  },
+  {
+    "district": "eyupsultan",
+    "neighborhood": "5.levent",
+    "osmNeighborhood": "5. levent"
+  },
+  {
+    "district": "fatih",
+    "neighborhood": "hirka i serif",
+    "osmNeighborhood": "hirka-i serif"
+  },
+  {
+    "district": "sariyer",
+    "neighborhood": "kumkoy",
+    "osmNeighborhood": "kumkoy (kilyos)"
+  },
+  {
+    "district": "uskudar",
+    "neighborhood": "valide i atik",
+    "osmNeighborhood": "valide-i atik"
+  },
+  {
+    "district": "beylikduzu",
+    "neighborhood": "beylikduzuosb",
+    "osmNeighborhood": "beylikduzu organize sanayi bolgesi"
+  }
+]

@@ -18,6 +18,11 @@ export const SAMPLE_METRICS: readonly SampleMetric[] = [
     key: "metro",
     label: () => fbt("Métro proche", "Sample search criterion chip: nearby metro"),
   },
+  {
+    key: "housing_price_per_m2",
+    label: () =>
+      fbt("Prix de vente au m²", "Sample search criterion chip: sale price per square metre"),
+  },
 ];
 
 export function metricLabel(metricKey: string): TranslatedString | undefined {

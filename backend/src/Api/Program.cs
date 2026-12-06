@@ -11,6 +11,8 @@ using NeighbourhoodExplorer.Api.Features.Geography;
 using NeighbourhoodExplorer.Api.Features.Matching;
 using NeighbourhoodExplorer.Api.Features.Metrics;
 using NeighbourhoodExplorer.Api.Features.PreferenceParsing;
+using NeighbourhoodExplorer.Api.Features.Reviews;
+using NeighbourhoodExplorer.Api.Features.Trending;
 using Npgsql;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -156,7 +158,7 @@ if (databaseConnectionString is not null)
     builder.Services.AddSingleton<AdminAccounts>();
     builder.Services.AddScoped<AccountEmailDelivery>();
     builder.Services.AddScoped<IEmailSender, FakeEmailSender>();
-    builder.Services.AddSingleton<ITargetCatalog, FixtureTargetCatalog>();
+    builder.Services.AddSingleton<ITargetCatalog, AdminAreaTargetCatalog>();
     builder.Services.AddScoped<AntiforgeryFilter>();
 }
 
@@ -268,6 +270,8 @@ app.MapChatEndpoints();
 if (databaseConnectionString is not null)
 {
     app.MapAccountsEndpoints();
+    app.MapReviewsEndpoints();
+    app.MapTrendingEndpoints();
 }
 
 app.Run();

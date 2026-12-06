@@ -29,19 +29,21 @@ import { toAccountLocale } from "../features/accounts/account-locale";
 import {
   useAdminUsers,
   useConfirmEmailMutation,
-  useFavorites,
   useLoginMutation,
   useRegisterMutation,
   useRemoveAdminUserMutation,
-  useRemoveFavoriteMutation,
   useSession,
 } from "../features/accounts/account-queries";
 import { ConfirmEmailPage, type ConfirmEmailStatus } from "../features/accounts/confirm-email-page";
 import { LoginPage } from "../features/accounts/login-page";
 import { SignupPage } from "../features/accounts/signup-page";
 import { FavoritesPage } from "../features/favorites/favorites-page";
+import { FavoriteWidget } from "../features/favorites/favorite-widget";
+import { useFavoritesState } from "../features/favorites/use-favorites-state";
+import { useLocalFavoritesSync } from "../features/favorites/use-local-favorites-sync";
 import { AdminUsersPage } from "../features/administration/admin-users-page";
 import { useChatTurn } from "../features/chat-view/use-chat-turn";
+import { TrendingPage } from "../features/trending-view/trending-page";
 
 const MapView = lazy(() =>
   import("../features/map-view/map-view").then((module) => ({ default: module.MapView })),
@@ -83,12 +85,15 @@ export function AppLayout() {
   const openView = useOpenView();
   const view = viewForPath(location.pathname);
   const { hasUnseenResult } = useChatTurn();
+  const sessionQuery = useSession();
+  useLocalFavoritesSync(sessionQuery.data);
   useDocumentMeta(view);
 
   return (
     <AppShell
       view={view}
       onNavigate={openView}
+      favoritesSlot={<FavoriteWidget />}
       accountSlot={<AccountMenu />}
       chatAlert={hasUnseenResult}
     >
@@ -252,39 +257,13 @@ export function ConfirmEmailRoute() {
 }
 
 export function FavoritesRoute() {
-  const navigate = useNavigate();
-  const sessionQuery = useSession();
-  const session = sessionQuery.data ?? null;
-  const favoritesQuery = useFavorites(session);
-  const removeFavoriteMutation = useRemoveFavoriteMutation();
+  return <FavoritesPage {...useFavoritesState()} />;
+}
 
-  const failure = favoritesQuery.error ?? removeFavoriteMutation.error;
-  const errorMessage = failure ? accountErrorMessage(accountActionResultFromError(failure)) : null;
+export function TrendingRoute() {
+  const openMapAt = useOpenMapAt();
 
-  return (
-    <FavoritesPage
-      signedIn={session !== null}
-      isLoading={sessionQuery.isPending || (session !== null && favoritesQuery.isPending)}
-      items={favoritesQuery.data ?? []}
-      removingId={
-        removeFavoriteMutation.isPending ? (removeFavoriteMutation.variables ?? null) : null
-      }
-      errorMessage={errorMessage}
-      onRemove={(targetId) => removeFavoriteMutation.mutate(targetId)}
-      onShowOnMap={(targetId) => {
-        const neighborhoodId = Number(targetId);
-        void navigate({
-          to: "/map",
-          search: (previous) =>
-            Number.isSafeInteger(neighborhoodId) && neighborhoodId > 0
-              ? searchWithNeighborhood(previous, neighborhoodId)
-              : previous,
-        });
-      }}
-      onSignIn={() => void navigate({ to: "/login" })}
-      onExploreMap={() => void navigate({ to: "/map" })}
-    />
-  );
+  return <TrendingPage onShowOnMap={openMapAt} />;
 }
 
 export function AdminUsersRoute() {

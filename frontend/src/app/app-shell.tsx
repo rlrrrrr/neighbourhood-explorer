@@ -8,11 +8,12 @@ import type { ViewName } from "./url-state";
 
 type NavigationView = Exclude<ViewName, "home">;
 
-const NAV_VIEWS: readonly NavigationView[] = ["chat", "map", "data"];
+const NAV_VIEWS: readonly NavigationView[] = ["chat", "map", "data", "trending"];
 
 interface AppShellProps {
   view: ViewName;
   onNavigate: (view: ViewName) => void;
+  favoritesSlot?: ReactNode;
   accountSlot?: ReactNode;
   chatAlert?: boolean;
   children: ReactNode;
@@ -26,12 +27,15 @@ function navigationLabel(view: NavigationView): TranslatedString {
       return fbt("Carte", "Navigation label for the map view");
     case "data":
       return fbt("Données", "Navigation label for the data view");
+    case "trending":
+      return fbt("Tendances", "Navigation label for the trending view");
   }
 }
 
 export function AppShell({
   view,
   onNavigate,
+  favoritesSlot,
   accountSlot,
   chatAlert = false,
   children,
@@ -51,7 +55,7 @@ export function AppShell({
       >
         <fbt desc="Skip link to the main content">Aller au contenu</fbt>
       </a>
-      <header className="grain material-panel sticky top-0 z-10">
+      <header className="grain material-panel sticky top-0 z-30">
         <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,auto)] items-center gap-x-2 gap-y-2 px-3 py-2 sm:grid-cols-[auto_1fr_auto] sm:gap-4 sm:px-8 sm:py-3">
           <button
             type="button"
@@ -87,6 +91,7 @@ export function AppShell({
             ))}
           </nav>
           <div className="col-start-2 row-start-1 flex min-w-0 flex-wrap items-center justify-end gap-1 sm:col-start-3 sm:flex-nowrap">
+            {favoritesSlot}
             {accountSlot}
             <LanguageSwitcher />
             <ThemeSwitcher theme={theme} onChange={changeTheme} />

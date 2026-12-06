@@ -24,7 +24,7 @@ export const adminUserSchema = z.object({
   userId: z.string(),
   email: z.string(),
   displayName: z.string(),
-  createdAt: z.iso.datetime(),
+  createdAt: z.iso.datetime({ offset: true }),
   emailConfirmed: z.boolean(),
   isDemo: z.boolean(),
   isAdmin: z.boolean(),
@@ -39,7 +39,7 @@ export const favoriteSchema = z.object({
   targetId: z.string(),
   name: z.string().nullable().optional(),
   district: z.string().nullable().optional(),
-  createdAt: z.iso.datetime(),
+  createdAt: z.iso.datetime({ offset: true }),
 });
 
 export const favoritesResponseSchema = z.object({

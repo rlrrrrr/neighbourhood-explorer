@@ -67,6 +67,17 @@
       ],
       "types": []
     },
+    "KlaJ0PxFct/htjCZo79G+g==": {
+      "description": "Note explaining that no sample data has a time dimension",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Period hidden: no current data has a time dimension",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
     "HS8ubz9BcGaKlUt8ng5+cg==": {
       "description": "Legend of the category filter group in the lens panel",
       "tokens": [],
@@ -95,6 +106,28 @@
       "translations": [
         {
           "translation": "No saved neighbourhood yet",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "7IKaZK88KVLe3WDGLbUfiA==": {
+      "description": "Low end of the score ramp legend",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Low",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "8kW+AkhR64BD8RSqXwdxgA==": {
+      "description": "High end of the score ramp legend",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "High",
           "variations": {}
         }
       ],
@@ -276,12 +309,67 @@
       ],
       "types": []
     },
+    "zMZLinNitZ+JlmBvBAUx6w==": {
+      "description": "Title of the data view",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Raw values",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "2jkvby7kc9oKmMDfhn1H+w==": {
+      "description": "Subtitle of the data view, with the year and the raw-value promise",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "2024 edition · raw values with units, no composite score",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
     "0KkpLNCYqZCQwzgc7AH3GA==": {
       "description": "Column header of the neighborhood name",
       "tokens": [],
       "translations": [
         {
           "translation": "Neighborhood",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "T150YTHTRegXDT0WB8hLHA==": {
+      "description": "Column header of the district name",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "District",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "zBo4aaR+KHHvIsOmhz5H6Q==": {
+      "description": "Column header of the walking distance to the metro",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Metro on foot",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "AuiGZ9KZG79XBfDahxW+gQ==": {
+      "description": "Column header of the green cover",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Greenery",
           "variations": {}
         }
       ],
@@ -342,6 +430,39 @@
       ],
       "types": []
     },
+    "FN+wqTB8/wsgiZf05cKS2A==": {
+      "description": "Label of the café density stat on a sample result",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Cafés / km²",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "gq5Hd6vksdAdU1FqO/LFyA==": {
+      "description": "Label of the walking distance to the metro stat",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Metro on foot",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "vqF1S1fLWN03MZzaYmQN8g==": {
+      "description": "Label of the green cover stat on a sample result",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Greenery",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
     "5wPEsJbU9GcH6560K/tSvQ==": {
       "description": "Title of the chat view, above the input",
       "tokens": [],
@@ -370,6 +491,28 @@
       "translations": [
         {
           "translation": "Send",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "iuT1Klvd9NBGTDvgYSvpPw==": {
+      "description": "Badge shown on the first sample result",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Best result",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "EInlNtTZ/atO0WMeOSqfRw==": {
+      "description": "Button opening the map view for a sample result",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "See on the map",
           "variations": {}
         }
       ],
@@ -474,12 +617,78 @@
       ],
       "types": []
     },
+    "J6thJMaSahqdigYonXOZBA==": {
+      "description": "Column header of the cafés per square kilometer",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Cafés",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "3pm+jSiAKziqh/Y7M60mFA==": {
+      "description": "Unit suffix of the café density column",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "/km²",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "BUjEfKVrbn4pBkYTP7ZaRg==": {
+      "description": "Unit suffix of the walking distance to the metro column",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "min",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "rV7bs/rHL0cJ0AEZ6vAW2w==": {
+      "description": "Unit suffix of the green cover column",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "%",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "a/LDD8vWAgWnsecOf/N/SA==": {
+      "description": "Accessible caption of the raw values table",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Raw values per neighborhood: name, district and one criterion per column, sortable.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
     "MziqoB5OZg5QNF0OXqNCBw==": {
       "description": "Accessibility label of the chat input",
       "tokens": [],
       "translations": [
         {
           "translation": "Describe the neighborhood you are looking for",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "rxus3wy/o+lNrPX4xNuhmg==": {
+      "description": "Empty state shown when every criterion chip has been removed",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "No criterion yet: describe what you are looking for to add one.",
           "variations": {}
         }
       ],
@@ -529,12 +738,34 @@
       ],
       "types": []
     },
+    "09+5gagG95MCqtLZS5L73w==": {
+      "description": "Empty state of the active criteria group in the lens panel",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "No active criterion: add them from the chat.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
     "nB/gx19Kq82h1i7hlBpvIw==": {
       "description": "Title of the active criteria group above the raw values table",
       "tokens": [],
       "translations": [
         {
           "translation": "Active criteria",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "1w5c1mht5hugpVQeOnE0eg==": {
+      "description": "Legend of the suggested criterion buttons in the chat view",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Add a criterion",
           "variations": {}
         }
       ],
@@ -612,6 +843,17 @@
       "translations": [
         {
           "translation": "Choose a neighborhood",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "/vgNH23LRHlIXqAx/LELmQ==": {
+      "description": "Shown when the selected neighborhood has no value",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "No data",
           "variations": {}
         }
       ],
@@ -722,6 +964,17 @@
       "translations": [
         {
           "translation": "people/km²",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "AVgeLV2AA+oklppQ68comg==": {
+      "description": "Button that recenters the map on Istanbul",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Recenter on Istanbul",
           "variations": {}
         }
       ],
@@ -1607,12 +1860,34 @@
       ],
       "types": []
     },
+    "zWj5HRRa35PgTqZhs7GEZQ==": {
+      "description": "Subtitle of the data view, promising raw values with their unit, date and source",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Raw values with their unit, observation date and source, without a composite score",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
     "BDNtsE0Lcep99paZJc83jQ==": {
       "description": "Shown while the raw values table is loading",
       "tokens": [],
       "translations": [
         {
           "translation": "Loading values…",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "8j1Jl5VZVCp0V6v5ESghXw==": {
+      "description": "Shown in the data view when no criterion is active",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "No active criterion: add one from the chat or the map to display raw values.",
           "variations": {}
         }
       ],
@@ -2878,6 +3153,567 @@
       "translations": [
         {
           "translation": "No preference",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "H54pyCIMLveItjYmC+A0nQ==": {
+      "description": "Unit of sale price per square metre in US dollars",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "USD/m²",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "Sh7Or0Aoe6wE6KnSTvNh/w==": {
+      "description": "Metric category: housing and prices",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Housing",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "Ka8a3UOxq799OnICAK3fsg==": {
+      "description": "Sample search criterion chip: sale price per square metre",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Sale price per m²",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "YdbIgJmqpQa+4iR5Q4KG5A==": {
+      "description": "UI-only source name of the housing price metric",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Housing price data",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "mfL6ctY8VGXuBeQl+kgsPQ==": {
+      "description": "UI-only source organization of the housing price metric",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Open data",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "nDA2N98f5/RdP4xjeaC/cg==": {
+      "description": "UI-only licence of the housing price metric",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Explicit authorisation of 29/11/2026",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "NOqWPVmOvS6TtDZRoam3vw==": {
+      "description": "UI-only attribution of the housing price metric",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Estimated sale prices per m² by neighbourhood, September 2026",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "ABN/Z7ora9Mgo1OOyalYxQ==": {
+      "description": "UI-only methodology of the housing price metric",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Sale price per m² by neighbourhood, period 2026-09, matched to OSM neighbourhoods.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "9lWP6biZVmhlZzUYRDwhXg==": {
+      "description": "UI-only link label of the housing price metric",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "View source",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "Gzm6my13QUMGAoMCaL5dhQ==": {
+      "description": "Accessibility label of the header favorites button",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Favorites",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "KFso6ZXpT/0XjZL2isEDvA==": {
+      "description": "Latest review date on trending card",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Last review on {date}",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "qcwj8HFCCYA8pqT7+fjyfQ==": {
+      "description": "Trending score label",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Score: {score}",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "rzv5IEDomoKMe6X+xePsbw==": {
+      "description": "Button opening the neighborhood on the map from trending",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "See on map",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "PPvK967pR9cp7/3VslmqmA==": {
+      "description": "Title of the trending page",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Trending neighbourhoods",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "ybD4WpTXL2mGoDna7LW7ZQ==": {
+      "description": "Subtitle of the trending page explaining that ranking is based on community reviews",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Neighbourhoods ranked by community reviews. The highest-rated rise to the top.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "p1oAj07+bkoAg8aZxA2Gag==": {
+      "description": "Loading message on the trending page",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Loading trends…",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "Hkj3M/NfB3gZ04XzbfA6uA==": {
+      "description": "Error message when trending neighborhoods fail to load",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Could not load trends.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "mb2sF2OZM+MYSC/j3hJn+A==": {
+      "description": "Retry loading trending neighborhoods",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Retry",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "q1Dkk/ocPbLFPa+rfaoxdA==": {
+      "description": "Empty state on trending page when no neighborhood has reviews yet",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "No neighbourhood has received a review yet. Open the map or data view to leave the first one.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "/bF5wjocuai9JROL8PF54A==": {
+      "description": "Title of the reviews panel on the map",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Reviews",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "SiiqPou2CtwDVoccBK4y6A==": {
+      "description": "Close button of the reviews panel",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Close the reviews panel",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "QQCETYw9ulp4DZmXiq3TNw==": {
+      "description": "Hint shown in the map reviews panel when no neighborhood is selected",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Select a neighbourhood on the map or in the list to read and post reviews.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "xsJzvpfxCJ1ITOqcFdvpbw==": {
+      "description": "Accessible label for removing a review",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Delete this review",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "jvOrwkLPxV0JIR/RJRDXcg==": {
+      "description": "Badge shown on the current user's own review",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "My review",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "YtGEDP0G59jbSP7M2xOV9w==": {
+      "description": "Screen reader rating text",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Rating {rating} out of 5",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "oSu/N6cseVkAAHrzkTwfIA==": {
+      "description": "Validation message when review body is empty",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Write a short comment before sending.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "JBZ/DqmTgV2g6h7hYGmPjA==": {
+      "description": "Error shown when saving a review fails",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Could not save the review right now.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "sgYkULYbiOe7FvSpjnnZNA==": {
+      "description": "Count of reviews for an area",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "{count} reviews",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "L5i//k108b582R+hZ1SB/Q==": {
+      "description": "Label before the active lens metric in the reviews panel",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Lens metric:",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "n0WO+famo1b4FbU9SIQQkg==": {
+      "description": "Toggle filtering reviews by active lens criteria",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Filter by criteria",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "bjEcgjDfkK6eNgmaZUamzg==": {
+      "description": "Heading when editing user's existing review",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Edit your review",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "gdg/5R8LmDmnB0TOCRynCg==": {
+      "description": "Heading when posting a new review",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Leave a review",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "5W6m/f0Z8pquP8TBiFthmA==": {
+      "description": "Rating out of 5",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Rating out of 5",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "6ImprzBhJP4DttUZiomAbw==": {
+      "description": "Placeholder for review textarea",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Share your experience of this neighbourhood (280 char. max)…",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "98ZH4tYm9oKSIt2KWhherg==": {
+      "description": "Submit button updating an existing review",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Update",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "JcIFNf4EWBRlHqkBG4c9VA==": {
+      "description": "Submit button posting a new review",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Post",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "1PRBx9jz/yZrvZ+ZJPYfrw==": {
+      "description": "Prompt for anonymous visitors to sign in before posting a review",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Sign in to post a review for this neighbourhood.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "OBx28h1FvrjA3nVecgTsdQ==": {
+      "description": "Sign in link inside the reviews prompt",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Sign in",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "04PQVcYFJhS79FvmmgceMg==": {
+      "description": "Loading indicator while reviews load",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Loading reviews…",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "idMWSznYrY47FfNBSbyk9Q==": {
+      "description": "Error shown when reviews fail to load",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Could not load reviews right now.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "QcAem0lM14LObcA+AavG0A==": {
+      "description": "Retry loading reviews",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Retry",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "ilT/R2PRrMdCpmLGc+1iDQ==": {
+      "description": "Empty state when no review matches active lens criteria",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "No reviews match the lens criteria.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "g+waUebJbO5heWdAFXV1dQ==": {
+      "description": "Empty state when an area has no reviews yet",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "No reviews for this neighbourhood yet.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "3bjYZoZb+ZNlJLjle8yHow==": {
+      "description": "Toggle showing the reviews panel",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Reviews",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "GlVEuENnWOQf6CVzauM3+w==": {
+      "description": "Button opening the reviews panel from a data row",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "See reviews",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "6o/5o+Hu2fgDJBYgMtTMjQ==": {
+      "description": "Accessible title of the data page reviews drawer",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Neighbourhood reviews",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "yXrXSvaXiWKsnUe9d0OMBg==": {
+      "description": "Heading of the reviews drawer on the data page",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Neighbourhood reviews",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "H3Ja/j5ACy4lO2mSWKKDkw==": {
+      "description": "Close button of the data page reviews drawer",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Close reviews",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "a6c0JCbmapFeHbCFwFUL9A==": {
+      "description": "Navigation label for the trending view",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Trends",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "Fg5HI5A+K2H0N8jZzMqWrA==": {
+      "description": "Browser tab title of the trending page",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Trends",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "OIbelKmwy2R7r7cYbZctoQ==": {
+      "description": "Meta description of the trending view",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Discover the highest-rated neighbourhoods based on community reviews.",
           "variations": {}
         }
       ],

@@ -10,6 +10,7 @@ import {
   LoginRoute,
   MapRoute,
   SignupRoute,
+  TrendingRoute,
   UnknownPageView,
 } from "./routes";
 import { parseSearchString, stringifySearchObject, validateSearch } from "./url-state";
@@ -42,6 +43,12 @@ const dataRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/data",
   component: DataRoute,
+});
+
+const trendingRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/trending",
+  component: TrendingRoute,
 });
 
 const loginRoute = createRoute({
@@ -79,6 +86,7 @@ const routeTree = rootRoute.addChildren([
   chatRoute,
   mapRoute,
   dataRoute,
+  trendingRoute,
   loginRoute,
   signupRoute,
   confirmEmailRoute,

@@ -111,10 +111,9 @@ export function useLoginMutation() {
 
   return useMutation({
     mutationFn: login,
-    onSuccess: async (session) => {
+    onSuccess: (session) => {
       queryClient.setQueryData(accountQueryKeys.session, session);
-      await syncLocalFavorites();
-      await queryClient.invalidateQueries({ queryKey: accountQueryKeys.favorites });
+      void queryClient.invalidateQueries({ queryKey: accountQueryKeys.favorites });
     },
   });
 }

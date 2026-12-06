@@ -50,6 +50,11 @@ src/
 │   ├── chat-view/            # vue Chat
 │   ├── map-view/             # vue Carte (couches, commandes de carte, fiches)
 │   ├── data-view/            # vue Données (tableau de classement)
+│   ├── accounts/             # session, connexion, inscription, confirmation, menu de compte, administration
+│   ├── favorites/            # favoris locaux (localStorage) puis fusionnés après connexion
+│   ├── reviews/              # lecture, publication et suppression des avis par quartier (Carte + Données)
+│   ├── trending-view/        # vue Tendances (/trending), classement des quartiers selon les avis
+│   ├── administration/       # liste des comptes (réservée au rôle admin)
 │   ├── neighborhood-detail/
 │   ├── compare/
 │   ├── selection/            # quartiers enregistrés (localStorage)
@@ -85,6 +90,9 @@ Source de vérité : `../backend/openapi/openapi.v1.json`. Ne jamais deviner un 
 | `POST /api/v1/auth/register`, `/confirm-email`, `/login`, `/logout`   | comptes facultatifs ; cookie de session `ne.session`                                                                                                                                                                                                                                                                                                 |
 | `GET /api/v1/me`, `/me/favorites`                                     | profil connecté et favoris privés                                                                                                                                                                                                                                                                                                                    |
 | `GET /api/v1/admin/users`, `DELETE /api/v1/admin/users/{id}`          | administration des comptes (rôle `admin`)                                                                                                                                                                                                                                                                                                            |
+| `GET /api/v1/neighborhoods/{id}/reviews`, `PUT`, `DELETE`             | avis publics d'un quartier, publication (connecté), suppression (auteur/admin)                                                                                                                                                                                                                                                                       |
+| `GET /api/v1/trending`                                                | quartiers classés selon leurs avis (`reviews-v1`)                                                                                                                                                                                                                                                                                                    |
+| `DELETE /api/v1/admin/reviews/{id}`                                   | modération des avis (rôle `admin`)                                                                                                                                                                                                                                                                                                                   |
 
 Erreurs : `application/problem+json` avec un `code` stable pour les endpoints de lecture ; les endpoints de comptes renvoient `application/json` sous la forme `{ code, errors }`. États à gérer explicitement : `ai_disabled`, `ai_unavailable`, `ai_busy` (503), `isochrone_quota_exceeded` (503), `invalid_text` (422), `job_already_running` (409), `job_not_found` (404), `validation_failed` (400), `invalid_credentials` (401), `email_not_confirmed` (403), `account_locked` (423), `rate_limited` (429). Échecs d'une tâche d'IA : `GET /ai/jobs/{jobId}` répond `200` avec `status: "failed"` et `error.code` parmi `ai_timeout`, `ai_unavailable`, `not_a_neighborhood_request`, `internal`.
 

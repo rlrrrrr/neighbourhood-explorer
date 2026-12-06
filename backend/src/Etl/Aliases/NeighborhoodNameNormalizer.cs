@@ -1,6 +1,6 @@
-namespace NeighbourhoodExplorer.Etl.Ibb;
+namespace NeighbourhoodExplorer.Etl.Aliases;
 
-public static class IbbNameNormalizer
+public static class NeighborhoodNameNormalizer
 {
     private static readonly IReadOnlyDictionary<string, string> DistrictAliases =
         new Dictionary<string, string>(StringComparer.Ordinal)

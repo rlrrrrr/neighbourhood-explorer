@@ -175,26 +175,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/match": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Classement expliqué à partir de critères internes
-         * @description Endpoint de calcul interne : il reçoit des critères déjà décodés (préférences, référence, ajustements) et renvoie un classement avec contributions. Le client ne l'appelle pas ; le chat passe par ce même moteur.
-         */
-        post: operations["matchNeighborhoods"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/v1/cities": {
         parameters: {
             query?: never;
@@ -314,6 +294,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/match": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Classement expliqué à partir de critères internes
+         * @description Endpoint de calcul interne : il reçoit des critères déjà décodés (préférences, référence, ajustements) et renvoie un classement avec contributions. Le client ne l'appelle pas ; le chat passe par ce même moteur.
+         */
+        post: operations["matchNeighborhoods"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/chat/turn": {
         parameters: {
             query?: never;
@@ -347,6 +347,75 @@ export interface paths {
         post?: never;
         /** Cancel a chat turn and forget it */
         delete: operations["cancelAiJob"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/reviews/{reviewId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Supprimer un avis (admin) */
+        delete: operations["adminDeleteReview"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/neighborhoods/{id}/reviews": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Avis d'un quartier */
+        get: operations["listNeighborhoodReviews"];
+        /** Publier ou modifier son avis sur un quartier */
+        put: operations["upsertNeighborhoodReview"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/neighborhoods/{id}/reviews/{reviewId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Supprimer un avis sur un quartier */
+        delete: operations["deleteNeighborhoodReview"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/trending": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Quartiers tendances selon les avis */
+        get: operations["getTrendingNeighborhoods"];
+        put?: never;
+        post?: never;
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -586,6 +655,15 @@ export interface components {
         AdminUsersResponse: {
             items: components["schemas"]["AdminUserResponse"][];
         };
+        ProblemDetails: {
+            type?: string;
+            title?: string;
+            status?: number;
+            detail?: string;
+            instance?: string;
+            /** @description Code stable : metrics_required, unknown_metric, city_not_found, neighborhood_not_found, database_unavailable, internal_error, invalid_request, preferences_required, too_many_preferences, invalid_preference, duplicate_metric, invalid_weight, invalid_target, no_scorable_preference, invalid_limit, invalid_city, invalid_text, invalid_reference, invalid_adjustment, duplicate_adjustment, too_many_adjustments, reference_not_found, no_scorable_reference, ai_disabled, ai_unavailable, ai_busy, invalid_session, invalid_map_context, invalid_suggestion, invalid_request_id, job_already_running, job_not_found */
+            code?: string;
+        };
         ChatTurnRequest: {
             /**
              * Format: uuid
@@ -753,14 +831,45 @@ export interface components {
             contribution: number;
             normalized: number;
         };
-        ProblemDetails: {
-            type?: string;
-            title?: string;
-            status?: number;
-            detail?: string;
-            instance?: string;
-            /** @description Code stable : metrics_required, unknown_metric, city_not_found, neighborhood_not_found, database_unavailable, internal_error, invalid_request, preferences_required, too_many_preferences, invalid_preference, duplicate_metric, invalid_weight, invalid_target, no_scorable_preference, invalid_limit, invalid_city, invalid_text, invalid_reference, invalid_adjustment, duplicate_adjustment, too_many_adjustments, reference_not_found, no_scorable_reference, ai_disabled, ai_unavailable, ai_busy, invalid_session, invalid_map_context, invalid_suggestion, invalid_request_id, job_already_running, job_not_found */
-            code?: string;
+        ReviewResponse: {
+            /** Format: int64 */
+            id: number;
+            targetId: string;
+            authorDisplayName: string;
+            rating: number;
+            tags: string[];
+            body: string;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+            isMine: boolean;
+        };
+        NeighborhoodReviewsResponse: {
+            targetId: string;
+            totalCount: number;
+            averageRating: number | null;
+            reviews: components["schemas"]["ReviewResponse"][];
+        };
+        UpsertReviewRequest: {
+            rating: number;
+            tags?: string[] | null;
+            body: string;
+        };
+        TrendingNeighborhoodResponse: {
+            /** Format: int64 */
+            neighborhoodId: number;
+            name: string;
+            districtName: string;
+            reviewCount: number;
+            averageRating: number;
+            score: number;
+            /** Format: date-time */
+            latestReviewAt: string;
+        };
+        TrendingResponse: {
+            items: components["schemas"]["TrendingNeighborhoodResponse"][];
+            methodVersion: string;
         };
     };
     responses: never;
@@ -1253,57 +1362,6 @@ export interface operations {
             };
         };
     };
-    matchNeighborhoods: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["MatchRequest"];
-            };
-        };
-        responses: {
-            /** @description Classement calculé */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["MatchResponse"];
-                };
-            };
-            /** @description Requête invalide (invalid_request, preferences_required, too_many_preferences, invalid_preference, duplicate_metric, invalid_weight, invalid_target, no_scorable_preference, invalid_limit, invalid_city, unknown_metric, invalid_reference, invalid_adjustment, duplicate_adjustment, too_many_adjustments, no_scorable_reference) */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["ProblemDetails"];
-                };
-            };
-            /** @description Ville ou quartier de référence introuvable (city_not_found, reference_not_found) */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["ProblemDetails"];
-                };
-            };
-            /** @description Base de données indisponible (database_unavailable) */
-            503: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["ProblemDetails"];
-                };
-            };
-        };
-    };
     getCities: {
         parameters: {
             query?: never;
@@ -1582,6 +1640,57 @@ export interface operations {
             };
         };
     };
+    matchNeighborhoods: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MatchRequest"];
+            };
+        };
+        responses: {
+            /** @description Classement calculé */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MatchResponse"];
+                };
+            };
+            /** @description Requête invalide (invalid_request, preferences_required, too_many_preferences, invalid_preference, duplicate_metric, invalid_weight, invalid_target, no_scorable_preference, invalid_limit, invalid_city, unknown_metric, invalid_reference, invalid_adjustment, duplicate_adjustment, too_many_adjustments, no_scorable_reference) */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Ville ou quartier de référence introuvable (city_not_found, reference_not_found) */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Base de données indisponible (database_unavailable) */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
     startChatTurn: {
         parameters: {
             query?: never;
@@ -1709,6 +1818,216 @@ export interface operations {
                 };
                 content: {
                     "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    adminDeleteReview: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Token returned by GET /api/v1/auth/csrf, required for every authenticated write */
+                "X-CSRF-TOKEN": components["parameters"]["CsrfToken"];
+            };
+            path: {
+                reviewId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Review deleted */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not signed in */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Signed in without the admin role */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Review not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    listNeighborhoodReviews: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Visible reviews for the neighborhood */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NeighborhoodReviewsResponse"];
+                };
+            };
+            /** @description Neighborhood not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    upsertNeighborhoodReview: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Token returned by GET /api/v1/auth/csrf, required for every authenticated write */
+                "X-CSRF-TOKEN": components["parameters"]["CsrfToken"];
+            };
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpsertReviewRequest"];
+            };
+        };
+        responses: {
+            /** @description Saved review */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReviewResponse"];
+                };
+            };
+            /** @description Validation failed */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Not signed in */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Neighborhood not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    deleteNeighborhoodReview: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Token returned by GET /api/v1/auth/csrf, required for every authenticated write */
+                "X-CSRF-TOKEN": components["parameters"]["CsrfToken"];
+            };
+            path: {
+                id: number;
+                reviewId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Review deleted */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not signed in */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Not the author or an admin */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Review not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    getTrendingNeighborhoods: {
+        parameters: {
+            query?: {
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Ranked neighborhoods based on reviews */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TrendingResponse"];
                 };
             };
         };

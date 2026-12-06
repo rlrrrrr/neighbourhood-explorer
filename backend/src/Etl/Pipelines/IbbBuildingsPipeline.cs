@@ -1,3 +1,5 @@
+using NeighbourhoodExplorer.Etl.Aliases;
+
 using NeighbourhoodExplorer.Etl.Data;
 using NeighbourhoodExplorer.Etl.Ibb;
 using NeighbourhoodExplorer.Etl.Infrastructure;
@@ -138,8 +140,8 @@ public sealed class IbbBuildingsPipeline(
             var neighborhood = reader.GetString(2);
             neighborhoods.Add(new OsmNeighborhood(
                 reader.GetInt64(0),
-                IbbNameNormalizer.NormalizeDistrict(district),
-                IbbNameNormalizer.NormalizeNeighborhood(neighborhood),
+                NeighborhoodNameNormalizer.NormalizeDistrict(district),
+                NeighborhoodNameNormalizer.NormalizeNeighborhood(neighborhood),
                 neighborhood));
         }
 

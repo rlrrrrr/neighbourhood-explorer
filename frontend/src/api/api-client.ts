@@ -89,7 +89,7 @@ async function readPayload(response: Response): Promise<unknown> {
   }
 }
 
-async function apiRequest({
+export async function apiRequest({
   path,
   method = "GET",
   body,
