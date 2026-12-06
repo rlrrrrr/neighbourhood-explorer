@@ -8,6 +8,7 @@ import {
   clarificationMessage,
   conceptLabel,
   metricNameFor,
+  metricSubjectFor,
   unsupportedAspectLabel,
   type DirectionTarget,
 } from "./chat-copy";
@@ -21,6 +22,7 @@ export interface ChatScreenProps {
   lastMessage: string;
   locale: string;
   metricNames: ReadonlyMap<string, string>;
+  metricSubjects: ReadonlyMap<string, string>;
   onSend: (message: string) => void;
   onCancel: () => void;
   onRetry: () => void;
@@ -169,11 +171,13 @@ function Clarifications({
   coverage,
   original,
   metricNames,
+  metricSubjects,
   onSend,
 }: {
   coverage: ChatCoverage;
   original: string;
   metricNames: ReadonlyMap<string, string>;
+  metricSubjects: ReadonlyMap<string, string>;
   onSend: (message: string) => void;
 }) {
   if (coverage.uncertain.length === 0) {
@@ -189,7 +193,7 @@ function Clarifications({
       </h2>
       <ul className="mt-4 flex flex-col gap-4">
         {coverage.uncertain.map((clarification) => {
-          const name = metricNameFor(clarification.metricKey, metricNames);
+          const name = metricSubjectFor(clarification.metricKey, metricSubjects, metricNames);
 
           return (
             <li key={clarification.metricKey}>
@@ -199,31 +203,33 @@ function Clarifications({
                 </fbt>
               </p>
               <ul className="mt-2 flex flex-wrap gap-2">
-                {(
-                  [
-                    ["high", "Plus"],
-                    ["low", "Moins"],
-                    ["any", "Peu importe"],
-                  ] as const satisfies ReadonlyArray<readonly [DirectionTarget, string]>
-                ).map(([target, label]) => (
-                  <li key={target}>
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      onClick={() =>
-                        onSend(
-                          clarificationMessage({
-                            original,
-                            metricName: name,
-                            target,
-                          }),
-                        )
-                      }
-                    >
-                      {label}
-                    </Button>
-                  </li>
-                ))}
+                {(["high", "low", "any"] as const satisfies ReadonlyArray<DirectionTarget>).map(
+                  (target) => (
+                    <li key={target}>
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        onClick={() =>
+                          onSend(
+                            clarificationMessage({
+                              original,
+                              metricName: name,
+                              target,
+                            }),
+                          )
+                        }
+                      >
+                        {target === "high" ? (
+                          <fbt desc="Answer meaning more of a criterion">Plus</fbt>
+                        ) : target === "low" ? (
+                          <fbt desc="Answer meaning less of a criterion">Moins</fbt>
+                        ) : (
+                          <fbt desc="Answer meaning no preference on a criterion">Peu importe</fbt>
+                        )}
+                      </Button>
+                    </li>
+                  ),
+                )}
               </ul>
             </li>
           );
@@ -317,6 +323,7 @@ function ChatResult({
   lastMessage,
   locale,
   metricNames,
+  metricSubjects,
   onSend,
   onShowOnMap,
   onOpenMap,
@@ -325,6 +332,7 @@ function ChatResult({
   lastMessage: string;
   locale: string;
   metricNames: ReadonlyMap<string, string>;
+  metricSubjects: ReadonlyMap<string, string>;
   onSend: (message: string) => void;
   onShowOnMap: (neighborhoodId: number) => void;
   onOpenMap: () => void;
@@ -388,6 +396,7 @@ function ChatResult({
         coverage={result.coverage}
         original={lastMessage}
         metricNames={metricNames}
+        metricSubjects={metricSubjects}
         onSend={onSend}
       />
 
@@ -420,6 +429,7 @@ export function ChatScreen({
   lastMessage,
   locale,
   metricNames,
+  metricSubjects,
   onSend,
   onCancel,
   onRetry,
@@ -497,6 +507,7 @@ export function ChatScreen({
           lastMessage={lastMessage}
           locale={locale}
           metricNames={metricNames}
+          metricSubjects={metricSubjects}
           onSend={onSend}
           onShowOnMap={onShowOnMap}
           onOpenMap={onOpenMap}

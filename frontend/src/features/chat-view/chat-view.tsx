@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { useLocaleContext } from "fbtee";
-import { localizedMetricName } from "../metrics/metric-presentation";
+import { localizedMetricName, localizedMetricSubject } from "../metrics/metric-presentation";
 import { useCity } from "../metrics/use-city";
 import { useMetricDefinitions } from "../metrics/use-metric-definitions";
 import { ChatScreen } from "./chat-screen";
@@ -31,6 +31,14 @@ export function ChatView({ onShowOnMap, onOpenMap }: ChatViewProps) {
       : [],
   );
 
+  const metricSubjects = new Map(
+    definitions.status === "ready"
+      ? definitions.definitions.map(
+          (definition) => [definition.key, localizedMetricSubject(definition, locale)] as const,
+        )
+      : [],
+  );
+
   return (
     <ChatScreen
       state={state}
@@ -38,6 +46,7 @@ export function ChatView({ onShowOnMap, onOpenMap }: ChatViewProps) {
       lastMessage={lastMessage}
       locale={locale}
       metricNames={metricNames}
+      metricSubjects={metricSubjects}
       onSend={(message) => {
         submit({ text: message });
       }}

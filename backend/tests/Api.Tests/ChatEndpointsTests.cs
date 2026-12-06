@@ -171,6 +171,26 @@ public sealed class ChatEndpointsTests(MetricsApiFixture fixture) : IClassFixtur
     }
 
     [Fact]
+    public async Task Repeats_a_finished_turn_with_200_instead_of_starting_a_second_job()
+    {
+        using var factory = CreateAiFactory();
+        using var client = factory.CreateClient();
+        var request = Request("Je cherche un quartier calme") with
+        {
+            ClientRequestId = $"turn-{Guid.NewGuid():N}",
+        };
+
+        await RunTurnAsync(client, request);
+
+        using var repeated = await client.PostAsJsonAsync("/api/v1/chat/turn", request);
+        Assert.Equal(HttpStatusCode.OK, repeated.StatusCode);
+        var job = await repeated.Content.ReadFromJsonAsync<AiJobResponse>();
+        Assert.NotNull(job);
+        Assert.Equal("done", job.Status);
+        Assert.NotNull(job.Result);
+    }
+
+    [Fact]
     public async Task Returns_not_found_for_an_unknown_job()
     {
         using var client = fixture.Factory.CreateClient();
@@ -207,8 +227,8 @@ public sealed class ChatEndpointsTests(MetricsApiFixture fixture) : IClassFixtur
         Assert.NotNull(accepted);
         Assert.Contains(accepted.Status, new[] { "queued", "running" });
 
-        var deadline = DateTime.UtcNow.AddSeconds(20);
-        while (DateTime.UtcNow < deadline)
+        using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(20));
+        while (!timeout.IsCancellationRequested)
         {
             using var jobResponse = await client.GetAsync($"/api/v1/ai/jobs/{accepted.JobId}");
             Assert.Equal(HttpStatusCode.OK, jobResponse.StatusCode);
@@ -227,7 +247,14 @@ public sealed class ChatEndpointsTests(MetricsApiFixture fixture) : IClassFixtur
                 return job.Result;
             }
 
-            await Task.Delay(25);
+            try
+            {
+                await Task.Delay(25, timeout.Token);
+            }
+            catch (OperationCanceledException)
+            {
+                break;
+            }
         }
 
         throw new TimeoutException($"Le job {accepted.JobId} n'a pas terminé à temps.");

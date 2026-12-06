@@ -120,12 +120,15 @@ describe("chat API schema", () => {
     expect(chatTurnResultSchema.safeParse(invalid).success).toBe(false);
   });
 
-  it("rejects an action type that the contract does not define", () => {
+  it("ignores an action type that the contract does not define", () => {
     const invalid = {
       ...result,
       actions: [{ type: "notice", code: "unsupported_price", options: [], metricKeys: [] }],
     };
 
-    expect(chatTurnResultSchema.safeParse(invalid).success).toBe(false);
+    const parsed = chatTurnResultSchema.safeParse(invalid);
+
+    expect(parsed.success).toBe(true);
+    expect(parsed.data?.actions).toEqual([]);
   });
 });

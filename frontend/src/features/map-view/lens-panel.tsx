@@ -291,7 +291,7 @@ export function LensPanel({
               {criteria.weights.length === 0 ? (
                 <p className="mt-2 rounded-xl bg-surface px-3 py-2 text-xs text-text-secondary">
                   <fbt desc="Empty state of the active criteria group in the lens panel">
-                    Aucun critère actif : ajoute-les depuis le chat.
+                    Aucun critère actif : décris un quartier dans le chat.
                   </fbt>
                 </p>
               ) : (

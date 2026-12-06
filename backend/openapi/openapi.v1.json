@@ -432,6 +432,55 @@
         }
       }
     },
+    "/api/v1/match": {
+      "post": {
+        "operationId": "matchNeighborhoods",
+        "summary": "Classement expliqué à partir de critères internes",
+        "description": "Endpoint de calcul interne : il reçoit des critères déjà décodés (préférences, référence, ajustements) et renvoie un classement avec contributions. Le client ne l'appelle pas ; le chat passe par ce même moteur.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/MatchRequest" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Classement calculé",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/MatchResponse" }
+              }
+            }
+          },
+          "400": {
+            "description": "Requête invalide (invalid_request, preferences_required, too_many_preferences, invalid_preference, duplicate_metric, invalid_weight, invalid_target, no_scorable_preference, invalid_limit, invalid_city, unknown_metric, invalid_reference, invalid_adjustment, duplicate_adjustment, too_many_adjustments, no_scorable_reference)",
+            "content": {
+              "application/problem+json": {
+                "schema": { "$ref": "#/components/schemas/ProblemDetails" }
+              }
+            }
+          },
+          "404": {
+            "description": "Ville ou quartier de référence introuvable (city_not_found, reference_not_found)",
+            "content": {
+              "application/problem+json": {
+                "schema": { "$ref": "#/components/schemas/ProblemDetails" }
+              }
+            }
+          },
+          "503": {
+            "description": "Base de données indisponible (database_unavailable)",
+            "content": {
+              "application/problem+json": {
+                "schema": { "$ref": "#/components/schemas/ProblemDetails" }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/cities": {
       "get": {
         "operationId": "getCities",
@@ -761,6 +810,14 @@
           }
         },
         "responses": {
+          "200": {
+            "description": "The same clientRequestId already finished; the terminal job is returned instead of starting a new one",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/AiJobResponse" }
+              }
+            }
+          },
           "202": {
             "description": "Turn accepted; the job is queued or already running",
             "headers": {
@@ -1765,6 +1822,113 @@
               "neighborhood"
             ]
           }
+        }
+      },
+      "MatchRequest": {
+        "type": "object",
+        "required": ["cityId"],
+        "properties": {
+          "cityId": {
+            "type": "integer",
+            "description": "Code de plaque de la province (1 à 81)"
+          },
+          "preferences": {
+            "type": ["array", "null"],
+            "items": { "$ref": "#/components/schemas/MatchPreferenceRequest" }
+          },
+          "limit": {
+            "type": ["integer", "null"],
+            "minimum": 1,
+            "maximum": 100
+          },
+          "reference": {
+            "anyOf": [
+              { "$ref": "#/components/schemas/MatchReferenceRequest" },
+              { "type": "null" }
+            ]
+          }
+        }
+      },
+      "MatchPreferenceRequest": {
+        "type": "object",
+        "properties": {
+          "metricKey": { "type": ["string", "null"] },
+          "weight": { "type": "number", "minimum": 0, "maximum": 1 },
+          "target": {
+            "type": ["string", "null"],
+            "enum": ["high", "low", "any", null]
+          }
+        }
+      },
+      "MatchAdjustmentRequest": {
+        "type": "object",
+        "properties": {
+          "metricKey": { "type": ["string", "null"] },
+          "adjustment": {
+            "type": ["string", "null"],
+            "enum": ["same", "more", "less", null]
+          }
+        }
+      },
+      "MatchReferenceRequest": {
+        "type": "object",
+        "required": ["neighborhoodId"],
+        "properties": {
+          "neighborhoodId": { "type": "integer", "format": "int64" },
+          "adjustments": {
+            "type": ["array", "null"],
+            "items": { "$ref": "#/components/schemas/MatchAdjustmentRequest" }
+          }
+        }
+      },
+      "MatchResponse": {
+        "type": "object",
+        "required": ["results", "methodVersion"],
+        "properties": {
+          "results": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/MatchResult" }
+          },
+          "methodVersion": { "type": "string", "example": "match-v1" }
+        }
+      },
+      "MatchResult": {
+        "type": "object",
+        "required": [
+          "neighborhoodId",
+          "score",
+          "coverage",
+          "isPartial",
+          "contributions",
+          "strengths",
+          "weaknesses"
+        ],
+        "properties": {
+          "neighborhoodId": { "type": "integer", "format": "int64" },
+          "score": { "type": "number" },
+          "coverage": { "type": "number" },
+          "isPartial": { "type": "boolean" },
+          "contributions": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/MatchContribution" }
+          },
+          "strengths": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "weaknesses": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      },
+      "MatchContribution": {
+        "type": "object",
+        "required": ["metricKey", "contribution", "normalized"],
+        "properties": {
+          "metricKey": { "type": "string" },
+          "contribution": { "type": "number" },
+          "normalized": { "type": "number" }
         }
       },
       "ProblemDetails": {

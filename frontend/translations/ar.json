@@ -529,17 +529,6 @@
       ],
       "types": []
     },
-    "09+5gagG95MCqtLZS5L73w==": {
-      "description": "Empty state of the active criteria group in the lens panel",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "لا توجد معايير مفعّلة: أضِفها من الدردشة.",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
     "nB/gx19Kq82h1i7hlBpvIw==": {
       "description": "Title of the active criteria group above the raw values table",
       "tokens": [],
@@ -2845,6 +2834,50 @@
       "translations": [
         {
           "translation": "نتيجة جديدة متاحة",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "efIYgDlxZ1l9J6MmS9FGiA==": {
+      "description": "Empty state of the active criteria group in the lens panel",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "لا يوجد معيار نشط: صف حيًا في الدردشة.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "ZhaGx3qr36cj51EAttH2Mg==": {
+      "description": "Answer meaning more of a criterion",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "المزيد",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "3LArLbXvNzfZkHRZN2WTSw==": {
+      "description": "Answer meaning less of a criterion",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "أقل",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "AY4x7SWRlY/8zxEh8Jsc1w==": {
+      "description": "Answer meaning no preference on a criterion",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "لا يهم",
           "variations": {}
         }
       ],

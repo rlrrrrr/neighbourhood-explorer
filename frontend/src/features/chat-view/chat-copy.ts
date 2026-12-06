@@ -94,6 +94,14 @@ export function metricNameFor(metricKey: string, metricNames: ReadonlyMap<string
   return metricNames.get(metricKey) ?? metricKey;
 }
 
+export function metricSubjectFor(
+  metricKey: string,
+  metricSubjects: ReadonlyMap<string, string>,
+  metricNames: ReadonlyMap<string, string>,
+): string {
+  return metricSubjects.get(metricKey) ?? metricNameFor(metricKey, metricNames);
+}
+
 export function directionWord(target: DirectionTarget): TranslatedString {
   switch (target) {
     case "high":

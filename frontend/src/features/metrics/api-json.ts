@@ -13,26 +13,44 @@ export class ApiRequestError extends Error {
   }
 }
 
-export async function getApiJson<Output>({
+export async function fetchApi({
   path,
-  schema,
   signal,
+  method = "GET",
+  body,
+  accept = "application/json, application/geo+json",
 }: {
   path: string;
-  schema: z.ZodType<Output>;
   signal: AbortSignal;
-}): Promise<Output> {
-  const response = await fetch(`${API_BASE_URL}${path}`, {
-    signal,
-    headers: { Accept: "application/json, application/geo+json" },
-  });
+  method?: string;
+  body?: unknown;
+  accept?: string;
+}): Promise<Response> {
+  const headers: { Accept: string; "Content-Type"?: string } = { Accept: accept };
 
+  if (body !== undefined) {
+    headers["Content-Type"] = "application/json";
+  }
+
+  return fetch(`${API_BASE_URL}${path}`, {
+    method,
+    signal,
+    headers,
+    body: body === undefined ? undefined : JSON.stringify(body),
+  });
+}
+
+export async function parseApiJson<Output>({
+  response,
+  schema,
+  path,
+}: {
+  response: Response;
+  schema: z.ZodType<Output>;
+  path: string;
+}): Promise<Output> {
   if (!response.ok) {
-    const problem = await readProblemDetails(response);
-    throw new ApiRequestError({
-      code: problem?.code ?? `http_${response.status}`,
-      message: problem?.detail ?? `L'API a répondu ${response.status}.`,
-    });
+    throw await apiErrorFrom(response);
   }
 
   const payload: unknown = await response.json();
@@ -48,7 +66,27 @@ export async function getApiJson<Output>({
   return parsed.data;
 }
 
-async function readProblemDetails(response: Response): Promise<ProblemDetails | null> {
+export async function ensureOk(response: Response): Promise<void> {
+  if (!response.ok) {
+    throw await apiErrorFrom(response);
+  }
+}
+
+export async function getApiJson<Output>({
+  path,
+  schema,
+  signal,
+}: {
+  path: string;
+  schema: z.ZodType<Output>;
+  signal: AbortSignal;
+}): Promise<Output> {
+  const response = await fetchApi({ path, signal });
+
+  return parseApiJson({ response, schema, path });
+}
+
+export async function readProblemDetails(response: Response): Promise<ProblemDetails | null> {
   try {
     const payload: unknown = await response.json();
     const parsed = problemDetailsSchema.safeParse(payload);
@@ -57,4 +95,13 @@ async function readProblemDetails(response: Response): Promise<ProblemDetails | 
   } catch {
     return null;
   }
+}
+
+export async function apiErrorFrom(response: Response): Promise<ApiRequestError> {
+  const problem = await readProblemDetails(response);
+
+  return new ApiRequestError({
+    code: problem?.code ?? `http_${response.status}`,
+    message: problem?.detail ?? `L'API a répondu ${response.status}.`,
+  });
 }

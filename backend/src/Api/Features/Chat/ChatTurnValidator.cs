@@ -1,16 +1,8 @@
 using NeighbourhoodExplorer.Api.Features.Geography;
 using NeighbourhoodExplorer.Api.Features.PreferenceParsing;
+using NeighbourhoodExplorer.Api.Http;
 
 namespace NeighbourhoodExplorer.Api.Features.Chat;
-
-public sealed record ChatTurnValidation(ChatTurnInput? Input, string? ErrorCode, string? ErrorDetail)
-{
-    public bool IsValid => Input is not null;
-
-    public static ChatTurnValidation Valid(ChatTurnInput input) => new(input, null, null);
-
-    public static ChatTurnValidation Invalid(string code, string detail) => new(null, code, detail);
-}
 
 public static class ChatTurnValidator
 {
@@ -20,16 +12,16 @@ public static class ChatTurnValidator
 
     private static readonly HashSet<string> SupportedLocales = ["fr", "en", "tr"];
 
-    public static ChatTurnValidation Validate(ChatTurnRequest? request)
+    public static ValidationResult<ChatTurnInput> Validate(ChatTurnRequest? request)
     {
         if (request is null)
         {
-            return ChatTurnValidation.Invalid("invalid_request", "La demande est vide.");
+            return ValidationResult<ChatTurnInput>.Invalid("invalid_request", "La demande est vide.");
         }
 
         if (!TryReadSessionId(request.SessionId, out var sessionId))
         {
-            return ChatTurnValidation.Invalid(
+            return ValidationResult<ChatTurnInput>.Invalid(
                 "invalid_session",
                 "sessionId doit être un UUID.");
         }
@@ -37,14 +29,14 @@ public static class ChatTurnValidator
         if (request.MapContext is not { } mapContext
             || mapContext.Additional is { Count: > 0 })
         {
-            return ChatTurnValidation.Invalid(
+            return ValidationResult<ChatTurnInput>.Invalid(
                 "invalid_map_context",
                 "mapContext accepte uniquement la clé cityId.");
         }
 
         if (mapContext.CityId is not { } cityId || !PlateCode.TryCreate(cityId, out _))
         {
-            return ChatTurnValidation.Invalid(
+            return ValidationResult<ChatTurnInput>.Invalid(
                 "invalid_city",
                 "Indique une province valide (code de plaque entre 1 et 81).");
         }
@@ -52,14 +44,14 @@ public static class ChatTurnValidator
         var text = request.Text?.Trim() ?? "";
         if (text.Length < 3)
         {
-            return ChatTurnValidation.Invalid(
+            return ValidationResult<ChatTurnInput>.Invalid(
                 "invalid_text",
                 "Décris le quartier recherché en quelques mots.");
         }
 
         if (text.Length > MaximumTextLength)
         {
-            return ChatTurnValidation.Invalid(
+            return ValidationResult<ChatTurnInput>.Invalid(
                 "invalid_text",
                 $"Le message dépasse {MaximumTextLength} caractères.");
         }
@@ -70,7 +62,7 @@ public static class ChatTurnValidator
 
         if (clientRequestId is { Length: > MaximumClientRequestIdLength })
         {
-            return ChatTurnValidation.Invalid(
+            return ValidationResult<ChatTurnInput>.Invalid(
                 "invalid_request_id",
                 $"clientRequestId dépasse {MaximumClientRequestIdLength} caractères.");
         }
@@ -81,14 +73,14 @@ public static class ChatTurnValidator
 
         if (!string.IsNullOrWhiteSpace(request.SuggestionKey) && suggestionKey is null)
         {
-            return ChatTurnValidation.Invalid(
+            return ValidationResult<ChatTurnInput>.Invalid(
                 "invalid_suggestion",
                 "La suggestion demandée n'existe pas.");
         }
 
         var locale = NormalizeLocale(request.Locale);
 
-        return ChatTurnValidation.Valid(
+        return ValidationResult<ChatTurnInput>.Valid(
             new ChatTurnInput(sessionId, text, locale, cityId, clientRequestId, suggestionKey));
     }
 

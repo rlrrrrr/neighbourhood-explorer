@@ -8,18 +8,28 @@ public sealed class AiAvailability(AiOptions options)
             ? "warming"
             : "ready";
 
-    public string Status => status;
+    public string Status => Volatile.Read(ref status);
+
+    public bool IsBlocked => Status is "unavailable" or "unauthorized";
 
     public void MarkReady()
     {
         if (options.Enabled)
         {
-            status = "ready";
+            Volatile.Write(ref status, "ready");
+        }
+    }
+
+    public void MarkUnauthorized()
+    {
+        if (options.Enabled)
+        {
+            Volatile.Write(ref status, "unauthorized");
         }
     }
 
     public void MarkUnavailable()
     {
-        status = options.Enabled ? "unavailable" : "disabled";
+        Volatile.Write(ref status, options.Enabled ? "unavailable" : "disabled");
     }
 }

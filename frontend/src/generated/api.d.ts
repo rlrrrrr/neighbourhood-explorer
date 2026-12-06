@@ -175,6 +175,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/match": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Classement expliqué à partir de critères internes
+         * @description Endpoint de calcul interne : il reçoit des critères déjà décodés (préférences, référence, ajustements) et renvoie un classement avec contributions. Le client ne l'appelle pas ; le chat passe par ce même moteur.
+         */
+        post: operations["matchNeighborhoods"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/cities": {
         parameters: {
             query?: never;
@@ -690,6 +710,49 @@ export interface components {
             /** @enum {string} */
             level: "district" | "neighborhood";
         };
+        MatchRequest: {
+            /** @description Code de plaque de la province (1 à 81) */
+            cityId: number;
+            preferences?: components["schemas"]["MatchPreferenceRequest"][] | null;
+            limit?: number | null;
+            reference?: components["schemas"]["MatchReferenceRequest"] | null;
+        };
+        MatchPreferenceRequest: {
+            metricKey?: string | null;
+            weight?: number;
+            /** @enum {string|null} */
+            target?: "high" | "low" | "any" | null;
+        };
+        MatchAdjustmentRequest: {
+            metricKey?: string | null;
+            /** @enum {string|null} */
+            adjustment?: "same" | "more" | "less" | null;
+        };
+        MatchReferenceRequest: {
+            /** Format: int64 */
+            neighborhoodId: number;
+            adjustments?: components["schemas"]["MatchAdjustmentRequest"][] | null;
+        };
+        MatchResponse: {
+            results: components["schemas"]["MatchResult"][];
+            /** @example match-v1 */
+            methodVersion: string;
+        };
+        MatchResult: {
+            /** Format: int64 */
+            neighborhoodId: number;
+            score: number;
+            coverage: number;
+            isPartial: boolean;
+            contributions: components["schemas"]["MatchContribution"][];
+            strengths: string[];
+            weaknesses: string[];
+        };
+        MatchContribution: {
+            metricKey: string;
+            contribution: number;
+            normalized: number;
+        };
         ProblemDetails: {
             type?: string;
             title?: string;
@@ -1190,6 +1253,57 @@ export interface operations {
             };
         };
     };
+    matchNeighborhoods: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MatchRequest"];
+            };
+        };
+        responses: {
+            /** @description Classement calculé */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MatchResponse"];
+                };
+            };
+            /** @description Requête invalide (invalid_request, preferences_required, too_many_preferences, invalid_preference, duplicate_metric, invalid_weight, invalid_target, no_scorable_preference, invalid_limit, invalid_city, unknown_metric, invalid_reference, invalid_adjustment, duplicate_adjustment, too_many_adjustments, no_scorable_reference) */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Ville ou quartier de référence introuvable (city_not_found, reference_not_found) */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Base de données indisponible (database_unavailable) */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
     getCities: {
         parameters: {
             query?: never;
@@ -1481,6 +1595,15 @@ export interface operations {
             };
         };
         responses: {
+            /** @description The same clientRequestId already finished; the terminal job is returned instead of starting a new one */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AiJobResponse"];
+                };
+            };
             /** @description Turn accepted; the job is queued or already running */
             202: {
                 headers: {

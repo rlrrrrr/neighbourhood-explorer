@@ -1,5 +1,7 @@
 using NeighbourhoodExplorer.Api.Features.Matching;
 
+using NeighbourhoodExplorer.Api.Http;
+
 namespace NeighbourhoodExplorer.Api.Tests;
 
 public class MatchRequestValidatorTests
@@ -14,7 +16,7 @@ public class MatchRequestValidatorTests
                 new MatchPreferenceRequest("cafes_density", 0.5, "any")));
 
         Assert.True(result.IsValid);
-        var criteria = Assert.IsType<MatchCriteria>(result.Criteria);
+        var criteria = Assert.IsType<MatchCriteria>(result.Value);
         Assert.Equal(20, criteria.Limit);
         Assert.Equal(MatchTarget.High, criteria.Preferences[0].Target);
         Assert.Equal(MatchTarget.Low, criteria.Preferences[1].Target);
@@ -28,7 +30,7 @@ public class MatchRequestValidatorTests
             Request(new MatchPreferenceRequest("noise", 1, "low")) with { Limit = 5 });
 
         Assert.True(result.IsValid);
-        Assert.Equal(5, result.Criteria!.Limit);
+        Assert.Equal(5, result.Value!.Limit);
     }
 
     [Fact]
@@ -123,7 +125,7 @@ public class MatchRequestValidatorTests
                     ])));
 
         Assert.True(result.IsValid);
-        var criteria = Assert.IsType<MatchCriteria>(result.Criteria);
+        var criteria = Assert.IsType<MatchCriteria>(result.Value);
         Assert.Empty(criteria.Preferences);
         var reference = Assert.IsType<MatchReferenceCriteria>(criteria.Reference);
         Assert.Equal(42, reference.NeighborhoodId);
@@ -187,10 +189,10 @@ public class MatchRequestValidatorTests
     private static MatchRequest Request(params MatchPreferenceRequest?[] preferences) =>
         new(CityId: 34, Preferences: preferences, Limit: null);
 
-    private static void AssertRejected(MatchValidationResult result, string expectedCode)
+    private static void AssertRejected(ValidationResult<MatchCriteria> result, string expectedCode)
     {
         Assert.False(result.IsValid);
-        Assert.Null(result.Criteria);
+        Assert.Null(result.Value);
         Assert.Equal(expectedCode, result.ErrorCode);
         Assert.False(string.IsNullOrWhiteSpace(result.ErrorDetail));
     }

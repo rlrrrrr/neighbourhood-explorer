@@ -42,6 +42,14 @@ public sealed class ClefLlamaServerJudgmentModel(HttpClient httpClient, AiOption
                 throw new JudgmentModelException("ai_busy", "Le modèle traite déjà une requête.");
             }
 
+            if (response.StatusCode is System.Net.HttpStatusCode.Unauthorized
+                or System.Net.HttpStatusCode.Forbidden)
+            {
+                throw new JudgmentModelException(
+                    "ai_unauthorized",
+                    "Le modèle a refusé les identifiants.");
+            }
+
             if (!response.IsSuccessStatusCode)
             {
                 throw new JudgmentModelException(

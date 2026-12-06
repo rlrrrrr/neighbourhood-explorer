@@ -15,11 +15,10 @@ import {
 
 const POLL_INTERVAL_MS = 2000;
 
-const JOB_DEADLINE_MS = 260_000;
+const JOB_POLL_TIMEOUT_MS = 260_000;
 
 const SESSION_STORAGE_KEY = "chat:session-id";
 const JOB_STORAGE_KEY = "chat:job-id";
-const MESSAGE_STORAGE_KEY = "chat:last-message";
 
 function delay(milliseconds: number): Promise<void> {
   return new Promise((resolve) => {
@@ -89,7 +88,7 @@ export function ChatTurnProvider({ children }: { children: ReactNode }) {
       : { status: "running", jobId: initialJobId, stage: null },
   );
 
-  const [lastMessage, setLastMessage] = useState(() => readStored(MESSAGE_STORAGE_KEY) ?? "");
+  const [lastMessage, setLastMessage] = useState("");
   const [hasUnseenResult, setHasUnseenResult] = useState(false);
   const jobIdRef = useRef<string | null>(initialJobId);
   const abortRef = useRef<AbortController | null>(null);
@@ -125,7 +124,7 @@ export function ChatTurnProvider({ children }: { children: ReactNode }) {
 
   const trackJob = useCallback(
     async (jobId: string, generation: number, signal: AbortSignal) => {
-      const deadline = Date.now() + JOB_DEADLINE_MS;
+      const deadline = Date.now() + JOB_POLL_TIMEOUT_MS;
 
       while (true) {
         if (Date.now() > deadline) {
@@ -200,19 +199,30 @@ export function ChatTurnProvider({ children }: { children: ReactNode }) {
 
       abortRef.current?.abort();
 
-      if (jobIdRef.current !== null) {
-        forgetJob(jobIdRef.current);
+      const previousJobId = jobIdRef.current;
+
+      if (previousJobId !== null) {
         jobIdRef.current = null;
       }
 
       const controller = new AbortController();
       abortRef.current = controller;
       setLastMessage(trimmed);
-      writeStored(MESSAGE_STORAGE_KEY, trimmed);
       setHasUnseenResult(false);
       setState({ status: "starting" });
 
       void (async () => {
+        if (previousJobId !== null) {
+          await cancelChatJob({
+            jobId: previousJobId,
+            signal: new AbortController().signal,
+          }).catch(() => {});
+        }
+
+        if (generation !== generationRef.current) {
+          return;
+        }
+
         try {
           const accepted = await startChatTurn({
             sessionId: sessionId(),

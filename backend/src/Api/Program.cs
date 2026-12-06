@@ -21,7 +21,12 @@ aiOptions.Validate();
 builder.Services.AddSingleton(aiOptions);
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddSingleton<AiAvailability>();
-builder.Services.AddHttpClient("clef", client => ClefLlamaServerJudgmentModel.ConfigureHttpClient(client, aiOptions));
+if (aiOptions.Enabled && aiOptions.UsesRemoteModel)
+{
+    builder.Services.AddHttpClient(
+        "clef",
+        client => ClefLlamaServerJudgmentModel.ConfigureHttpClient(client, aiOptions));
+}
 builder.Services.AddSingleton<IJudgmentModel>(services => !aiOptions.Enabled
     ? new DisabledJudgmentModel()
     : aiOptions.UsesRemoteModel
@@ -34,7 +39,10 @@ builder.Services.AddSingleton<SessionMemoryStore>();
 builder.Services.AddSingleton<AiJobStore>();
 builder.Services.AddSingleton<AiJobQueue>();
 builder.Services.AddHostedService<AiJobWorker>();
-builder.Services.AddHostedService<AiWarmupService>();
+if (aiOptions.Enabled && aiOptions.UsesRemoteModel)
+{
+    builder.Services.AddHostedService<AiWarmupService>();
+}
 
 var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>()
     ?? ["http://localhost:5173"];
@@ -158,20 +166,37 @@ app.UseResponseCompression();
 
 if (databaseConnectionString is not null)
 {
-    try
+    const int maximumAttempts = 3;
+    for (var attempt = 1; ; attempt++)
     {
-        using var migrationScope = app.Services.CreateScope();
-        await migrationScope.ServiceProvider
-            .GetRequiredService<AccountsDbContext>()
-            .Database.MigrateAsync();
+        try
+        {
+            using var migrationScope = app.Services.CreateScope();
+            await migrationScope.ServiceProvider
+                .GetRequiredService<AccountsDbContext>()
+                .Database.MigrateAsync();
 
-        await AdminRoleBootstrapper.ApplyAsync(app.Services, builder.Configuration);
-    }
-    catch (Exception exception) when (exception is TimeoutException or NpgsqlException { IsTransient: true })
-    {
-        app.Logger.LogError(
-            exception,
-            "Base de données injoignable au démarrage : migrations et rôles non appliqués.");
+            await AdminRoleBootstrapper.ApplyAsync(app.Services, builder.Configuration);
+            break;
+        }
+        catch (Exception exception) when (exception is TimeoutException or NpgsqlException { IsTransient: true })
+        {
+            if (attempt >= maximumAttempts)
+            {
+                app.Logger.LogError(
+                    exception,
+                    "Base de données injoignable au démarrage après {Attempts} tentatives : migrations et rôles non appliqués.",
+                    maximumAttempts);
+                break;
+            }
+
+            app.Logger.LogWarning(
+                exception,
+                "Base de données injoignable au démarrage (tentative {Attempt}/{Attempts}) : nouvelle tentative dans 2 s.",
+                attempt,
+                maximumAttempts);
+            await Task.Delay(TimeSpan.FromSeconds(2));
+        }
     }
 }
 

@@ -26,11 +26,11 @@ public sealed class ChatTurnValidatorTests
         var validation = ChatTurnValidator.Validate(Request("  Un quartier calme  "));
 
         Assert.True(validation.IsValid);
-        Assert.Equal(34, validation.Input!.CityId);
-        Assert.Equal("Un quartier calme", validation.Input.Text);
-        Assert.Equal("fr", validation.Input.Locale);
-        Assert.Equal(SessionId, validation.Input.SessionId);
-        Assert.Null(validation.Input.SuggestionKey);
+        Assert.Equal(34, validation.Value!.CityId);
+        Assert.Equal("Un quartier calme", validation.Value.Text);
+        Assert.Equal("fr", validation.Value.Locale);
+        Assert.Equal(SessionId, validation.Value.SessionId);
+        Assert.Null(validation.Value.SuggestionKey);
     }
 
     [Theory]
@@ -127,7 +127,7 @@ public sealed class ChatTurnValidatorTests
             Request("Un quartier calme", suggestionKey: suggestionKey));
 
         Assert.True(validation.IsValid);
-        Assert.Equal(expected, validation.Input!.SuggestionKey);
+        Assert.Equal(expected, validation.Value!.SuggestionKey);
     }
 
     [Fact]

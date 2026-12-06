@@ -1,3 +1,5 @@
+using NeighbourhoodExplorer.Api.Http;
+
 namespace NeighbourhoodExplorer.Api.Features.Matching;
 
 public static class MatchRequestValidator
@@ -8,11 +10,11 @@ public static class MatchRequestValidator
 
     public const int MaxPreferences = 20;
 
-    public static MatchValidationResult Validate(MatchRequest? request)
+    public static ValidationResult<MatchCriteria> Validate(MatchRequest? request)
     {
         if (request is null)
         {
-            return MatchValidationResult.Invalid(
+            return ValidationResult<MatchCriteria>.Invalid(
                 "invalid_request",
                 "Le corps de la requête est requis.");
         }
@@ -20,14 +22,14 @@ public static class MatchRequestValidator
         var preferences = request.Preferences ?? [];
         if (preferences.Count == 0 && request.Reference is null)
         {
-            return MatchValidationResult.Invalid(
+            return ValidationResult<MatchCriteria>.Invalid(
                 "preferences_required",
                 "Au moins une préférence ou un quartier de référence est requis.");
         }
 
         if (preferences.Count > MaxPreferences)
         {
-            return MatchValidationResult.Invalid(
+            return ValidationResult<MatchCriteria>.Invalid(
                 "too_many_preferences",
                 $"Au plus {MaxPreferences} préférences sont acceptées.");
         }
@@ -39,7 +41,7 @@ public static class MatchRequestValidator
         {
             if (preference is null)
             {
-                return MatchValidationResult.Invalid(
+                return ValidationResult<MatchCriteria>.Invalid(
                     "invalid_preference",
                     "Une préférence ne peut pas être nulle.");
             }
@@ -47,28 +49,28 @@ public static class MatchRequestValidator
             var metricKey = preference.MetricKey?.Trim();
             if (string.IsNullOrEmpty(metricKey))
             {
-                return MatchValidationResult.Invalid(
+                return ValidationResult<MatchCriteria>.Invalid(
                     "invalid_preference",
                     "Chaque préférence doit porter une clé de métrique.");
             }
 
             if (!metricKeys.Add(metricKey))
             {
-                return MatchValidationResult.Invalid(
+                return ValidationResult<MatchCriteria>.Invalid(
                     "duplicate_metric",
                     $"La métrique {metricKey} est présente plusieurs fois.");
             }
 
             if (!double.IsFinite(preference.Weight) || preference.Weight is < 0 or > 1)
             {
-                return MatchValidationResult.Invalid(
+                return ValidationResult<MatchCriteria>.Invalid(
                     "invalid_weight",
                     $"Le poids de {metricKey} doit être compris entre 0 et 1.");
             }
 
             if (!MatchTargetParser.TryParse(preference.Target, out var target))
             {
-                return MatchValidationResult.Invalid(
+                return ValidationResult<MatchCriteria>.Invalid(
                     "invalid_target",
                     $"La cible de {metricKey} doit valoir high, low ou any.");
             }
@@ -79,14 +81,14 @@ public static class MatchRequestValidator
         var reference = ValidateReference(request.Reference);
         if (reference.ErrorCode is not null)
         {
-            return MatchValidationResult.Invalid(reference.ErrorCode, reference.ErrorDetail!);
+            return ValidationResult<MatchCriteria>.Invalid(reference.ErrorCode, reference.ErrorDetail!);
         }
 
-        if (reference.Criteria is null
+        if (reference.Value is null
             && !parsedPreferences.Any(
                 preference => preference.Target != MatchTarget.Any && preference.Weight > 0))
         {
-            return MatchValidationResult.Invalid(
+            return ValidationResult<MatchCriteria>.Invalid(
                 "no_scorable_preference",
                 "Au moins une préférence doit avoir une cible high ou low et un poids positif.");
         }
@@ -94,24 +96,24 @@ public static class MatchRequestValidator
         var limit = request.Limit ?? DefaultLimit;
         if (limit is < 1 or > MaxLimit)
         {
-            return MatchValidationResult.Invalid(
+            return ValidationResult<MatchCriteria>.Invalid(
                 "invalid_limit",
                 $"La limite doit être comprise entre 1 et {MaxLimit}.");
         }
 
-        return MatchValidationResult.Valid(new MatchCriteria(parsedPreferences, limit, reference.Criteria));
+        return ValidationResult<MatchCriteria>.Valid(new MatchCriteria(parsedPreferences, limit, reference.Value));
     }
 
-    private static ReferenceValidationResult ValidateReference(MatchReferenceRequest? request)
+    private static ValidationResult<MatchReferenceCriteria> ValidateReference(MatchReferenceRequest? request)
     {
         if (request is null)
         {
-            return ReferenceValidationResult.Valid(null);
+            return ValidationResult<MatchReferenceCriteria>.Valid(null);
         }
 
         if (request.NeighborhoodId is not { } neighborhoodId || neighborhoodId <= 0)
         {
-            return ReferenceValidationResult.Invalid(
+            return ValidationResult<MatchReferenceCriteria>.Invalid(
                 "invalid_reference",
                 "Le quartier de référence doit porter un identifiant positif.");
         }
@@ -121,7 +123,7 @@ public static class MatchRequestValidator
         {
             if (adjustmentRequests.Count > MaxPreferences)
             {
-                return ReferenceValidationResult.Invalid(
+                return ValidationResult<MatchReferenceCriteria>.Invalid(
                     "too_many_adjustments",
                     $"Au plus {MaxPreferences} ajustements sont acceptés.");
             }
@@ -130,7 +132,7 @@ public static class MatchRequestValidator
             {
                 if (adjustmentRequest is null)
                 {
-                    return ReferenceValidationResult.Invalid(
+                    return ValidationResult<MatchReferenceCriteria>.Invalid(
                         "invalid_adjustment",
                         "Un ajustement ne peut pas être nul.");
                 }
@@ -138,40 +140,29 @@ public static class MatchRequestValidator
                 var metricKey = adjustmentRequest.MetricKey?.Trim();
                 if (string.IsNullOrEmpty(metricKey))
                 {
-                    return ReferenceValidationResult.Invalid(
+                    return ValidationResult<MatchReferenceCriteria>.Invalid(
                         "invalid_adjustment",
                         "Chaque ajustement doit porter une clé de métrique.");
                 }
 
                 if (!ReferenceAdjustmentParser.TryParse(adjustmentRequest.Adjustment, out var adjustment))
                 {
-                    return ReferenceValidationResult.Invalid(
+                    return ValidationResult<MatchReferenceCriteria>.Invalid(
                         "invalid_adjustment",
                         $"L'ajustement de {metricKey} doit valoir same, more ou less.");
                 }
 
                 if (!adjustments.TryAdd(metricKey, adjustment))
                 {
-                    return ReferenceValidationResult.Invalid(
+                    return ValidationResult<MatchReferenceCriteria>.Invalid(
                         "duplicate_adjustment",
                         $"La métrique {metricKey} est ajustée plusieurs fois.");
                 }
             }
         }
 
-        return ReferenceValidationResult.Valid(
+        return ValidationResult<MatchReferenceCriteria>.Valid(
             new MatchReferenceCriteria(neighborhoodId, adjustments));
     }
 
-    private sealed record ReferenceValidationResult(
-        MatchReferenceCriteria? Criteria,
-        string? ErrorCode,
-        string? ErrorDetail)
-    {
-        public static ReferenceValidationResult Valid(MatchReferenceCriteria? criteria) =>
-            new(criteria, null, null);
-
-        public static ReferenceValidationResult Invalid(string code, string detail) =>
-            new(null, code, detail);
-    }
 }

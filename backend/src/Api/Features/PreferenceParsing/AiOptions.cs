@@ -61,6 +61,29 @@ public sealed record AiOptions(
             throw new InvalidOperationException(
                 "AI_ENABLED=true avec AI_PROVIDER=clef-server exige AI_ENDPOINT (URL de base du serveur CLEF).");
         }
+
+        if (UsesRemoteModel && Username.Length > 0 && SendsCredentialsOverPlainHttp())
+        {
+            throw new InvalidOperationException(
+                "AI_USERNAME/AI_PASSWORD ne peuvent être envoyés que vers une URL https:// "
+                + "(exception : localhost en développement).");
+        }
+    }
+
+    private bool SendsCredentialsOverPlainHttp()
+    {
+        if (!Uri.TryCreate(Endpoint, UriKind.Absolute, out var endpoint))
+        {
+            return false;
+        }
+
+        if (endpoint.Scheme != Uri.UriSchemeHttp)
+        {
+            return false;
+        }
+
+        return !(endpoint.IsLoopback
+            || string.Equals(endpoint.Host, "localhost", StringComparison.OrdinalIgnoreCase));
     }
 
     private static int ReadPositiveInt(IConfiguration configuration, string key, int fallback) =>

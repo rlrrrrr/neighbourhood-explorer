@@ -1,5 +1,5 @@
 import * as z from "zod";
-import { ApiRequestError } from "../metrics/api-json";
+import { ApiRequestError, ensureOk, fetchApi, parseApiJson } from "../metrics/api-json";
 import { problemDetailsSchema } from "../metrics/metric-api-schema";
 import {
   aiJobResponseSchema,
@@ -10,21 +10,9 @@ import {
 } from "./chat-api-schema";
 import type { JudgmentLocale } from "./chat-locale";
 
-const API_BASE_URL = import.meta.env.VITE_API_URL ?? "";
-
 const conflictSchema = z.object({
   jobId: z.string().min(1),
 });
-
-async function problemFrom(response: Response) {
-  try {
-    const parsed = problemDetailsSchema.safeParse(await response.json());
-
-    return parsed.success ? parsed.data : null;
-  } catch {
-    return null;
-  }
-}
 
 export async function startChatTurn({
   sessionId,
@@ -49,15 +37,15 @@ export async function startChatTurn({
     clientRequestId,
   };
 
-  const response = await fetch(`${API_BASE_URL}/api/v1/chat/turn`, {
+  const response = await fetchApi({
+    path: "/api/v1/chat/turn",
     method: "POST",
+    body,
     signal,
-    headers: { Accept: "application/json", "Content-Type": "application/json" },
-    body: JSON.stringify(body),
   });
 
   if (response.status === 409) {
-    const payload = await response.json().catch(() => null);
+    const payload: unknown = await response.json().catch(() => null);
     const conflict = conflictSchema.safeParse(payload);
 
     if (conflict.success) {
@@ -74,27 +62,20 @@ export async function startChatTurn({
     });
   }
 
-  if (!response.ok) {
-    const problem = await problemFrom(response);
+  if (response.ok && response.status === 200) {
+    const payload: unknown = await response.json().catch(() => null);
+    const parsed = aiJobResponseSchema.safeParse(payload);
 
-    throw new ApiRequestError({
-      code: problem?.code ?? `http_${response.status}`,
-      message: problem?.detail ?? `L'API a répondu ${response.status}.`,
-    });
+    if (parsed.success) {
+      return { jobId: parsed.data.jobId, status: "running", queuePosition: 0 };
+    }
   }
 
-  const payload = await response.json().catch(() => null);
-
-  const parsed = chatTurnAcceptedSchema.safeParse(payload);
-
-  if (!parsed.success) {
-    throw new ApiRequestError({
-      code: "invalid_response",
-      message: "La réponse de /api/v1/chat/turn est invalide.",
-    });
-  }
-
-  return parsed.data;
+  return parseApiJson({
+    response,
+    schema: chatTurnAcceptedSchema,
+    path: "/api/v1/chat/turn",
+  });
 }
 
 export async function readChatJob({
@@ -104,32 +85,10 @@ export async function readChatJob({
   jobId: string;
   signal: AbortSignal;
 }): Promise<AiJobResponse> {
-  const response = await fetch(`${API_BASE_URL}/api/v1/ai/jobs/${encodeURIComponent(jobId)}`, {
-    signal,
-    headers: { Accept: "application/json" },
-  });
+  const path = `/api/v1/ai/jobs/${encodeURIComponent(jobId)}`;
+  const response = await fetchApi({ path, signal });
 
-  if (!response.ok) {
-    const problem = await problemFrom(response);
-
-    throw new ApiRequestError({
-      code: problem?.code ?? `http_${response.status}`,
-      message: problem?.detail ?? `L'API a répondu ${response.status}.`,
-    });
-  }
-
-  const payload = await response.json().catch(() => null);
-
-  const parsed = aiJobResponseSchema.safeParse(payload);
-
-  if (!parsed.success) {
-    throw new ApiRequestError({
-      code: "invalid_response",
-      message: `La réponse de /api/v1/ai/jobs/${jobId} est invalide.`,
-    });
-  }
-
-  return parsed.data;
+  return parseApiJson({ response, schema: aiJobResponseSchema, path });
 }
 
 export async function cancelChatJob({
@@ -139,18 +98,11 @@ export async function cancelChatJob({
   jobId: string;
   signal: AbortSignal;
 }): Promise<void> {
-  const response = await fetch(`${API_BASE_URL}/api/v1/ai/jobs/${encodeURIComponent(jobId)}`, {
+  const response = await fetchApi({
+    path: `/api/v1/ai/jobs/${encodeURIComponent(jobId)}`,
     method: "DELETE",
     signal,
-    headers: { Accept: "application/json" },
   });
 
-  if (!response.ok) {
-    const problem = await problemFrom(response);
-
-    throw new ApiRequestError({
-      code: problem?.code ?? `http_${response.status}`,
-      message: problem?.detail ?? `L'API a répondu ${response.status}.`,
-    });
-  }
+  await ensureOk(response);
 }

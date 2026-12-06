@@ -13,8 +13,6 @@ public sealed class ChatTurnPipeline(
     SessionMemoryStore sessions,
     ILogger<ChatTurnPipeline> logger)
 {
-    private static readonly ChatCoverage EmptyCoverage = new([], [], [], []);
-
     public async Task<ChatTurnOutcome> RunAsync(
         ChatTurnInput input,
         Action<ChatStage>? onStage,
@@ -36,17 +34,17 @@ public sealed class ChatTurnPipeline(
         var exact = NeighborhoodNameMatcher.ResolveExact(places, input.Text);
         if (exact.Kind == ReferenceResolutionKind.Neighborhood)
         {
-            return DirectPlaceOutcome(input.Locale, exact.Candidates[0]);
+            return ChatTurnOutcomes.DirectPlace(input.Locale, exact.Candidates[0]);
         }
 
         if (exact.Kind == ReferenceResolutionKind.District)
         {
-            return FitDistrictOutcome(input.Locale, exact.Candidates[0]);
+            return ChatTurnOutcomes.FitDistrict(input.Locale, exact.Candidates[0]);
         }
 
         if (exact.Kind == ReferenceResolutionKind.Ambiguous)
         {
-            return AskOutcome(input.Locale, "reference_ambiguous", exact.Candidates.Select(ToActionOption).ToList());
+            return ChatTurnOutcomes.Ask(input.Locale, "reference_ambiguous", exact.Candidates.Select(ChatTurnOutcomes.ToActionOption).ToList());
         }
 
         var previous = sessions.Previous(input.SessionId);
@@ -99,12 +97,12 @@ public sealed class ChatTurnPipeline(
         switch (referencePlace.Kind)
         {
             case ReferencePlaceKind.Ambiguous:
-                return AskOutcome(
+                return ChatTurnOutcomes.Ask(
                     input.Locale,
                     "reference_ambiguous",
-                    referencePlace.Candidates.Select(ToActionOption).ToList());
+                    referencePlace.Candidates.Select(ChatTurnOutcomes.ToActionOption).ToList());
             case ReferencePlaceKind.NotFound:
-                return AskOutcome(input.Locale, "reference_not_found", []);
+                return ChatTurnOutcomes.Ask(input.Locale, "reference_not_found", []);
         }
 
         onStage?.Invoke(ChatStage.Understanding);
@@ -124,7 +122,8 @@ public sealed class ChatTurnPipeline(
                 input.Locale,
                 gatedMetricKeys,
                 referencePlace.Kind == ReferencePlaceKind.None ? [] : metricKeys),
-            cancellationToken);
+            cancellationToken,
+            tolerateFailure: true);
 
         var read = PreferenceAnswerInterpreter.Interpret(
             new PreferenceInterpretationRequest(
@@ -174,10 +173,7 @@ public sealed class ChatTurnPipeline(
                 dataSource,
                 referenceDistrict.Id,
                 cancellationToken);
-            var profile = DistrictReferenceProfile.Compute(
-                districtValues.Select(neighborhood => neighborhood.NeighborhoodId).ToList(),
-                districtValues,
-                populations);
+            var profile = DistrictReferenceProfile.Compute(districtValues, populations);
 
             if (profile.Count > 0)
             {
@@ -194,12 +190,18 @@ public sealed class ChatTurnPipeline(
             }
 
             reference = new ChatReference(
-                referenceDistrict.Id,
+                null,
                 referenceDistrict.Name,
                 null,
                 "district",
                 "district_weighted_mean");
         }
+
+        preferences = preferences
+            .OrderByDescending(preference => preference.Weight)
+            .ThenBy(preference => preference.MetricKey, StringComparer.Ordinal)
+            .Take(PreferenceThresholds.MaxCriteria)
+            .ToList();
 
         onStage?.Invoke(ChatStage.Matching);
         var ranking = NeighborhoodScoreCalculator.ScoreNeighborhoods(
@@ -213,7 +215,7 @@ public sealed class ChatTurnPipeline(
                         : null));
 
         var matches = ranking.Results
-            .Select(result => ToMatch(result, places))
+            .Select(result => ChatTurnOutcomes.ToMatch(result, places))
             .OfType<ChatMatch>()
             .ToList();
 
@@ -225,7 +227,7 @@ public sealed class ChatTurnPipeline(
             read.ConflictingMetrics,
             read.MentionsUnsupportedPrice ? [new ChatNotCovered("price")] : []);
 
-        var actions = BuildActions(read, preferences, matches, intent);
+        var actions = ChatTurnOutcomes.BuildActions(read, preferences, matches, intent);
 
         var message = matches.Count > 0
             ? ChatMessageComposer.ForMatches(input.Locale, preferences, read.ApproximatedConcepts)
@@ -266,7 +268,7 @@ public sealed class ChatTurnPipeline(
                 reference,
                 coverage,
                 PreferenceThresholds.MethodVersion),
-            Understood(preferences));
+            ChatTurnOutcomes.Understood(preferences));
     }
 
     private async Task<ChatTurnOutcome> RunSuggestionAsync(
@@ -290,7 +292,7 @@ public sealed class ChatTurnPipeline(
                 PreferenceThresholds.MaxMatches));
 
         var matches = ranking.Results
-            .Select(result => ToMatch(result, places))
+            .Select(result => ChatTurnOutcomes.ToMatch(result, places))
             .OfType<ChatMatch>()
             .ToList();
 
@@ -314,7 +316,7 @@ public sealed class ChatTurnPipeline(
                 null,
                 coverage,
                 PreferenceThresholds.MethodVersion),
-            Understood(suggestion.Preferences));
+            ChatTurnOutcomes.Understood(suggestion.Preferences));
     }
 
     private async Task<(CityReference City, ChatPlaces Places)> ReadCityAsync(
@@ -365,7 +367,8 @@ public sealed class ChatTurnPipeline(
     private async Task<IReadOnlyDictionary<string, JudgmentAnswer>> JudgeAsync(
         JudgmentState state,
         IReadOnlyList<JudgmentQuestion> questions,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken,
+        bool tolerateFailure = false)
     {
         var answers = new Dictionary<string, JudgmentAnswer>(StringComparer.Ordinal);
 
@@ -388,6 +391,21 @@ public sealed class ChatTurnPipeline(
             }
             catch (JudgmentModelException exception)
             {
+                if (exception.Code == "ai_unauthorized")
+                {
+                    availability.MarkUnauthorized();
+                    throw new ChatPipelineException("ai_unavailable", exception.Message);
+                }
+
+                if (tolerateFailure)
+                {
+                    logger.LogWarning(
+                        "Judgment request failed after {AnswerCount} answers; continuing with the criteria already understood ({Code})",
+                        answers.Count,
+                        exception.Code);
+                    return answers;
+                }
+
                 if (exception.Code is "ai_unavailable" or "ai_timeout" or "ai_busy")
                 {
                     availability.MarkUnavailable();
@@ -433,174 +451,14 @@ public sealed class ChatTurnPipeline(
         {
             if (answers.TryGetValue($"adjustment__{metricKey}", out var answer)
                 && answer is ChoiceAnswer choice
-                && ReferenceAdjustmentParser.TryParse(choice.Choice, out var adjustment))
+                && choice.Probability >= PreferenceThresholds.ReferenceAdjustment
+                && ReferenceAdjustmentParser.TryParse(choice.Choice, out var adjustment)
+                && adjustment != ReferenceAdjustment.Same)
             {
                 adjustments[metricKey] = adjustment;
             }
         }
 
         return adjustments;
-    }
-
-    private static ChatMatch? ToMatch(
-        NeighborhoodScoreResult result,
-        ChatPlaces places)
-    {
-        var place = places.FindNeighborhood(result.NeighborhoodId);
-        if (place is null)
-        {
-            return null;
-        }
-
-        return new ChatMatch(
-            place.Id,
-            place.Name,
-            place.DistrictName ?? "",
-            (int)Math.Round(result.Score * 100, MidpointRounding.AwayFromZero),
-            result.IsPartial,
-            result.Strengths
-                .Select(metricKey => new ChatReason(metricKey, "positive"))
-                .ToList(),
-            result.Weaknesses
-                .Select(metricKey => new ChatReason(metricKey, "negative"))
-                .ToList());
-    }
-
-    private static IReadOnlyList<ChatAction> BuildActions(
-        PreferenceInterpretationResult read,
-        IReadOnlyList<MatchPreference> preferences,
-        IReadOnlyList<ChatMatch> matches,
-        string? intent)
-    {
-        var actions = new List<ChatAction>();
-
-        if (matches.Count > 0)
-        {
-            actions.Add(ChatAction.ShowMatches());
-        }
-
-        if (read.UncertainMetrics.Count > 0)
-        {
-            actions.Add(ChatAction.Ask("direction_uncertain", metricKeys: read.UncertainMetrics));
-        }
-
-        if (read.MentionsUnsupportedPrice)
-        {
-            actions.Add(ChatAction.Ask("unsupported_price"));
-        }
-
-        if (intent == "not_matching")
-        {
-            actions.Add(ChatAction.Ask("not_matching"));
-        }
-
-        if (preferences.Count == 0 || matches.Count == 0)
-        {
-            actions.Add(ChatAction.Ask("clarify"));
-        }
-
-        return actions;
-    }
-
-    private static IReadOnlyList<UnderstoodCriterion> Understood(
-        IReadOnlyList<MatchPreference> preferences) =>
-        preferences
-            .Where(preference => preference.Target != MatchTarget.Any)
-            .GroupBy(preference => preference.MetricKey, StringComparer.Ordinal)
-            .Select(group => new UnderstoodCriterion(
-                group.Key,
-                UnderstoodCriterion.WireTarget(group.First().Target)))
-            .OrderBy(criterion => criterion.MetricKey, StringComparer.Ordinal)
-            .ToList();
-
-    private static ChatTurnOutcome DirectPlaceOutcome(string locale, ChatPlace place) =>
-        new(
-            new ChatTurnResult(
-                ChatMessageComposer.ForDirectPlace(locale, place.Name),
-                [ChatAction.OpenCard(ToActionOption(place))],
-                [],
-                null,
-                EmptyCoverage,
-                PreferenceThresholds.MethodVersion),
-            []);
-
-    private static ChatTurnOutcome FitDistrictOutcome(string locale, ChatPlace district) =>
-        new(
-            new ChatTurnResult(
-                ChatMessageComposer.ForDirectPlace(locale, district.Name),
-                [ChatAction.FitBounds([ToActionOption(district)])],
-                [],
-                null,
-                EmptyCoverage,
-                PreferenceThresholds.MethodVersion),
-            []);
-
-    private static ChatTurnOutcome AskOutcome(
-        string locale,
-        string code,
-        IReadOnlyList<ChatActionOption> options) =>
-        new(
-            new ChatTurnResult(
-                ChatMessageComposer.ForAsk(locale, code),
-                [ChatAction.Ask(code, options)],
-                [],
-                null,
-                EmptyCoverage,
-                PreferenceThresholds.MethodVersion),
-            []);
-
-    private static ChatActionOption ToActionOption(ChatPlace place) =>
-        new(place.Id, place.Name, place.DistrictName, place.Level);
-
-    private enum ReferencePlaceKind
-    {
-        None,
-        Neighborhood,
-        District,
-        Ambiguous,
-        NotFound,
-    }
-
-    private sealed record ReferencePlace(
-        ReferencePlaceKind Kind,
-        ChatPlace? Place,
-        IReadOnlyList<ChatPlace> Candidates)
-    {
-        public static readonly ReferencePlace None =
-            new(ReferencePlaceKind.None, null, []);
-    }
-
-    private static class ReferencePlaceResolver
-    {
-        public static ReferencePlace Resolve(
-            ChatPlaces places,
-            string message,
-            double referenceProbability)
-        {
-            if (referenceProbability < PreferenceThresholds.ReferencePossible)
-            {
-                return ReferencePlace.None;
-            }
-
-            var resolution = NeighborhoodNameMatcher.Resolve(places, message);
-            return resolution.Kind switch
-            {
-                ReferenceResolutionKind.Neighborhood => new ReferencePlace(
-                    ReferencePlaceKind.Neighborhood,
-                    resolution.Candidates[0],
-                    resolution.Candidates),
-                ReferenceResolutionKind.District => new ReferencePlace(
-                    ReferencePlaceKind.District,
-                    resolution.Candidates[0],
-                    resolution.Candidates),
-                ReferenceResolutionKind.Ambiguous => new ReferencePlace(
-                    ReferencePlaceKind.Ambiguous,
-                    null,
-                    resolution.Candidates),
-                _ when referenceProbability >= PreferenceThresholds.ReferenceCertain
-                    => new ReferencePlace(ReferencePlaceKind.NotFound, null, []),
-                _ => ReferencePlace.None,
-            };
-        }
     }
 }

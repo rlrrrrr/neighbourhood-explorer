@@ -5,20 +5,13 @@ namespace NeighbourhoodExplorer.Api.Features.Chat;
 public static class DistrictReferenceProfile
 {
     public static IReadOnlyDictionary<string, double> Compute(
-        IReadOnlyList<long> neighborhoodIds,
         IReadOnlyList<NeighborhoodMetricValues> values,
         IReadOnlyDictionary<long, double> populations)
     {
-        var included = neighborhoodIds.ToHashSet();
         var weightedValues = new Dictionary<string, (double Sum, double Weight)>(StringComparer.Ordinal);
 
         foreach (var neighborhood in values)
         {
-            if (!included.Contains(neighborhood.NeighborhoodId))
-            {
-                continue;
-            }
-
             var weight = populations.GetValueOrDefault(neighborhood.NeighborhoodId);
             if (weight <= 0 || !double.IsFinite(weight))
             {

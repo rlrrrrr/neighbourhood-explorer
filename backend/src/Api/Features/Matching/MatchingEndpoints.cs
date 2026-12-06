@@ -28,7 +28,7 @@ public static class MatchingEndpoints
             return ApiProblems.BadRequest(validation.ErrorCode!, validation.ErrorDetail!);
         }
 
-        var criteria = validation.Criteria!;
+        var criteria = validation.Value!;
         if (!PlateCode.TryCreate(request!.CityId, out var plateCode))
         {
             return ApiProblems.BadRequest(

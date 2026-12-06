@@ -29,7 +29,7 @@ public static class ChatEndpoints
                 : ApiProblems.BadRequest(validation.ErrorCode!, validation.ErrorDetail!);
         }
 
-        var input = validation.Input!;
+        var input = validation.Value!;
         var usesSuggestion = input.SuggestionKey is not null;
 
         if (!options.Enabled && !usesSuggestion)
@@ -39,7 +39,7 @@ public static class ChatEndpoints
                 "Le chat est désactivé sur cette instance.");
         }
 
-        if (!usesSuggestion && availability.Status == "unavailable")
+        if (!usesSuggestion && availability.IsBlocked)
         {
             return ApiProblems.ServiceUnavailable(
                 "ai_unavailable",
@@ -54,7 +54,9 @@ public static class ChatEndpoints
         if (input.ClientRequestId is { } clientRequestId
             && store.FindByClientRequestId(clientRequestId) is { } existing)
         {
-            return Accepted(store, existing);
+            return existing.Snapshot().Status is AiJobStatus.Queued or AiJobStatus.Running
+                ? Accepted(store, existing)
+                : Results.Ok(ToResponse(store, existing));
         }
 
         if (!store.TryCreate(input, out var job, out var activeJobId))
@@ -107,14 +109,19 @@ public static class ChatEndpoints
                 $"Aucune tâche ne correspond à {jobId}.");
         }
 
+        return Results.Ok(ToResponse(store, job));
+    }
+
+    private static AiJobResponse ToResponse(AiJobStore store, AiJob job)
+    {
         var snapshot = job.Snapshot();
-        return Results.Ok(new AiJobResponse(
+        return new AiJobResponse(
             snapshot.JobId,
             snapshot.Status.ToWire(),
             snapshot.Stage?.ToWire(),
             store.QueuePosition(job),
             snapshot.Result,
-            snapshot.Error));
+            snapshot.Error);
     }
 
     private static IResult CancelJob(string jobId, AiJobStore store)

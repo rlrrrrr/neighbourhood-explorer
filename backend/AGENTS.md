@@ -104,7 +104,7 @@ Règles transverses :
 - Pagination pour toute liste non bornée (`limit`, `cursor`).
 - Lecture : `ETag` + `Cache-Control` ; les endpoints de métriques et de géométrie sont cacheables.
 - Les erreurs « fonctionnalité indisponible » (IA off, quota isochrone épuisé, base injoignable) renvoient `503` avec `code` explicite (`ai_disabled`, `ai_unavailable`, `ai_busy`, `isochrone_quota_exceeded`, `database_unavailable`), jamais `500`. Les échecs qui surviennent **pendant** une tâche d'IA (`ai_timeout`, `ai_unavailable`, `not_a_neighborhood_request`, `internal`) ne sont pas des erreurs HTTP : `GET /ai/jobs/{jobId}` répond `200` avec `status: "failed"` et `error: { code }` (`../docs/clef.md`, « Mode asynchrone »). Seules les erreurs détectées avant de déposer la tâche sont des réponses HTTP : `503 ai_disabled | ai_unavailable | ai_busy`, `422 invalid_text`, `409 job_already_running`.
-- Aucun endpoint ne dépend de l'IA sauf `/chat/turn`, `/ai/jobs/*` et `/preferences/parse` (interne).
+- Aucun endpoint ne dépend de l'IA sauf `/chat/turn` et `/ai/jobs/*`.
 
 | Endpoint | Rôle |
 |---|---|
@@ -116,15 +116,16 @@ Règles transverses :
 | `GET /api/v1/neighborhoods/{id}/metrics` | Toutes les métriques du quartier, avec date et source |
 | `POST /api/v1/compare` | 2 à 4 `neighborhoodIds` → tableau de métriques |
 | `POST /api/v1/match` | Préférences → classement **expliqué** (voir ci-dessous) ; **interne** : jamais appelé par le client (décision du 22 novembre 2026) |
-| `POST /api/v1/chat/turn` | Le chat (CLEF est un composant du produit, décidé le 22 novembre 2026) : `{sessionId,text,locale,mapContext,clientRequestId,suggestionKey}` où `mapContext = { "cityId": 34 }` (entier ; **aucune autre clé acceptée**, validation stricte ; la ville sert au matcher de noms et au moteur, rien n'en est copié dans l'état envoyé au modèle) → `202 { jobId, status, queuePosition }` ; le résultat `{message, actions[], matches, reference, coverage}` arrive par `GET /ai/jobs/{jobId}`. `message` est composé par **gabarits** à partir de résultats calculés ; `actions[]` = commandes typées de carte (`setCriteria`, `showMatches`, `fitBounds`, `highlight`, `openCard`, `ask`, `setLayer`). Réutilise le service de `/preferences/parse` (intention, besoins, portes) ; mêmes erreurs `ai_*` |
+| `POST /api/v1/chat/turn` | Le chat (CLEF est un composant du produit, décidé le 22 novembre 2026) : `{sessionId,text,locale,mapContext,clientRequestId,suggestionKey}` où `mapContext = { "cityId": 34 }` (entier ; **aucune autre clé acceptée**, validation stricte ; la ville sert au matcher de noms et au moteur, rien n'en est copié dans l'état envoyé au modèle) → `202 { jobId, status, queuePosition }` ; le résultat `{message, actions[], matches, reference, coverage}` arrive par `GET /ai/jobs/{jobId}`. `message` est composé par **gabarits** à partir de résultats calculés ; `actions[]` = commandes typées de carte (`ask`, `showMatches`, `openCard`, `fitBounds`). Réutilise le pipeline de lecture (`PreferenceQuestionCatalog`, `PreferenceAnswerInterpreter`, `NeighborhoodNameMatcher`) ; mêmes erreurs `ai_*` |
 | `GET /api/v1/ai/jobs/{jobId}` | Suivi d'une tâche d'IA (polling toutes les 2 s, pas de SSE) : `{status, stage, queuePosition, result?, error?: { code }}` ; `404 job_not_found` après redémarrage ou expiration (30 min) |
 | `DELETE /api/v1/ai/jobs/{jobId}` | Annule la tâche ; interrompt la requête en cours vers CLEF |
-| `POST /api/v1/preferences/parse` | Étape interne de `chat/turn`, **non appelée par le client** : texte libre (fr/en) `{cityId,text,locale}` → préférences validées, quartier de référence, ajustements, avertissements |
 | `GET /api/v1/neighborhoods/{id}/isochrone?minutes=&mode=` | Isochrone précalculée + comptage de POI |
 | `POST /api/v1/isochrones` | Isochrone pour un point arbitraire (cache + quota) |
 | `GET /api/v1/trending?period=7d` | Tendances (croissance, jamais un classement de popularité ; `trends-v1`) |
 | `POST /api/v1/events` | Événement anonyme (avec consentement) |
 | `GET /api/v1/health` | Santé (base, version des données, `ai: disabled \| warming \| ready \| unavailable \| unauthorized`) |
+| `GET /api/v1/admin/users?limit=` | Liste des comptes (rôle `admin`, 100 par défaut, 200 au plus, plus récents d'abord) |
+| `DELETE /api/v1/admin/users/{userId}` | Suppression définitive d'un compte (`admin`, anti-falsification, refus de son propre compte) |
 
 `display_geometry` des mahalles est précalculé par l'ETL (`ST_SimplifyPreserveTopology(geometry, 0.0005)`, ≈55 m) : l'API sert cette colonne, jamais une simplification à la volée. Chaque valeur de métrique expose `qualityFlag` (`ok | estimated | stale | low_coverage | inherited`) ; `inherited` signifie que la valeur vient du district et doit être étiquetée comme telle côté frontend.
 
@@ -169,6 +170,7 @@ Spécification complète dans `../docs/accounts.md` ; ce fichier n'en garde que 
 - `Place.popularity` : `3 × j'aime + 4 × avis visibles` (l'enregistrement n'y entre pas), personnes distinctes, comptes vérifiés, **hors ligne** (jamais dans une requête utilisateur) ; n'entre jamais dans le matching.
 - Dépendances de l'ETL : accord donné le 18 octobre 2026 pour la liste de `../docs/dependencies.md` ; lire la licence de chaque paquet avant de l'ajouter et la consigner.
 - Photo d'un pin : une seule, réencodée côté serveur, EXIF supprimé, contenu reconnu ; **aucune bibliothèque d'image ajoutée sans l'accord de l'humain** (licence à valider).
+- Administrateur : le rôle Identity `admin` est créé au démarrage et attribué aux adresses de `ADMIN_EMAILS` (séparées par des virgules, comparaison insensible à la casse) ainsi qu'à l'inscription si l'adresse y figure. `GET /api/v1/me` et la connexion renvoient `isAdmin`. La suppression d'un compte par un administrateur est **définitive** (`UserManager.DeleteAsync` : profil, favoris, rôles et jetons en cascade) ; supprimer son propre compte renvoie `409 cannot_delete_self`, une cible inconnue `404 user_not_found`. L'action est journalisée avec l'identifiant de l'administrateur et celui du compte retiré.
 
 ## Matching
 
@@ -195,10 +197,10 @@ L'interface est générique ; la logique « préférences » vit dans trois comp
 Règles :
 - **La sortie d'un modèle est une entrée non fiable.** La valider (zod côté front, schémas stricts ici) : clés connues dans `MetricDefinition`, bornes, pas de doublon. Invalide → `ProblemDetails`, jamais de correction silencieuse.
 - Le texte de l'utilisateur est non fiable (injection de prompt) : il n'entre que dans l'état du modèle, qui ne renvoie que des probabilités sur **nos** questions ; le modèle ne déclenche aucune action et n'écrit aucune phrase. Les messages du chat viennent de **gabarits**.
-- Délais et file : voir `../docs/clef.md` (« Mode asynchrone ») : `AI_REQUEST_TIMEOUT_SECONDS` 120 par requête vers CLEF, `AI_JOB_TIMEOUT_SECONDS` 180 par tâche, `AI_QUEUE_CAPACITY` 3 en attente (une requête à la fois vers `llama-server`), sinon `503 ai_busy`. L'ancien budget de 10 s n'existe plus ; le chat est borné par sa file, pas par un limiteur par IP (`../docs/infrastructure.md`) ; texte jamais journalisé en production ; requête d'échauffement au démarrage ; `GET /health` indique `ai: disabled | warming | ready | unavailable | unauthorized`.
+- Délais et file : voir `../docs/clef.md` (« Mode asynchrone ») : `AI_REQUEST_TIMEOUT_SECONDS` 120 par requête vers CLEF, `AI_JOB_TIMEOUT_SECONDS` 180 par tâche, `AI_QUEUE_CAPACITY` 3 en attente (une requête à la fois vers `llama-server`), sinon `503 ai_busy`. L'ancien budget de 10 s n'existe plus ; le chat est borné par sa file, pas par un limiteur par IP (`../docs/infrastructure.md`) ; texte jamais journalisé en production ; sonde `health` au démarrage puis toutes les 30 s quand le modèle est distant ; `GET /health` indique `ai: disabled | warming | ready | unavailable | unauthorized`.
 - État de session : `ConcurrentDictionary<sessionId, SessionMemory>` en mémoire, une entrée par session. `SessionMemory` = le dernier `understood` (`metricKey`, `target`), **sans texte** ; même rétention que les tâches (1800 s), rafraîchie à chaque tour réussi, écrite seulement quand la tâche finit en `done`. `sessionId` est fourni par le client, validé (forme, longueur), jamais dérivé du texte ; absent ou expiré = premier tour.
 - Tâches d'IA : une seule tâche de chat active à la fois (`409 job_already_running`) ; trois requêtes vers CLEF de 20 questions au plus ; magasin de tâches en mémoire, résultat gardé 30 minutes ; délai explicite sur le `HttpClient` (le défaut de .NET est 100 s) ; détail dans `../docs/clef.md` (« Mode asynchrone »).
-- `AI_ENABLED=false` : `/preferences/parse` et `/chat/turn` renvoient `503 ai_disabled`, **sauf une suggestion connue** (`suggestionKey` : `calm`, `cafes`, `metro`) qui passe par le moteur avec des critères prédéfinis, sans modèle ; tout le reste fonctionne, **modération comprise** (avis publiés sans contrôle, motif `ai_unavailable`, voir `../docs/accounts.md` §4).
+- `AI_ENABLED=false` : `/chat/turn` renvoie `503 ai_disabled`, **sauf une suggestion connue** (`suggestionKey` : `calm`, `cafes`, `metro`) qui passe par le moteur avec des critères prédéfinis, sans modèle ; tout le reste fonctionne, **modération comprise** (avis publiés sans contrôle, motif `ai_unavailable`, voir `../docs/accounts.md` §4).
 - **Modération (phase 4b)** : tâche de fond `BackgroundService`, un élément à la fois, `MODERATION_TIMEOUT_SECONDS = 180`, attente de 30 s si la file est vide et de 60 s si CLEF est absent ; le chat passe avant. Avis : publier d'abord, re-modérer ensuite. **Pins : CLEF ne publie ni ne refuse jamais** ; il classe la file de l'administrateur.
 - CLEF-Flash local est mesuré, pas supposé rapide (médiane 42 s, requête de modération environ 78 s sur la machine de test) : voir `../docs/clef.md` « Mesures ». Profil Docker `ai` uniquement.
 
@@ -229,6 +231,7 @@ Détails dans `../docs/data.md`. Impératifs :
 
 ```
 DATABASE_CONNECTION_STRING
+ADMIN_EMAILS          # adresses du rôle admin, séparées par des virgules (vide = aucun administrateur)
 TUIK_API_KEY          # clé d'API TÜİK (ETL uniquement ; vide = arrêt de la source tuik-adnks)
 AI_ENABLED            # false par défaut
 AI_PROVIDER           # fake | clef-server (serveur CLEF distant, voir AI_ENDPOINT)

@@ -66,19 +66,27 @@ const chatActionOptionSchema = z.object({
   level: z.enum(["district", "neighborhood"]),
 });
 
-const chatActionSchema = z.object({
+const knownChatActionSchema = z.object({
   type: z.enum(["ask", "showMatches", "openCard", "fitBounds"]),
   code: z.string(),
   options: z.array(chatActionOptionSchema),
   metricKeys: z.array(z.string()),
 });
 
+const chatActionsSchema = z.array(z.unknown()).transform((actions) =>
+  actions.flatMap((action) => {
+    const parsed = knownChatActionSchema.safeParse(action);
+
+    return parsed.success ? [parsed.data] : [];
+  }),
+);
+
 export const chatTurnResultSchema = z.object({
   message: z.string(),
   matches: z.array(chatMatchSchema),
   reference: chatReferenceSchema.nullish(),
   coverage: chatCoverageSchema,
-  actions: z.array(chatActionSchema),
+  actions: chatActionsSchema,
   methodVersion: z.string(),
 }) satisfies z.ZodType<ChatTurnResult>;
 

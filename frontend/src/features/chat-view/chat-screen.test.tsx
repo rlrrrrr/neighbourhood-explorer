@@ -11,6 +11,13 @@ const metricNames = new Map([
   ["population_density", "densité de population"],
 ]);
 
+const metricSubjects = new Map([
+  ["cafes_density", "les cafés"],
+  ["nightlife", "la vie nocturne"],
+  ["greenery", "la verdure"],
+  ["population_density", "la densité de population"],
+]);
+
 const emptyCoverage = { approximated: [], uncertain: [], conflicts: [], notCovered: [] };
 
 const result: ChatTurnResult = {
@@ -58,6 +65,7 @@ function renderScreen(overrides: Partial<ChatScreenProps> = {}) {
       lastMessage=""
       locale="fr"
       metricNames={metricNames}
+      metricSubjects={metricSubjects}
       onSend={() => {}}
       onCancel={() => {}}
       onRetry={() => {}}
