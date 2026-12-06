@@ -15,6 +15,8 @@ import type { ChoroplethColors } from "./choropleth-style";
 import { ChoroplethLayers } from "./choropleth-layers";
 import { mapCameraAnimationDuration } from "./map-camera-duration";
 import {
+  displaySourceField,
+  displaySourceLink,
   formatMetricValue,
   localizedMetricName,
   localizedUnit,
@@ -308,10 +310,34 @@ export function MapViewContent({
                   Source et méthode
                 </fbt>
               </summary>
-              <p className="mt-2">{data.metric.source.name}</p>
-              <p className="mt-1">{data.metric.source.attribution}</p>
-              <p className="mt-1">{data.metric.source.license}</p>
-              <p className="mt-1">{data.metric.source.methodology}</p>
+              <p className="mt-2">
+                {displaySourceField({
+                  metricKey: data.metric.key,
+                  field: "name",
+                  value: data.metric.source.name,
+                })}
+              </p>
+              <p className="mt-1">
+                {displaySourceField({
+                  metricKey: data.metric.key,
+                  field: "attribution",
+                  value: data.metric.source.attribution,
+                })}
+              </p>
+              <p className="mt-1">
+                {displaySourceField({
+                  metricKey: data.metric.key,
+                  field: "license",
+                  value: data.metric.source.license,
+                })}
+              </p>
+              <p className="mt-1">
+                {displaySourceField({
+                  metricKey: data.metric.key,
+                  field: "methodology",
+                  value: data.metric.source.methodology,
+                })}
+              </p>
               <p className="mt-1">
                 <fbt desc="Observation date label in the source panel">Observation :</fbt>{" "}
                 {data.metric.observedAt ?? "—"}
@@ -326,7 +352,7 @@ export function MapViewContent({
                 rel="noreferrer"
                 className="mt-2 block break-all underline"
               >
-                {data.metric.source.url}
+                {displaySourceLink({ metricKey: data.metric.key, url: data.metric.source.url })}
               </a>
             </details>
           </>
@@ -368,8 +394,19 @@ export function MapViewContent({
             key={data.metric.key}
             className="metric-caption-enter material-panel pointer-events-auto rounded-2xl px-3 py-1.5 text-xs text-text-secondary"
           >
-            {metricName} · {data.metric.source.organization} ·{" "}
-            {shortLicense(data.metric.source.license)} · {data.metric.observedAt ?? "—"}
+            {metricName} ·{" "}
+            {displaySourceField({
+              metricKey: data.metric.key,
+              field: "organization",
+              value: data.metric.source.organization,
+            })}{" "}
+            ·{" "}
+            {displaySourceField({
+              metricKey: data.metric.key,
+              field: "license",
+              value: shortLicense(data.metric.source.license),
+            })}{" "}
+            · {data.metric.observedAt ?? "—"}
           </p>
         ) : null}
         <div className="material-panel pointer-events-auto flex flex-col gap-2 rounded-2xl border border-border px-3 py-2 text-xs">

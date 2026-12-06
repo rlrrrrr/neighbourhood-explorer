@@ -1,10 +1,10 @@
-using NeighbourhoodExplorer.Etl.Ibb;
+using NeighbourhoodExplorer.Etl.Aliases;
 
 namespace NeighbourhoodExplorer.Etl.Tests;
 
-public class IbbNeighborhoodAliasTableTests
+public class NeighborhoodAliasTableTests
 {
-    private static readonly IbbNeighborhoodAliasTable Aliases = IbbNeighborhoodAliasTable.Load(
+    private static readonly NeighborhoodAliasTable Aliases = NeighborhoodAliasTable.Load(
         Path.Combine(
             AppContext.BaseDirectory,
             "Ibb",
@@ -16,9 +16,9 @@ public class IbbNeighborhoodAliasTableTests
     {
         foreach (var alias in Aliases.All)
         {
-            Assert.Equal(alias.District, IbbNameNormalizer.NormalizeDistrict(alias.District));
-            Assert.Equal(alias.Neighborhood, IbbNameNormalizer.NormalizeNeighborhood(alias.Neighborhood));
-            Assert.Equal(alias.OsmNeighborhood, IbbNameNormalizer.NormalizeNeighborhood(alias.OsmNeighborhood));
+            Assert.Equal(alias.District, NeighborhoodNameNormalizer.NormalizeDistrict(alias.District));
+            Assert.Equal(alias.Neighborhood, NeighborhoodNameNormalizer.NormalizeNeighborhood(alias.Neighborhood));
+            Assert.Equal(alias.OsmNeighborhood, NeighborhoodNameNormalizer.NormalizeNeighborhood(alias.OsmNeighborhood));
         }
     }
 
@@ -66,9 +66,9 @@ public class IbbNeighborhoodAliasTableTests
     [Fact]
     public void Alias_table_rejects_a_duplicate_key()
     {
-        var alias = new IbbNeighborhoodAlias("kadikoy", "19.may", "19 mayis");
+        var alias = new NeighborhoodAlias("kadikoy", "19.may", "19 mayis");
 
         Assert.Throws<InvalidOperationException>(() =>
-            IbbNeighborhoodAliasTable.From([alias, alias]));
+            NeighborhoodAliasTable.From([alias, alias]));
     }
 }
