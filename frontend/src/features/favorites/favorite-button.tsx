@@ -40,9 +40,8 @@ export function SaveNeighborhoodButton({ targetId }: { targetId: string }) {
   const favoritesQuery = useFavorites(session);
   const saveMutation = useSaveFavoriteMutation();
   const removeMutation = useRemoveFavoriteMutation();
-  const [, refreshLocalIds] = useState(0);
   const [errorMessage, setErrorMessage] = useState<ReactNode>(null);
-  const localIds = session === null ? readLocalFavoriteIds() : [];
+  const [localIds, setLocalIds] = useState<readonly string[]>(() => readLocalFavoriteIds());
 
   const remoteSaved =
     favoritesQuery.data?.some((favorite) => favorite.targetId === targetId) ?? false;
@@ -76,7 +75,7 @@ export function SaveNeighborhoodButton({ targetId }: { targetId: string }) {
       : [...localIds, targetId];
 
     writeLocalFavoriteIds(nextIds);
-    refreshLocalIds((revision) => revision + 1);
+    setLocalIds(nextIds);
   };
 
   return (
