@@ -4,6 +4,8 @@ public static class NeighborhoodScoreCalculator
 {
     public const string MethodVersion = "match-v1";
 
+    public const string HousingPriceMetricKey = "housing_price_per_m2";
+
     public const double MinimumCoverage = 0.6;
 
     private const int MaxSignalCount = 2;
@@ -31,7 +33,15 @@ public static class NeighborhoodScoreCalculator
             .ToList();
         results.Sort(CompareResults);
 
-        return new MatchRanking(results.Take(request.Limit).ToList(), MethodVersion);
+        var filterPartial = preferences.Any(preference =>
+            preference.MetricKey == HousingPriceMetricKey
+            && preference.Target != MatchTarget.Any
+            && preference.Weight > 0);
+        var filtered = filterPartial
+            ? results.Where(result => !result.IsPartial).ToList()
+            : results;
+
+        return new MatchRanking(filtered.Take(request.Limit).ToList(), MethodVersion);
     }
 
     private static NeighborhoodScoreResult ScoreNeighborhood(
