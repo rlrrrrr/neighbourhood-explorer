@@ -39,6 +39,7 @@ services:
       ISOCHRONE_DAILY_BUDGET: ${ISOCHRONE_DAILY_BUDGET:-1000}
       FRONTEND_BASE_URL: ${FRONTEND_BASE_URL:-http://localhost:5173}
       EMAIL_OUTBOX_PATH: /app/data/outbox
+      ADMIN_EMAILS: ${ADMIN_EMAILS:-}
     volumes:
       - ./data/outbox:/app/data/outbox
     ports:
