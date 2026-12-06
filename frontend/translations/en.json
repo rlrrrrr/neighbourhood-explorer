@@ -397,17 +397,6 @@
       ],
       "types": []
     },
-    "4RUI5U/hLQ2FzQgKKBvB8Q==": {
-      "description": "Example reply shown on the home page",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "Got two criteria: being close to the sea, and cafés. Another one?",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
     "4h7vkb9Dxjx4EiXcKxIdXQ==": {
       "description": "Button going to the login page after registration",
       "tokens": [],
@@ -953,17 +942,6 @@
       "translations": [
         {
           "translation": "The gate of the Dolmabahçe palace opens onto a view of the Bosphorus",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
-    "CmFz7mtg6u3UknUVVke+LQ==": {
-      "description": "Button sending a search criterion from the home page",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "Send",
           "variations": {}
         }
       ],
@@ -1668,17 +1646,6 @@
       "translations": [
         {
           "translation": "The map",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
-    "P1XT+TjDA8twONfuc5lbjA==": {
-      "description": "Input adding a search criterion",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "Add a criterion",
           "variations": {}
         }
       ],
@@ -2509,17 +2476,6 @@
       ],
       "types": []
     },
-    "arSheyC0wysHb3JlgWvf4Q==": {
-      "description": "Suggested search criterion on the home page",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "Near public transport",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
     "asSgaND1ZjZpLhAS8f9PPg==": {
       "description": "Data attributions in the home page footer",
       "tokens": [],
@@ -2823,17 +2779,6 @@
       "translations": [
         {
           "translation": "No reviews for this neighbourhood yet.",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
-    "gRWOMkOZmgJC7fgmJkI1vg==": {
-      "description": "Suggested search criterion on the home page",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "Green spaces",
           "variations": {}
         }
       ],
@@ -3763,17 +3708,6 @@
       ],
       "types": []
     },
-    "wETmEc5c52ky8tUkkbN4nQ==": {
-      "description": "Suggested search criterion on the home page",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "Quiet",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
     "wFjxp/FhQfv5tci9Mcm4rQ==": {
       "description": "Badge marking an administrator account",
       "tokens": [],
@@ -4011,6 +3945,78 @@
       "translations": [
         {
           "translation": "Code:",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "A12k27ur/GyXoIc/1qHt2A==": {
+      "description": "Criterion name in the home chat example",
+      "status": "new",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Close to the sea",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "WDCkeiS9h55TG5aeDkoqgA==": {
+      "description": "Criterion name in the home chat example",
+      "status": "new",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Cafés",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "My9wFOqKvMgCAruahorIVA==": {
+      "description": "Criterion name in the home chat example",
+      "status": "new",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Quiet",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "cO8DiuhOw6BsAymFpEIuBw==": {
+      "description": "Criterion name in the home chat example",
+      "status": "new",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Public transport",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "3FV1/yh3z6tDhzEp7oC/kA==": {
+      "description": "Criterion subject in the home chat example",
+      "status": "new",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "quiet",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "CmFz7mtg6u3UknUVVke+LQ==": {
+      "description": "Button sending a search criterion from the home page",
+      "status": "new",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Envoyer",
           "variations": {}
         }
       ],
