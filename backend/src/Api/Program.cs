@@ -6,13 +6,45 @@ using Microsoft.AspNetCore.ResponseCompression;
 using Microsoft.EntityFrameworkCore;
 using NeighbourhoodExplorer.Api;
 using NeighbourhoodExplorer.Api.Features.Accounts;
+using NeighbourhoodExplorer.Api.Features.Chat;
 using NeighbourhoodExplorer.Api.Features.Geography;
+using NeighbourhoodExplorer.Api.Features.Matching;
 using NeighbourhoodExplorer.Api.Features.Metrics;
+using NeighbourhoodExplorer.Api.Features.PreferenceParsing;
 using NeighbourhoodExplorer.Api.Features.Reviews;
 using NeighbourhoodExplorer.Api.Features.Trending;
 using Npgsql;
 
 var builder = WebApplication.CreateBuilder(args);
+
+var aiOptions = AiOptions.FromConfiguration(builder.Configuration);
+aiOptions.Validate();
+
+builder.Services.AddSingleton(aiOptions);
+builder.Services.AddSingleton(TimeProvider.System);
+builder.Services.AddSingleton<AiAvailability>();
+if (aiOptions.Enabled && aiOptions.UsesRemoteModel)
+{
+    builder.Services.AddHttpClient(
+        "clef",
+        client => ClefLlamaServerJudgmentModel.ConfigureHttpClient(client, aiOptions));
+}
+builder.Services.AddSingleton<IJudgmentModel>(services => !aiOptions.Enabled
+    ? new DisabledJudgmentModel()
+    : aiOptions.UsesRemoteModel
+        ? new ClefLlamaServerJudgmentModel(
+            services.GetRequiredService<IHttpClientFactory>().CreateClient("clef"),
+            aiOptions)
+        : new FakeJudgmentModel());
+builder.Services.AddSingleton<ChatTurnPipeline>();
+builder.Services.AddSingleton<SessionMemoryStore>();
+builder.Services.AddSingleton<AiJobStore>();
+builder.Services.AddSingleton<AiJobQueue>();
+builder.Services.AddHostedService<AiJobWorker>();
+if (aiOptions.Enabled && aiOptions.UsesRemoteModel)
+{
+    builder.Services.AddHostedService<AiWarmupService>();
+}
 
 var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>()
     ?? ["http://localhost:5173"];
@@ -123,7 +155,6 @@ if (databaseConnectionString is not null)
     });
 
     builder.Services.AddAuthorization();
-    builder.Services.AddSingleton(TimeProvider.System);
     builder.Services.AddSingleton<AdminAccounts>();
     builder.Services.AddScoped<AccountEmailDelivery>();
     builder.Services.AddScoped<IEmailSender, FakeEmailSender>();
@@ -137,12 +168,38 @@ app.UseResponseCompression();
 
 if (databaseConnectionString is not null)
 {
-    using var migrationScope = app.Services.CreateScope();
-    await migrationScope.ServiceProvider
-        .GetRequiredService<AccountsDbContext>()
-        .Database.MigrateAsync();
+    const int maximumAttempts = 3;
+    for (var attempt = 1; ; attempt++)
+    {
+        try
+        {
+            using var migrationScope = app.Services.CreateScope();
+            await migrationScope.ServiceProvider
+                .GetRequiredService<AccountsDbContext>()
+                .Database.MigrateAsync();
 
-    await AdminRoleBootstrapper.ApplyAsync(app.Services, builder.Configuration);
+            await AdminRoleBootstrapper.ApplyAsync(app.Services, builder.Configuration);
+            break;
+        }
+        catch (Exception exception) when (exception is TimeoutException or NpgsqlException { IsTransient: true })
+        {
+            if (attempt >= maximumAttempts)
+            {
+                app.Logger.LogError(
+                    exception,
+                    "Base de données injoignable au démarrage après {Attempts} tentatives : migrations et rôles non appliqués.",
+                    maximumAttempts);
+                break;
+            }
+
+            app.Logger.LogWarning(
+                exception,
+                "Base de données injoignable au démarrage (tentative {Attempt}/{Attempts}) : nouvelle tentative dans 2 s.",
+                attempt,
+                maximumAttempts);
+            await Task.Delay(TimeSpan.FromSeconds(2));
+        }
+    }
 }
 
 app.UseCors("frontend");
@@ -177,6 +234,8 @@ if (databaseConnectionString is not null)
 app.MapGet("/api/v1/health", async (
     DatabaseConnection databaseConnection,
     IConfiguration configuration,
+    AiOptions configuredAi,
+    AiAvailability availability,
     ILogger<Program> logger,
     CancellationToken cancellationToken) =>
 {
@@ -196,8 +255,7 @@ app.MapGet("/api/v1/health", async (
         }
     }
 
-    var aiEnabled = string.Equals(configuration["AI_ENABLED"], "true", StringComparison.OrdinalIgnoreCase);
-    var ai = aiEnabled ? "unavailable" : "disabled";
+    var ai = configuredAi.Enabled ? availability.Status : "disabled";
     var configuredDataVersion = configuration["DATA_VERSION"];
     var dataVersion = string.IsNullOrWhiteSpace(configuredDataVersion) ? null : configuredDataVersion;
 
@@ -206,6 +264,8 @@ app.MapGet("/api/v1/health", async (
 
 app.MapMetricsEndpoints();
 app.MapGeographyEndpoints();
+app.MapMatchingEndpoints();
+app.MapChatEndpoints();
 
 if (databaseConnectionString is not null)
 {

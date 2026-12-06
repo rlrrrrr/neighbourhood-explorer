@@ -17,7 +17,7 @@ import {
 import { HomeView } from "../features/home-view/home-view";
 import { ChatView } from "../features/chat-view/chat-view";
 import { DataView } from "../features/data-view/data-view";
-import { toggleCriterion, withoutCriterion, type Criteria } from "../features/criteria/criteria";
+import { withoutCriterion, type Criteria } from "../features/criteria/criteria";
 import { AccountMenu } from "../features/accounts/account-menu";
 import {
   accountActionResultFromError,
@@ -42,6 +42,7 @@ import { FavoriteWidget } from "../features/favorites/favorite-widget";
 import { useFavoritesState } from "../features/favorites/use-favorites-state";
 import { useLocalFavoritesSync } from "../features/favorites/use-local-favorites-sync";
 import { AdminUsersPage } from "../features/administration/admin-users-page";
+import { useChatTurn } from "../features/chat-view/use-chat-turn";
 import { TrendingPage } from "../features/trending-view/trending-page";
 
 const MapView = lazy(() =>
@@ -83,6 +84,7 @@ export function AppLayout() {
   const location = useLocation();
   const openView = useOpenView();
   const view = viewForPath(location.pathname);
+  const { hasUnseenResult } = useChatTurn();
   const sessionQuery = useSession();
   useLocalFavoritesSync(sessionQuery.data);
   useDocumentMeta(view);
@@ -93,6 +95,7 @@ export function AppLayout() {
       onNavigate={openView}
       favoritesSlot={<FavoriteWidget />}
       accountSlot={<AccountMenu />}
+      chatAlert={hasUnseenResult}
     >
       <Outlet />
     </AppShell>
@@ -106,15 +109,15 @@ export function HomeRoute() {
 }
 
 export function ChatRoute() {
-  const search = useSearch({ from: "/chat" });
   const openMapAt = useOpenMapAt();
-  const changeCriterion = useCriterionWriter(viewPath("chat"));
+  const navigate = useNavigate();
 
   return (
     <ChatView
-      criteria={criteriaFromSearch(search)}
-      onToggleCriterion={(metricKey) => changeCriterion(metricKey, toggleCriterion)}
       onShowOnMap={openMapAt}
+      onOpenMap={() => {
+        void navigate({ to: viewPath("map"), search: (previous) => previous });
+      }}
     />
   );
 }

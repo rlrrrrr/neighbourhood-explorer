@@ -9,7 +9,7 @@ Ce fichier décrit **tout ce que le backend doit fournir**. Le frontend (`../fro
 - Entités géographiques (hiérarchie administrative), métriques, sources de données.
 - Normalisation, scores, classements, matching, comparaison, tendances.
 - Isochrones (via un fournisseur externe, derrière une abstraction).
-- Analyse de préférences en langage naturel (optionnelle, derrière une abstraction).
+- Lecture du langage naturel par jugements de CLEF, derrière une abstraction (`docs/judgments.md`).
 - Ingestion et calculs lourds **hors du chemin utilisateur** (ETL).
 
 Le backend est la **seule** source de logique métier. Le frontend n'implémente jamais de score ni de normalisation.
@@ -31,7 +31,7 @@ backend/
 │   │   ├── Matching/               # scoring pur + endpoint /match
 │   │   ├── Comparison/
 │   │   ├── Isochrones/             # IIsochroneProvider + cache + précalcul
-│   │   ├── PreferenceParsing/      # questions, interprétation, IDecisionModel + implémentations (docs/clef.md)
+│   │   ├── PreferenceParsing/      # questions, interprétation, IJudgmentModel + implémentations (docs/clef.md)
 │   │   ├── Accounts/               # Identity, profil, favoris, j'aime (docs/accounts.md)
 │   │   ├── Reviews/                # avis et modération (ReviewModeration, tâche de fond)
 │   │   ├── Places/                 # pins community, file de validation, places/map, places/zone, photo
@@ -103,8 +103,8 @@ Règles transverses :
 - Erreurs : `application/problem+json` (RFC 9457) avec un `code` stable.
 - Pagination pour toute liste non bornée (`limit`, `cursor`).
 - Lecture : `ETag` + `Cache-Control` ; les endpoints de métriques et de géométrie sont cacheables.
-- Les erreurs « fonctionnalité indisponible » (IA off, quota isochrone épuisé, base injoignable) renvoient `503` avec `code` explicite (`ai_disabled`, `ai_unavailable`, `ai_busy`, `isochrone_quota_exceeded`, `database_unavailable`), jamais `500`. `ai_timeout` → `504`. Texte hors sujet → `422 not_a_neighborhood_request`.
-- Aucun endpoint ne dépend de l'IA sauf `/preferences/parse` et `/chat/turn`.
+- Les erreurs « fonctionnalité indisponible » (IA off, quota isochrone épuisé, base injoignable) renvoient `503` avec `code` explicite (`ai_disabled`, `ai_unavailable`, `ai_busy`, `isochrone_quota_exceeded`, `database_unavailable`), jamais `500`. Les échecs qui surviennent **pendant** une tâche d'IA (`ai_timeout`, `ai_unavailable`, `not_a_neighborhood_request`, `internal`) ne sont pas des erreurs HTTP : `GET /ai/jobs/{jobId}` répond `200` avec `status: "failed"` et `error: { code }` (`../docs/clef.md`, « Mode asynchrone »). Seules les erreurs détectées avant de déposer la tâche sont des réponses HTTP : `503 ai_disabled | ai_unavailable | ai_busy`, `422 invalid_text`, `409 job_already_running`.
+- Aucun endpoint ne dépend de l'IA sauf `/chat/turn` et `/ai/jobs/*`.
 
 | Endpoint | Rôle |
 |---|---|
@@ -115,9 +115,10 @@ Règles transverses :
 | `GET /api/v1/neighborhoods/{id}` | Détail (hiérarchie, géométrie complète, centroïde) |
 | `GET /api/v1/neighborhoods/{id}/metrics` | Toutes les métriques du quartier, avec date et source |
 | `POST /api/v1/compare` | 2 à 4 `neighborhoodIds` → tableau de métriques |
-| `POST /api/v1/match` | Préférences → classement **expliqué** (voir ci-dessous) |
-| `POST /api/v1/chat/turn` | **Optionnel (phase IA)** : `{sessionId,text,locale,mapContext}` → `{message, actions[]}`. `message` est composé par **gabarits** à partir de résultats calculés ; `actions[]` = commandes typées de carte (`setCriteria`, `showMatches`, `fitBounds`, `highlight`, `openCard`, `ask`, `setLayer`). Réutilise le service de `/preferences/parse` (intention, besoins, portes) ; mêmes erreurs `ai_*` |
-| `POST /api/v1/preferences/parse` | **Optionnel** : texte libre (fr/en) `{cityId,text,locale}` → préférences validées, quartier de référence, ajustements, avertissements |
+| `POST /api/v1/match` | Préférences → classement **expliqué** (voir ci-dessous) ; **interne** : jamais appelé par le client (décision du 22 novembre 2026) |
+| `POST /api/v1/chat/turn` | Le chat (CLEF est un composant du produit, décidé le 22 novembre 2026) : `{sessionId,text,locale,mapContext,clientRequestId,suggestionKey}` où `mapContext = { "cityId": 34 }` (entier ; **aucune autre clé acceptée**, validation stricte ; la ville sert au matcher de noms et au moteur, rien n'en est copié dans l'état envoyé au modèle) → `202 { jobId, status, queuePosition }` ; le résultat `{message, actions[], matches, reference, coverage}` arrive par `GET /ai/jobs/{jobId}`. `message` est composé par **gabarits** à partir de résultats calculés ; `actions[]` = commandes typées de carte (`ask`, `showMatches`, `openCard`, `fitBounds`). Réutilise le pipeline de lecture (`PreferenceQuestionCatalog`, `PreferenceAnswerInterpreter`, `NeighborhoodNameMatcher`) ; mêmes erreurs `ai_*` |
+| `GET /api/v1/ai/jobs/{jobId}` | Suivi d'une tâche d'IA (polling toutes les 2 s, pas de SSE) : `{status, stage, queuePosition, result?, error?: { code }}` ; `404 job_not_found` après redémarrage ou expiration (30 min) |
+| `DELETE /api/v1/ai/jobs/{jobId}` | Annule la tâche ; interrompt la requête en cours vers CLEF |
 | `GET /api/v1/neighborhoods/{id}/isochrone?minutes=&mode=` | Isochrone précalculée + comptage de POI |
 | `POST /api/v1/isochrones` | Isochrone pour un point arbitraire (cache + quota) |
 | `GET /api/v1/trending` | Tendances des quartiers classés selon leurs avis (`reviews-v1`) |
@@ -179,27 +180,30 @@ Détails dans `../docs/matching.md`. Points impératifs pour l'implémentation :
 - Fonction pure `ScoreNeighborhoods(preferences, metricValues) -> results`.
 - Poids explicites ; les poids sont renormalisés (somme = 1) avant le calcul.
 - Valeurs manquantes : le critère est **exclu** pour ce quartier et les poids restants sont renormalisés ; `coverage` est renvoyé ; sous un seuil de couverture le quartier est signalé, pas masqué silencieusement.
-- Tri total et déterministe (égalité de score → `neighborhoodId` croissant).
+- Tri total et déterministe : `score` décroissant, puis `isPartial` après, puis `coverage` décroissant, puis `neighborhoodId` croissant. `match-v1`. **Filtre `isPartial` quand `housing_price_per_m2` est scorable** (`target != any`, `weight > 0`).
 - Le moteur ne connaît ni l'IA, ni la base, ni HTTP.
 
-## IA optionnelle (CLEF-Flash)
+## IA (CLEF-Flash) : un composant du produit
 
-CLEF-Flash est un **modèle de décision** : il reçoit un état (ici le texte brut de l'utilisateur) et des questions typées en langage naturel, et renvoie des probabilités ; il **ne génère pas de texte**. Détail complet (format, questions, interprétation, exécution) dans `../docs/clef.md`.
+CLEF-Flash est un **modèle de jugement** (le fournisseur dit « decision model ») : il reçoit un état structuré (`message`, `locale`, `previous`, voir `docs/judgments.md`) et des questions typées en langage naturel, et renvoie des probabilités ; il **ne génère pas de texte**. Détail complet (format, questions, interprétation, exécution) dans `../docs/clef.md`.
 
 ```csharp
-public interface IDecisionModel
+public interface IJudgmentModel
 {
-    Task<DecisionAnswers> DecideAsync(DecisionRequest request, CancellationToken cancellationToken);
+    Task<JudgmentAnswers> JudgeAsync(JudgmentRequest request, CancellationToken cancellationToken);
 }
 ```
 
-L'interface est générique ; la logique « préférences » vit dans trois composants **purs** : `PreferenceQuestionCatalog`, `PreferenceAnswerInterpreter` (`preferences-v2`) et `NeighborhoodNameMatcher`. Implémentations : `FakeDecisionModel` (par défaut en dev et tests, règles déterministes, mêmes formes de réponse), `ClefLlamaServerDecisionModel` (HTTP vers `llama-server`, `/v1/systemone`).
+L'interface est générique ; la logique « préférences » vit dans trois composants **purs** : `PreferenceQuestionCatalog`, `PreferenceAnswerInterpreter` (`preferences-v5`) et `NeighborhoodNameMatcher`. Implémentations : `FakeJudgmentModel` (par défaut en dev et tests, règles déterministes, mêmes formes de réponse), `ClefLlamaServerJudgmentModel` (HTTP vers `llama-server`, `/v1/systemone`).
 
 Règles :
 - **La sortie d'un modèle est une entrée non fiable.** La valider (zod côté front, schémas stricts ici) : clés connues dans `MetricDefinition`, bornes, pas de doublon. Invalide → `ProblemDetails`, jamais de correction silencieuse.
+- **`housing_price_per_m2`.** Métrique d'affichage et, en `preferences-v5`, métrique scorable : ajoutée au `MetricCatalog` (`le prix de vente au m²`) ; CLEF peut émettre `explicit__housing_price_per_m2`, `wish__housing_price_per_m2`, `adjustment__housing_price_per_m2`. `housing_price_per_m2` `lower_is_better` ; `wish` `find`→`high`, `avoid`→`low`. **`gate__mentions_unsupported_price` est conservée mais `notCovered price` n'est ajouté que si `gate__mentions_unsupported_price` ≥ `UnsupportedTopic` ET aucune `MatchPreference` `housing_price_per_m2` scorable.** Le prix de vente au m² est couvert ; loyer/budget/abordabilité autres restent non couverts.
 - Le texte de l'utilisateur est non fiable (injection de prompt) : il n'entre que dans l'état du modèle, qui ne renvoie que des probabilités sur **nos** questions ; le modèle ne déclenche aucune action et n'écrit aucune phrase. Les messages du chat viennent de **gabarits**.
-- Budget interactif `AI_TIMEOUT_SECONDS = 10` ; file bornée (une requête à la fois, deux en attente, sinon `503 ai_busy`) ; limitation de débit ; texte jamais journalisé en production ; requête d'échauffement au démarrage ; `GET /health` indique `ai: disabled | warming | ready | unavailable | unauthorized`.
-- `AI_ENABLED=false` : `/preferences/parse` et `/chat/turn` renvoient `503 ai_disabled` ; tout le reste fonctionne, **modération comprise** (avis publiés sans contrôle, motif `ai_unavailable`, voir `../docs/accounts.md` §4).
+- Délais et file : voir `../docs/clef.md` (« Mode asynchrone ») : `AI_REQUEST_TIMEOUT_SECONDS` 120 par requête vers CLEF, `AI_JOB_TIMEOUT_SECONDS` 180 par tâche, `AI_QUEUE_CAPACITY` 3 en attente (une requête à la fois vers `llama-server`), sinon `503 ai_busy`. L'ancien budget de 10 s n'existe plus ; le chat est borné par sa file, pas par un limiteur par IP (`../docs/infrastructure.md`) ; texte jamais journalisé en production ; sonde `health` au démarrage puis toutes les 30 s quand le modèle est distant ; `GET /health` indique `ai: disabled | warming | ready | unavailable | unauthorized`.
+- État de session : `ConcurrentDictionary<sessionId, SessionMemory>` en mémoire, une entrée par session. `SessionMemory` = le dernier `understood` (`metricKey`, `target`), **sans texte** ; même rétention que les tâches (1800 s), rafraîchie à chaque tour réussi, écrite seulement quand la tâche finit en `done`. `sessionId` est fourni par le client, validé (forme, longueur), jamais dérivé du texte ; absent ou expiré = premier tour.
+- Tâches d'IA : une seule tâche de chat active à la fois (`409 job_already_running`) ; trois requêtes vers CLEF de 20 questions au plus ; magasin de tâches en mémoire, résultat gardé 30 minutes ; délai explicite sur le `HttpClient` (le défaut de .NET est 100 s) ; détail dans `../docs/clef.md` (« Mode asynchrone »).
+- `AI_ENABLED=false` : `/chat/turn` renvoie `503 ai_disabled`, **sauf une suggestion connue** (`suggestionKey` : `calm`, `cafes`, `metro`) qui passe par le moteur avec des critères prédéfinis, sans modèle ; tout le reste fonctionne, **modération comprise** (avis publiés sans contrôle, motif `ai_unavailable`, voir `../docs/accounts.md` §4).
 - **Modération (phase 4b)** : tâche de fond `BackgroundService`, un élément à la fois, `MODERATION_TIMEOUT_SECONDS = 180`, attente de 30 s si la file est vide et de 60 s si CLEF est absent ; le chat passe avant. Avis : publier d'abord, re-modérer ensuite. **Pins : CLEF ne publie ni ne refuse jamais** ; il classe la file de l'administrateur.
 - CLEF-Flash local est mesuré, pas supposé rapide (médiane 42 s, requête de modération environ 78 s sur la machine de test) : voir `../docs/clef.md` « Mesures ». Profil Docker `ai` uniquement.
 
@@ -224,7 +228,7 @@ Détails dans `../docs/data.md`. Impératifs :
 - Comptes facultatifs (voir `../docs/accounts.md`) : la lecture ne demande jamais de connexion. Les lieux enregistrés (bibliothèque privée) sont gardés sur l'appareil jusqu'à la connexion, puis fusionnés sans doublon.
 - Trending : événements **anonymes** (type, identifiant de quartier, horodatage arrondi, identifiant de session aléatoire non persistant ni lié à une personne). Ne pas stocker d'adresse IP. Activer la collecte seulement avec consentement ; la loi turque KVKK s'applique aux utilisateurs en Turquie, le RGPD aux utilisateurs européens.
 - Secrets uniquement par variables d'environnement ; `.env.example` à jour.
-- CORS restreint ; limitation de débit sur `/preferences/parse`, `/isochrones` et `/events`.
+- CORS restreint ; limitation de débit par IP sur les routes d'authentification (`/auth/*`), les endpoints à quota (`/isochrones`) et la collecte (`/events`) ; le chat reste borné par sa file (voir `../docs/infrastructure.md`).
 
 ## Configuration
 
@@ -236,9 +240,11 @@ AI_ENABLED            # false par défaut
 AI_PROVIDER           # fake | clef-server (serveur CLEF distant, voir AI_ENDPOINT)
 AI_USERNAME / AI_PASSWORD   # authentification HTTP Basic du serveur CLEF (facultatives ; secrets : jamais dans le dépôt ni les journaux)
 AI_ENDPOINT           # URL du serveur CLEF ; si AI_ENABLED=true et qu'elle est vide, l'API refuse de démarrer
-AI_ENDPOINT
 AI_MODEL              # clef-flash
-AI_TIMEOUT_SECONDS    # 10 par défaut
+AI_REQUEST_TIMEOUT_SECONDS   # 120 par défaut : une requête vers CLEF (fixé sur le HttpClient)
+AI_JOB_TIMEOUT_SECONDS       # 180 par défaut : une tâche entière
+AI_QUEUE_CAPACITY            # 3 par défaut : tâches en attente
+AI_JOB_RETENTION_SECONDS     # 1800 par défaut : conservation du résultat
 MODERATION_ON_AI_UNAVAILABLE   # publish (défaut) | hold
 MODERATION_TIMEOUT_SECONDS     # 180
 ISOCHRONE_PROVIDER    # fake | geoapify | openrouteservice | valhalla
@@ -255,10 +261,10 @@ Logs structurés, `GET /api/v1/health`, métriques de latence par endpoint. Jour
 ## Tests
 
 Voir `../docs/verification.md` pour la stratégie complète.
-- **Unitaires + propriétés (FsCheck)** sur le cœur pur : normalisation, scoring, validation de `UserPreferences`.
+- **Unitaires + propriétés (FsCheck)** sur le cœur pur : normalisation, scoring, validation des critères internes.
 - **Intégration (Testcontainers + PostGIS)** : requêtes spatiales, contraintes, vues matérialisées.
 - **Contrat** : l'API respecte `openapi.v1.json` (validation de schéma ; tests de propriétés sur l'API possibles avec Schemathesis).
-- **IA** : `PreferenceQuestionCatalog`, `PreferenceAnswerInterpreter` et `NeighborhoodNameMatcher` testés par propriétés ; la suite par défaut utilise `FakeDecisionModel`. Aucun test de la suite par défaut ne dépend d'un modèle local ou d'un service externe ; la validation sur le vrai serveur est un banc séparé (`../benchmarks/clef/`).
+- **IA** : `PreferenceQuestionCatalog`, `PreferenceAnswerInterpreter` et `NeighborhoodNameMatcher` testés par propriétés ; la suite par défaut utilise `FakeJudgmentModel`. Aucun test de la suite par défaut ne dépend d'un modèle local ou d'un service externe ; la validation sur le vrai serveur est un banc séparé (`../benchmarks/clef/`).
 - **Isochrones** : toujours `FakeIsochroneProvider` dans les tests.
 
 ## Commandes

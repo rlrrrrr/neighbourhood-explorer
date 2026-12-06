@@ -6,8 +6,14 @@
     "description": "Versioned API contract (source of truth). The frontend generates its types from this file."
   },
   "servers": [
-    { "url": "http://localhost:5080", "description": "Local API (dotnet run)" },
-    { "url": "http://localhost:5080", "description": "Containerized API (Docker Compose, host port 5080)" }
+    {
+      "url": "http://localhost:5080",
+      "description": "Local API (dotnet run)"
+    },
+    {
+      "url": "http://localhost:5080",
+      "description": "Containerized API (Docker Compose, host port 5080)"
+    }
   ],
   "paths": {
     "/api/v1/auth/csrf": {
@@ -19,7 +25,9 @@
             "description": "Token to send back in the X-CSRF-TOKEN header; the companion cookie is set by the server",
             "content": {
               "application/json": {
-                "schema": { "$ref": "#/components/schemas/CsrfResponse" }
+                "schema": {
+                  "$ref": "#/components/schemas/CsrfResponse"
+                }
               }
             }
           },
@@ -27,7 +35,9 @@
             "description": "Authentication rate limit reached",
             "content": {
               "application/json": {
-                "schema": { "$ref": "#/components/schemas/ApiError" }
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
               }
             }
           }
@@ -38,12 +48,18 @@
       "post": {
         "operationId": "registerAccount",
         "summary": "Create an account and send the confirmation email",
-        "parameters": [{ "$ref": "#/components/parameters/CsrfToken" }],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/CsrfToken"
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
             "application/json": {
-              "schema": { "$ref": "#/components/schemas/RegisterRequest" }
+              "schema": {
+                "$ref": "#/components/schemas/RegisterRequest"
+              }
             }
           }
         },
@@ -52,7 +68,9 @@
             "description": "Account created (or still unconfirmed); the confirmation email has been sent",
             "content": {
               "application/json": {
-                "schema": { "$ref": "#/components/schemas/RegisterResponse" }
+                "schema": {
+                  "$ref": "#/components/schemas/RegisterResponse"
+                }
               }
             }
           },
@@ -60,7 +78,9 @@
             "description": "Invalid input or rejected anti-forgery token",
             "content": {
               "application/json": {
-                "schema": { "$ref": "#/components/schemas/ApiError" }
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
               }
             }
           },
@@ -68,7 +88,9 @@
             "description": "Authentication rate limit reached",
             "content": {
               "application/json": {
-                "schema": { "$ref": "#/components/schemas/ApiError" }
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
               }
             }
           }
@@ -79,22 +101,32 @@
       "post": {
         "operationId": "confirmEmailAddress",
         "summary": "Confirm an account email address with the token from the confirmation link",
-        "parameters": [{ "$ref": "#/components/parameters/CsrfToken" }],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/CsrfToken"
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
             "application/json": {
-              "schema": { "$ref": "#/components/schemas/ConfirmEmailRequest" }
+              "schema": {
+                "$ref": "#/components/schemas/ConfirmEmailRequest"
+              }
             }
           }
         },
         "responses": {
-          "204": { "description": "Email address confirmed" },
+          "204": {
+            "description": "Email address confirmed"
+          },
           "400": {
             "description": "Invalid or expired token, or rejected anti-forgery token",
             "content": {
               "application/json": {
-                "schema": { "$ref": "#/components/schemas/ApiError" }
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
               }
             }
           },
@@ -102,7 +134,9 @@
             "description": "Authentication rate limit reached",
             "content": {
               "application/json": {
-                "schema": { "$ref": "#/components/schemas/ApiError" }
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
               }
             }
           }
@@ -113,12 +147,18 @@
       "post": {
         "operationId": "login",
         "summary": "Sign in and start the session cookie",
-        "parameters": [{ "$ref": "#/components/parameters/CsrfToken" }],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/CsrfToken"
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
             "application/json": {
-              "schema": { "$ref": "#/components/schemas/LoginRequest" }
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              }
             }
           }
         },
@@ -127,7 +167,9 @@
             "description": "Authenticated account profile",
             "content": {
               "application/json": {
-                "schema": { "$ref": "#/components/schemas/MeResponse" }
+                "schema": {
+                  "$ref": "#/components/schemas/MeResponse"
+                }
               }
             }
           },
@@ -135,7 +177,9 @@
             "description": "Rejected anti-forgery token",
             "content": {
               "application/json": {
-                "schema": { "$ref": "#/components/schemas/ApiError" }
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
               }
             }
           },
@@ -143,7 +187,9 @@
             "description": "Invalid credentials",
             "content": {
               "application/json": {
-                "schema": { "$ref": "#/components/schemas/ApiError" }
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
               }
             }
           },
@@ -151,7 +197,9 @@
             "description": "Email address not confirmed",
             "content": {
               "application/json": {
-                "schema": { "$ref": "#/components/schemas/ApiError" }
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
               }
             }
           },
@@ -159,7 +207,9 @@
             "description": "Account temporarily locked after too many attempts",
             "content": {
               "application/json": {
-                "schema": { "$ref": "#/components/schemas/ApiError" }
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
               }
             }
           },
@@ -167,7 +217,9 @@
             "description": "Authentication rate limit reached",
             "content": {
               "application/json": {
-                "schema": { "$ref": "#/components/schemas/ApiError" }
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
               }
             }
           }
@@ -178,15 +230,27 @@
       "post": {
         "operationId": "logout",
         "summary": "End the session",
-        "security": [{ "cookieAuth": [] }],
-        "parameters": [{ "$ref": "#/components/parameters/CsrfToken" }],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/CsrfToken"
+          }
+        ],
         "responses": {
-          "204": { "description": "Signed out" },
+          "204": {
+            "description": "Signed out"
+          },
           "400": {
             "description": "Rejected anti-forgery token",
             "content": {
               "application/json": {
-                "schema": { "$ref": "#/components/schemas/ApiError" }
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
               }
             }
           },
@@ -194,7 +258,9 @@
             "description": "Not signed in",
             "content": {
               "application/json": {
-                "schema": { "$ref": "#/components/schemas/ApiError" }
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
               }
             }
           }
@@ -205,13 +271,19 @@
       "get": {
         "operationId": "getCurrentAccount",
         "summary": "Authenticated account profile",
-        "security": [{ "cookieAuth": [] }],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
         "responses": {
           "200": {
             "description": "Authenticated account profile",
             "content": {
               "application/json": {
-                "schema": { "$ref": "#/components/schemas/MeResponse" }
+                "schema": {
+                  "$ref": "#/components/schemas/MeResponse"
+                }
               }
             }
           },
@@ -219,7 +291,9 @@
             "description": "Not signed in",
             "content": {
               "application/json": {
-                "schema": { "$ref": "#/components/schemas/ApiError" }
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
               }
             }
           }
@@ -230,13 +304,19 @@
       "get": {
         "operationId": "listFavorites",
         "summary": "Authenticated account favorites, from newest to oldest",
-        "security": [{ "cookieAuth": [] }],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
         "responses": {
           "200": {
             "description": "Authenticated account favorites, from newest to oldest",
             "content": {
               "application/json": {
-                "schema": { "$ref": "#/components/schemas/FavoritesResponse" }
+                "schema": {
+                  "$ref": "#/components/schemas/FavoritesResponse"
+                }
               }
             }
           },
@@ -244,7 +324,9 @@
             "description": "Not signed in",
             "content": {
               "application/json": {
-                "schema": { "$ref": "#/components/schemas/ApiError" }
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
               }
             }
           }
@@ -255,29 +337,46 @@
       "put": {
         "operationId": "putFavorite",
         "summary": "Save a favorite (idempotent)",
-        "security": [{ "cookieAuth": [] }],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
         "parameters": [
           {
             "name": "targetType",
             "in": "path",
             "required": true,
-            "schema": { "type": "string", "enum": ["neighborhood"] }
+            "schema": {
+              "type": "string",
+              "enum": [
+                "neighborhood"
+              ]
+            }
           },
           {
             "name": "targetId",
             "in": "path",
             "required": true,
-            "schema": { "type": "string" }
+            "schema": {
+              "type": "string"
+            }
           },
-          { "$ref": "#/components/parameters/CsrfToken" }
+          {
+            "$ref": "#/components/parameters/CsrfToken"
+          }
         ],
         "responses": {
-          "204": { "description": "Favorite saved" },
+          "204": {
+            "description": "Favorite saved"
+          },
           "400": {
             "description": "Unknown favorite target or rejected anti-forgery token",
             "content": {
               "application/json": {
-                "schema": { "$ref": "#/components/schemas/ApiError" }
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
               }
             }
           },
@@ -285,7 +384,9 @@
             "description": "Not signed in",
             "content": {
               "application/json": {
-                "schema": { "$ref": "#/components/schemas/ApiError" }
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
               }
             }
           }
@@ -294,29 +395,46 @@
       "delete": {
         "operationId": "deleteFavorite",
         "summary": "Remove a favorite (idempotent)",
-        "security": [{ "cookieAuth": [] }],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
         "parameters": [
           {
             "name": "targetType",
             "in": "path",
             "required": true,
-            "schema": { "type": "string", "enum": ["neighborhood"] }
+            "schema": {
+              "type": "string",
+              "enum": [
+                "neighborhood"
+              ]
+            }
           },
           {
             "name": "targetId",
             "in": "path",
             "required": true,
-            "schema": { "type": "string" }
+            "schema": {
+              "type": "string"
+            }
           },
-          { "$ref": "#/components/parameters/CsrfToken" }
+          {
+            "$ref": "#/components/parameters/CsrfToken"
+          }
         ],
         "responses": {
-          "204": { "description": "Favorite removed" },
+          "204": {
+            "description": "Favorite removed"
+          },
           "400": {
             "description": "Rejected anti-forgery token",
             "content": {
               "application/json": {
-                "schema": { "$ref": "#/components/schemas/ApiError" }
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
               }
             }
           },
@@ -324,7 +442,9 @@
             "description": "Not signed in",
             "content": {
               "application/json": {
-                "schema": { "$ref": "#/components/schemas/ApiError" }
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
               }
             }
           }
@@ -335,14 +455,22 @@
       "get": {
         "operationId": "listAdminUsers",
         "summary": "Accounts known to the service (administrators only)",
-        "security": [{ "cookieAuth": [] }],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
         "parameters": [
           {
             "name": "limit",
             "in": "query",
             "required": false,
             "description": "Maximum number of accounts returned (default 100, maximum 200)",
-            "schema": { "type": "integer", "minimum": 1, "maximum": 200 }
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200
+            }
           }
         ],
         "responses": {
@@ -350,7 +478,9 @@
             "description": "Accounts sorted from newest to oldest",
             "content": {
               "application/json": {
-                "schema": { "$ref": "#/components/schemas/AdminUsersResponse" }
+                "schema": {
+                  "$ref": "#/components/schemas/AdminUsersResponse"
+                }
               }
             }
           },
@@ -358,7 +488,9 @@
             "description": "Not signed in",
             "content": {
               "application/json": {
-                "schema": { "$ref": "#/components/schemas/ApiError" }
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
               }
             }
           },
@@ -366,7 +498,9 @@
             "description": "Signed in without the admin role",
             "content": {
               "application/json": {
-                "schema": { "$ref": "#/components/schemas/ApiError" }
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
               }
             }
           }
@@ -377,23 +511,35 @@
       "delete": {
         "operationId": "deleteAdminUser",
         "summary": "Remove an account and its profile and favorites (administrators only)",
-        "security": [{ "cookieAuth": [] }],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
         "parameters": [
           {
             "name": "userId",
             "in": "path",
             "required": true,
-            "schema": { "type": "string" }
+            "schema": {
+              "type": "string"
+            }
           },
-          { "$ref": "#/components/parameters/CsrfToken" }
+          {
+            "$ref": "#/components/parameters/CsrfToken"
+          }
         ],
         "responses": {
-          "204": { "description": "Account removed" },
+          "204": {
+            "description": "Account removed"
+          },
           "400": {
             "description": "Rejected anti-forgery token",
             "content": {
               "application/json": {
-                "schema": { "$ref": "#/components/schemas/ApiError" }
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
               }
             }
           },
@@ -401,7 +547,9 @@
             "description": "Not signed in",
             "content": {
               "application/json": {
-                "schema": { "$ref": "#/components/schemas/ApiError" }
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
               }
             }
           },
@@ -409,7 +557,9 @@
             "description": "Signed in without the admin role",
             "content": {
               "application/json": {
-                "schema": { "$ref": "#/components/schemas/ApiError" }
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
               }
             }
           },
@@ -417,7 +567,9 @@
             "description": "No account with this identifier",
             "content": {
               "application/json": {
-                "schema": { "$ref": "#/components/schemas/ApiError" }
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
               }
             }
           },
@@ -425,211 +577,9 @@
             "description": "An administrator cannot remove their own account",
             "content": {
               "application/json": {
-                "schema": { "$ref": "#/components/schemas/ApiError" }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/v1/admin/reviews/{reviewId}": {
-      "delete": {
-        "operationId": "adminDeleteReview",
-        "summary": "Supprimer un avis (admin)",
-        "security": [{ "cookieAuth": [] }],
-        "parameters": [
-          {
-            "name": "reviewId",
-            "in": "path",
-            "required": true,
-            "schema": { "type": "integer", "format": "int64" }
-          },
-          { "$ref": "#/components/parameters/CsrfToken" }
-        ],
-        "responses": {
-          "204": { "description": "Review deleted" },
-          "401": {
-            "description": "Not signed in",
-            "content": {
-              "application/json": {
-                "schema": { "$ref": "#/components/schemas/ApiError" }
-              }
-            }
-          },
-          "403": {
-            "description": "Signed in without the admin role",
-            "content": {
-              "application/json": {
-                "schema": { "$ref": "#/components/schemas/ApiError" }
-              }
-            }
-          },
-          "404": {
-            "description": "Review not found",
-            "content": {
-              "application/problem+json": {
-                "schema": { "$ref": "#/components/schemas/ProblemDetails" }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/v1/neighborhoods/{id}/reviews": {
-      "get": {
-        "operationId": "listNeighborhoodReviews",
-        "summary": "Avis d'un quartier",
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": { "type": "integer", "format": "int64" }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Visible reviews for the neighborhood",
-            "content": {
-              "application/json": {
-                "schema": { "$ref": "#/components/schemas/NeighborhoodReviewsResponse" }
-              }
-            }
-          },
-          "404": {
-            "description": "Neighborhood not found",
-            "content": {
-              "application/problem+json": {
-                "schema": { "$ref": "#/components/schemas/ProblemDetails" }
-              }
-            }
-          }
-        }
-      },
-      "put": {
-        "operationId": "upsertNeighborhoodReview",
-        "summary": "Publier ou modifier son avis sur un quartier",
-        "security": [{ "cookieAuth": [] }],
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": { "type": "integer", "format": "int64" }
-          },
-          { "$ref": "#/components/parameters/CsrfToken" }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": { "$ref": "#/components/schemas/UpsertReviewRequest" }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Saved review",
-            "content": {
-              "application/json": {
-                "schema": { "$ref": "#/components/schemas/ReviewResponse" }
-              }
-            }
-          },
-          "400": {
-            "description": "Validation failed",
-            "content": {
-              "application/json": {
-                "schema": { "$ref": "#/components/schemas/ApiError" }
-              }
-            }
-          },
-          "401": {
-            "description": "Not signed in",
-            "content": {
-              "application/json": {
-                "schema": { "$ref": "#/components/schemas/ApiError" }
-              }
-            }
-          },
-          "404": {
-            "description": "Neighborhood not found",
-            "content": {
-              "application/problem+json": {
-                "schema": { "$ref": "#/components/schemas/ProblemDetails" }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/v1/neighborhoods/{id}/reviews/{reviewId}": {
-      "delete": {
-        "operationId": "deleteNeighborhoodReview",
-        "summary": "Supprimer un avis sur un quartier",
-        "security": [{ "cookieAuth": [] }],
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": { "type": "integer", "format": "int64" }
-          },
-          {
-            "name": "reviewId",
-            "in": "path",
-            "required": true,
-            "schema": { "type": "integer", "format": "int64" }
-          },
-          { "$ref": "#/components/parameters/CsrfToken" }
-        ],
-        "responses": {
-          "204": { "description": "Review deleted" },
-          "401": {
-            "description": "Not signed in",
-            "content": {
-              "application/json": {
-                "schema": { "$ref": "#/components/schemas/ApiError" }
-              }
-            }
-          },
-          "403": {
-            "description": "Not the author or an admin",
-            "content": {
-              "application/json": {
-                "schema": { "$ref": "#/components/schemas/ApiError" }
-              }
-            }
-          },
-          "404": {
-            "description": "Review not found",
-            "content": {
-              "application/problem+json": {
-                "schema": { "$ref": "#/components/schemas/ProblemDetails" }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/v1/trending": {
-      "get": {
-        "operationId": "getTrendingNeighborhoods",
-        "summary": "Quartiers tendances selon les avis",
-        "parameters": [
-          {
-            "name": "limit",
-            "in": "query",
-            "required": false,
-            "schema": { "type": "integer", "minimum": 1, "maximum": 200 }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Ranked neighborhoods based on reviews",
-            "content": {
-              "application/json": {
-                "schema": { "$ref": "#/components/schemas/TrendingResponse" }
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
               }
             }
           }
@@ -646,16 +596,22 @@
             "headers": {
               "ETag": {
                 "description": "Content fingerprint, usable with If-None-Match",
-                "schema": { "type": "string" }
+                "schema": {
+                  "type": "string"
+                }
               },
               "Cache-Control": {
                 "description": "Client-side cache duration",
-                "schema": { "type": "string" }
+                "schema": {
+                  "type": "string"
+                }
               }
             },
             "content": {
               "application/json": {
-                "schema": { "$ref": "#/components/schemas/CitiesResponse" }
+                "schema": {
+                  "$ref": "#/components/schemas/CitiesResponse"
+                }
               }
             }
           },
@@ -663,7 +619,9 @@
             "description": "Database is not configured or cannot be reached",
             "content": {
               "application/problem+json": {
-                "schema": { "$ref": "#/components/schemas/ProblemDetails" }
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
               }
             }
           }
@@ -694,16 +652,22 @@
             "headers": {
               "ETag": {
                 "description": "Content fingerprint, usable with If-None-Match",
-                "schema": { "type": "string" }
+                "schema": {
+                  "type": "string"
+                }
               },
               "Cache-Control": {
                 "description": "Client-side cache duration",
-                "schema": { "type": "string" }
+                "schema": {
+                  "type": "string"
+                }
               }
             },
             "content": {
               "application/geo+json": {
-                "schema": { "$ref": "#/components/schemas/NeighborhoodFeatureCollection" }
+                "schema": {
+                  "$ref": "#/components/schemas/NeighborhoodFeatureCollection"
+                }
               }
             }
           },
@@ -711,7 +675,9 @@
             "description": "Unknown city",
             "content": {
               "application/problem+json": {
-                "schema": { "$ref": "#/components/schemas/ProblemDetails" }
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
               }
             }
           },
@@ -719,7 +685,9 @@
             "description": "Database is not configured or cannot be reached",
             "content": {
               "application/problem+json": {
-                "schema": { "$ref": "#/components/schemas/ProblemDetails" }
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
               }
             }
           }
@@ -736,7 +704,10 @@
             "in": "path",
             "required": true,
             "description": "Internal neighborhood identifier (admin_area.id)",
-            "schema": { "type": "integer", "format": "int64" }
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
           }
         ],
         "responses": {
@@ -745,16 +716,22 @@
             "headers": {
               "ETag": {
                 "description": "Content fingerprint, usable with If-None-Match",
-                "schema": { "type": "string" }
+                "schema": {
+                  "type": "string"
+                }
               },
               "Cache-Control": {
                 "description": "Client-side cache duration",
-                "schema": { "type": "string" }
+                "schema": {
+                  "type": "string"
+                }
               }
             },
             "content": {
               "application/json": {
-                "schema": { "$ref": "#/components/schemas/NeighborhoodDetail" }
+                "schema": {
+                  "$ref": "#/components/schemas/NeighborhoodDetail"
+                }
               }
             }
           },
@@ -762,7 +739,9 @@
             "description": "Quartier inconnu",
             "content": {
               "application/problem+json": {
-                "schema": { "$ref": "#/components/schemas/ProblemDetails" }
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
               }
             }
           },
@@ -770,7 +749,9 @@
             "description": "Database is not configured or cannot be reached",
             "content": {
               "application/problem+json": {
-                "schema": { "$ref": "#/components/schemas/ProblemDetails" }
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
               }
             }
           }
@@ -787,7 +768,10 @@
             "in": "path",
             "required": true,
             "description": "Internal neighborhood identifier (admin_area.id)",
-            "schema": { "type": "integer", "format": "int64" }
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
           }
         ],
         "responses": {
@@ -796,16 +780,22 @@
             "headers": {
               "ETag": {
                 "description": "Content fingerprint, usable with If-None-Match",
-                "schema": { "type": "string" }
+                "schema": {
+                  "type": "string"
+                }
               },
               "Cache-Control": {
                 "description": "Client-side cache duration",
-                "schema": { "type": "string" }
+                "schema": {
+                  "type": "string"
+                }
               }
             },
             "content": {
               "application/json": {
-                "schema": { "$ref": "#/components/schemas/NeighborhoodMetrics" }
+                "schema": {
+                  "$ref": "#/components/schemas/NeighborhoodMetrics"
+                }
               }
             }
           },
@@ -813,7 +803,9 @@
             "description": "Unknown neighborhood",
             "content": {
               "application/problem+json": {
-                "schema": { "$ref": "#/components/schemas/ProblemDetails" }
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
               }
             }
           },
@@ -821,7 +813,9 @@
             "description": "Database is not configured or cannot be reached",
             "content": {
               "application/problem+json": {
-                "schema": { "$ref": "#/components/schemas/ProblemDetails" }
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
               }
             }
           }
@@ -837,7 +831,9 @@
             "description": "Current service status",
             "content": {
               "application/json": {
-                "schema": { "$ref": "#/components/schemas/HealthResponse" }
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
               }
             }
           }
@@ -854,16 +850,22 @@
             "headers": {
               "ETag": {
                 "description": "Content fingerprint, usable with If-None-Match",
-                "schema": { "type": "string" }
+                "schema": {
+                  "type": "string"
+                }
               },
               "Cache-Control": {
                 "description": "Client-side cache duration",
-                "schema": { "type": "string" }
+                "schema": {
+                  "type": "string"
+                }
               }
             },
             "content": {
               "application/json": {
-                "schema": { "$ref": "#/components/schemas/MetricsResponse" }
+                "schema": {
+                  "$ref": "#/components/schemas/MetricsResponse"
+                }
               }
             }
           },
@@ -871,7 +873,9 @@
             "description": "Database is not configured or cannot be reached",
             "content": {
               "application/problem+json": {
-                "schema": { "$ref": "#/components/schemas/ProblemDetails" }
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
               }
             }
           }
@@ -900,7 +904,9 @@
             "in": "query",
             "required": true,
             "description": "Metric keys separated by commas (e.g. population_density)",
-            "schema": { "type": "string" }
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -909,16 +915,22 @@
             "headers": {
               "ETag": {
                 "description": "Content fingerprint, usable with If-None-Match",
-                "schema": { "type": "string" }
+                "schema": {
+                  "type": "string"
+                }
               },
               "Cache-Control": {
                 "description": "Client-side cache duration",
-                "schema": { "type": "string" }
+                "schema": {
+                  "type": "string"
+                }
               }
             },
             "content": {
               "application/json": {
-                "schema": { "$ref": "#/components/schemas/MetricValues" }
+                "schema": {
+                  "$ref": "#/components/schemas/MetricValues"
+                }
               }
             }
           },
@@ -926,7 +938,9 @@
             "description": "Missing metrics parameter or unknown metric key",
             "content": {
               "application/problem+json": {
-                "schema": { "$ref": "#/components/schemas/ProblemDetails" }
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
               }
             }
           },
@@ -934,7 +948,9 @@
             "description": "Unknown city",
             "content": {
               "application/problem+json": {
-                "schema": { "$ref": "#/components/schemas/ProblemDetails" }
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
               }
             }
           },
@@ -942,7 +958,495 @@
             "description": "Database is not configured or cannot be reached",
             "content": {
               "application/problem+json": {
-                "schema": { "$ref": "#/components/schemas/ProblemDetails" }
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/match": {
+      "post": {
+        "operationId": "matchNeighborhoods",
+        "summary": "Classement expliqué à partir de critères internes",
+        "description": "Endpoint de calcul interne : il reçoit des critères déjà décodés (préférences, référence, ajustements) et renvoie un classement avec contributions. Le client ne l'appelle pas ; le chat passe par ce même moteur.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MatchRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Classement calculé",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MatchResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Requête invalide (invalid_request, preferences_required, too_many_preferences, invalid_preference, duplicate_metric, invalid_weight, invalid_target, no_scorable_preference, invalid_limit, invalid_city, unknown_metric, invalid_reference, invalid_adjustment, duplicate_adjustment, too_many_adjustments, no_scorable_reference)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ville ou quartier de référence introuvable (city_not_found, reference_not_found)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Base de données indisponible (database_unavailable)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/chat/turn": {
+      "post": {
+        "operationId": "startChatTurn",
+        "summary": "Start an asynchronous matching turn from a natural-language message",
+        "description": "The client sends the person's message, a session id and the map context. The server applies the obvious cases without the model, asks CLEF in three requests of at most 20 questions, applies versioned thresholds and concepts, then ranks neighborhoods. A known suggestionKey runs predefined criteria without calling the model, even when the AI is disabled. Poll the returned job URL every 2 s for the result.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChatTurnRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The same clientRequestId already finished; the terminal job is returned instead of starting a new one",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AiJobResponse"
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Turn accepted; the job is queued or already running",
+            "headers": {
+              "Location": {
+                "description": "Job resource to poll",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChatTurnAcceptedResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request (invalid_city, invalid_session, invalid_map_context, invalid_suggestion, invalid_request_id)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "A chat turn is already running (job_already_running); the problem extension carries the active jobId",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Empty, too short or too long message (invalid_text)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Chat disabled or model unavailable (ai_disabled, ai_unavailable), queue full (ai_busy) or database unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/ai/jobs/{jobId}": {
+      "get": {
+        "operationId": "getAiJob",
+        "summary": "Read the state and result of a chat turn",
+        "parameters": [
+          {
+            "name": "jobId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Current job state; result is present only when status is done. Poll every 2 s while queued or running; the response is never cached.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AiJobResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown or expired job (job_not_found)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "cancelAiJob",
+        "summary": "Cancel a chat turn and forget it",
+        "parameters": [
+          {
+            "name": "jobId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Job cancelled (or already finished) and removed"
+          },
+          "404": {
+            "description": "Unknown or expired job (job_not_found)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/reviews/{reviewId}": {
+      "delete": {
+        "operationId": "adminDeleteReview",
+        "summary": "Supprimer un avis (admin)",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "reviewId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/CsrfToken"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Review deleted"
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Signed in without the admin role",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Review not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/neighborhoods/{id}/reviews": {
+      "get": {
+        "operationId": "listNeighborhoodReviews",
+        "summary": "Avis d'un quartier",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Visible reviews for the neighborhood",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NeighborhoodReviewsResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Neighborhood not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "operationId": "upsertNeighborhoodReview",
+        "summary": "Publier ou modifier son avis sur un quartier",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/CsrfToken"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpsertReviewRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Saved review",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReviewResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Neighborhood not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/neighborhoods/{id}/reviews/{reviewId}": {
+      "delete": {
+        "operationId": "deleteNeighborhoodReview",
+        "summary": "Supprimer un avis sur un quartier",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "reviewId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/CsrfToken"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Review deleted"
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not the author or an admin",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Review not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/trending": {
+      "get": {
+        "operationId": "getTrendingNeighborhoods",
+        "summary": "Quartiers tendances selon les avis",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Ranked neighborhoods based on reviews",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrendingResponse"
+                }
               }
             }
           }
@@ -957,7 +1461,9 @@
         "in": "header",
         "required": true,
         "description": "Token returned by GET /api/v1/auth/csrf, required for every authenticated write",
-        "schema": { "type": "string" }
+        "schema": {
+          "type": "string"
+        }
       }
     },
     "securitySchemes": {
@@ -971,37 +1477,60 @@
     "schemas": {
       "HealthResponse": {
         "type": "object",
-        "required": ["database", "ai"],
+        "required": [
+          "database",
+          "ai"
+        ],
         "properties": {
           "database": {
             "type": "string",
-            "enum": ["ok", "unavailable"],
+            "enum": [
+              "ok",
+              "unavailable"
+            ],
             "description": "PostgreSQL/PostGIS database status"
           },
           "dataVersion": {
-            "type": ["string", "null"],
+            "type": [
+              "string",
+              "null"
+            ],
             "description": "Version of the data loaded by the ETL, null until data is loaded"
           },
           "ai": {
             "type": "string",
-            "enum": ["disabled", "warming", "ready", "unavailable"],
+            "enum": [
+              "disabled",
+              "warming",
+              "ready",
+              "unavailable"
+            ],
             "description": "Decision model status (disabled when AI_ENABLED is disabled)"
           }
         }
       },
       "CitiesResponse": {
         "type": "object",
-        "required": ["cities"],
+        "required": [
+          "cities"
+        ],
         "properties": {
           "cities": {
             "type": "array",
-            "items": { "$ref": "#/components/schemas/City" }
+            "items": {
+              "$ref": "#/components/schemas/City"
+            }
           }
         }
       },
       "City": {
         "type": "object",
-        "required": ["plateCode", "name", "officialCode", "center"],
+        "required": [
+          "plateCode",
+          "name",
+          "officialCode",
+          "center"
+        ],
         "properties": {
           "plateCode": {
             "type": "integer",
@@ -1010,89 +1539,182 @@
             "maximum": 81,
             "description": "Province plate code used in paths (34 = Istanbul)"
           },
-          "name": { "type": "string" },
-          "officialCode": { "type": "string", "example": "TR-34" },
+          "name": {
+            "type": "string"
+          },
+          "officialCode": {
+            "type": "string",
+            "example": "TR-34"
+          },
           "center": {
             "type": "object",
             "description": "Centre approximatif de la province (centroïde administratif), utilisé pour le cadrage initial de la carte",
-            "required": ["longitude", "latitude"],
+            "required": [
+              "longitude",
+              "latitude"
+            ],
             "properties": {
-              "longitude": { "type": "number", "format": "double" },
-              "latitude": { "type": "number", "format": "double" }
+              "longitude": {
+                "type": "number",
+                "format": "double"
+              },
+              "latitude": {
+                "type": "number",
+                "format": "double"
+              }
             }
           }
         }
       },
       "NeighborhoodFeatureCollection": {
         "type": "object",
-        "required": ["type", "features"],
+        "required": [
+          "type",
+          "features"
+        ],
         "properties": {
-          "type": { "type": "string", "const": "FeatureCollection" },
+          "type": {
+            "type": "string",
+            "const": "FeatureCollection"
+          },
           "features": {
             "type": "array",
-            "items": { "$ref": "#/components/schemas/NeighborhoodFeature" }
+            "items": {
+              "$ref": "#/components/schemas/NeighborhoodFeature"
+            }
           }
         }
       },
       "NeighborhoodFeature": {
         "type": "object",
-        "required": ["type", "geometry", "properties"],
+        "required": [
+          "type",
+          "geometry",
+          "properties"
+        ],
         "properties": {
-          "type": { "type": "string", "const": "Feature" },
-          "geometry": { "$ref": "#/components/schemas/GeoJsonGeometry" },
-          "properties": { "$ref": "#/components/schemas/NeighborhoodFeatureProperties" }
+          "type": {
+            "type": "string",
+            "const": "Feature"
+          },
+          "geometry": {
+            "$ref": "#/components/schemas/GeoJsonGeometry"
+          },
+          "properties": {
+            "$ref": "#/components/schemas/NeighborhoodFeatureProperties"
+          }
         }
       },
       "NeighborhoodFeatureProperties": {
         "type": "object",
-        "required": ["id", "name", "districtId", "districtName"],
+        "required": [
+          "id",
+          "name",
+          "districtId",
+          "districtName"
+        ],
         "properties": {
-          "id": { "type": "integer", "format": "int64" },
-          "name": { "type": "string" },
-          "districtId": { "type": "integer", "format": "int64" },
-          "districtName": { "type": "string" }
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "name": {
+            "type": "string"
+          },
+          "districtId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "districtName": {
+            "type": "string"
+          }
         }
       },
       "GeoJsonGeometry": {
         "type": "object",
         "description": "GeoJSON geometry in WGS 84 (EPSG:4326)",
-        "required": ["type", "coordinates"],
+        "required": [
+          "type",
+          "coordinates"
+        ],
         "properties": {
           "type": {
             "type": "string",
-            "enum": ["Point", "Polygon", "MultiPolygon"]
+            "enum": [
+              "Point",
+              "Polygon",
+              "MultiPolygon"
+            ]
           },
-          "coordinates": { "type": "array" }
+          "coordinates": {
+            "type": "array"
+          }
         }
       },
       "NeighborhoodDetail": {
         "type": "object",
-        "required": ["id", "name", "level", "district", "province", "geometry", "centroid"],
+        "required": [
+          "id",
+          "name",
+          "level",
+          "district",
+          "province",
+          "geometry",
+          "centroid"
+        ],
         "properties": {
-          "id": { "type": "integer", "format": "int64" },
-          "name": { "type": "string" },
-          "level": { "type": "string", "const": "neighborhood" },
-          "district": { "$ref": "#/components/schemas/AdminAreaReference" },
-          "province": { "$ref": "#/components/schemas/AdminAreaReference" },
-          "geometry": { "$ref": "#/components/schemas/GeoJsonGeometry" },
-          "centroid": { "$ref": "#/components/schemas/GeoJsonGeometry" }
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "name": {
+            "type": "string"
+          },
+          "level": {
+            "type": "string",
+            "const": "neighborhood"
+          },
+          "district": {
+            "$ref": "#/components/schemas/AdminAreaReference"
+          },
+          "province": {
+            "$ref": "#/components/schemas/AdminAreaReference"
+          },
+          "geometry": {
+            "$ref": "#/components/schemas/GeoJsonGeometry"
+          },
+          "centroid": {
+            "$ref": "#/components/schemas/GeoJsonGeometry"
+          }
         }
       },
       "AdminAreaReference": {
         "type": "object",
-        "required": ["id", "name"],
+        "required": [
+          "id",
+          "name"
+        ],
         "properties": {
-          "id": { "type": "integer", "format": "int64" },
-          "name": { "type": "string" }
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "name": {
+            "type": "string"
+          }
         }
       },
       "MetricsResponse": {
         "type": "object",
-        "required": ["metrics"],
+        "required": [
+          "metrics"
+        ],
         "properties": {
           "metrics": {
             "type": "array",
-            "items": { "$ref": "#/components/schemas/MetricDefinition" }
+            "items": {
+              "$ref": "#/components/schemas/MetricDefinition"
+            }
           }
         }
       },
@@ -1111,26 +1733,52 @@
           "observedAt"
         ],
         "properties": {
-          "key": { "type": "string" },
-          "category": { "type": "string" },
-          "unit": { "type": "string" },
+          "key": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "unit": {
+            "type": "string"
+          },
           "nativeLevel": {
             "type": "string",
-            "enum": ["province", "district", "neighborhood"]
+            "enum": [
+              "province",
+              "district",
+              "neighborhood"
+            ]
           },
           "polarity": {
             "type": "string",
-            "enum": ["higher_is_better", "lower_is_better", "neutral"]
+            "enum": [
+              "higher_is_better",
+              "lower_is_better",
+              "neutral"
+            ]
           },
-          "normalization": { "$ref": "#/components/schemas/MetricNormalization" },
-          "displayPrecision": { "type": "integer", "minimum": 0 },
+          "normalization": {
+            "$ref": "#/components/schemas/MetricNormalization"
+          },
+          "displayPrecision": {
+            "type": "integer",
+            "minimum": 0
+          },
           "translations": {
             "type": "array",
-            "items": { "$ref": "#/components/schemas/MetricTranslation" }
+            "items": {
+              "$ref": "#/components/schemas/MetricTranslation"
+            }
           },
-          "source": { "$ref": "#/components/schemas/MetricSource" },
+          "source": {
+            "$ref": "#/components/schemas/MetricSource"
+          },
           "observedAt": {
-            "type": ["string", "null"],
+            "type": [
+              "string",
+              "null"
+            ],
             "format": "date",
             "description": "Date of the latest available observation, null if the metric has no value"
           }
@@ -1138,20 +1786,45 @@
       },
       "MetricNormalization": {
         "type": "object",
-        "required": ["method", "version"],
+        "required": [
+          "method",
+          "version"
+        ],
         "properties": {
-          "method": { "type": "string" },
-          "version": { "type": "string" }
+          "method": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          }
         }
       },
       "MetricTranslation": {
         "type": "object",
-        "required": ["locale", "name", "description", "subject"],
+        "required": [
+          "locale",
+          "name",
+          "description",
+          "subject"
+        ],
         "properties": {
-          "locale": { "type": "string", "enum": ["fr", "en", "tr"] },
-          "name": { "type": "string" },
-          "description": { "type": "string" },
-          "subject": { "type": "string" }
+          "locale": {
+            "type": "string",
+            "enum": [
+              "fr",
+              "en",
+              "tr"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "subject": {
+            "type": "string"
+          }
         }
       },
       "MetricSource": {
@@ -1168,15 +1841,35 @@
           "version"
         ],
         "properties": {
-          "id": { "type": "string" },
-          "name": { "type": "string" },
-          "organization": { "type": "string" },
-          "url": { "type": "string", "format": "uri" },
-          "license": { "type": "string" },
-          "attribution": { "type": "string" },
-          "methodology": { "type": "string" },
-          "retrievedAt": { "type": "string", "format": "date" },
-          "version": { "type": "string" }
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "organization": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "license": {
+            "type": "string"
+          },
+          "attribution": {
+            "type": "string"
+          },
+          "methodology": {
+            "type": "string"
+          },
+          "retrievedAt": {
+            "type": "string",
+            "format": "date"
+          },
+          "version": {
+            "type": "string"
+          }
         }
       },
       "MetricValues": {
@@ -1184,12 +1877,18 @@
         "description": "Key = metricKey; value = object whose keys are neighborhood IDs. A requested metric without a value returns an empty object.",
         "additionalProperties": {
           "type": "object",
-          "additionalProperties": { "$ref": "#/components/schemas/MetricValue" }
+          "additionalProperties": {
+            "$ref": "#/components/schemas/MetricValue"
+          }
         }
       },
       "MetricValue": {
         "type": "object",
-        "required": ["raw", "normalized", "qualityFlag"],
+        "required": [
+          "raw",
+          "normalized",
+          "qualityFlag"
+        ],
         "properties": {
           "raw": {
             "type": "number",
@@ -1203,19 +1902,33 @@
           },
           "qualityFlag": {
             "type": "string",
-            "enum": ["ok", "estimated", "stale", "low_coverage", "inherited"],
+            "enum": [
+              "ok",
+              "estimated",
+              "stale",
+              "low_coverage",
+              "inherited"
+            ],
             "description": "Value quality; inherited means the value comes from the parent district"
           }
         }
       },
       "NeighborhoodMetrics": {
         "type": "object",
-        "required": ["neighborhoodId", "metrics"],
+        "required": [
+          "neighborhoodId",
+          "metrics"
+        ],
         "properties": {
-          "neighborhoodId": { "type": "integer", "format": "int64" },
+          "neighborhoodId": {
+            "type": "integer",
+            "format": "int64"
+          },
           "metrics": {
             "type": "array",
-            "items": { "$ref": "#/components/schemas/NeighborhoodMetric" }
+            "items": {
+              "$ref": "#/components/schemas/NeighborhoodMetric"
+            }
           }
         }
       },
@@ -1231,7 +1944,9 @@
           "source"
         ],
         "properties": {
-          "key": { "type": "string" },
+          "key": {
+            "type": "string"
+          },
           "raw": {
             "type": "number",
             "description": "Raw value in the metric's unit, without display rounding"
@@ -1244,28 +1959,60 @@
           },
           "qualityFlag": {
             "type": "string",
-            "enum": ["ok", "estimated", "stale", "low_coverage", "inherited"],
+            "enum": [
+              "ok",
+              "estimated",
+              "stale",
+              "low_coverage",
+              "inherited"
+            ],
             "description": "Value quality; inherited means the value comes from the parent district"
           },
-          "observedAt": { "type": "string", "format": "date" },
-          "referencePeriod": { "type": "string" },
-          "source": { "$ref": "#/components/schemas/NeighborhoodMetricSource" }
+          "observedAt": {
+            "type": "string",
+            "format": "date"
+          },
+          "referencePeriod": {
+            "type": "string"
+          },
+          "source": {
+            "$ref": "#/components/schemas/NeighborhoodMetricSource"
+          }
         }
       },
       "NeighborhoodMetricSource": {
         "type": "object",
-        "required": ["id", "name", "organization", "license", "attribution"],
+        "required": [
+          "id",
+          "name",
+          "organization",
+          "license",
+          "attribution"
+        ],
         "properties": {
-          "id": { "type": "string" },
-          "name": { "type": "string" },
-          "organization": { "type": "string" },
-          "license": { "type": "string" },
-          "attribution": { "type": "string" }
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "organization": {
+            "type": "string"
+          },
+          "license": {
+            "type": "string"
+          },
+          "attribution": {
+            "type": "string"
+          }
         }
       },
       "ApiError": {
         "type": "object",
-        "required": ["code", "errors"],
+        "required": [
+          "code",
+          "errors"
+        ],
         "properties": {
           "code": {
             "type": "string",
@@ -1273,107 +2020,899 @@
           },
           "errors": {
             "type": "array",
-            "items": { "type": "string" }
+            "items": {
+              "type": "string"
+            }
           }
         }
       },
       "CsrfResponse": {
         "type": "object",
-        "required": ["token"],
+        "required": [
+          "token"
+        ],
         "properties": {
-          "token": { "type": "string" }
+          "token": {
+            "type": "string"
+          }
         }
       },
       "RegisterRequest": {
         "type": "object",
-        "required": ["email", "displayName", "password", "locale"],
+        "required": [
+          "email",
+          "displayName",
+          "password",
+          "locale"
+        ],
         "properties": {
-          "email": { "type": "string", "format": "email", "maxLength": 256 },
-          "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
-          "password": { "type": "string", "minLength": 12, "maxLength": 256 },
+          "email": {
+            "type": "string",
+            "format": "email",
+            "maxLength": 256
+          },
+          "displayName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "password": {
+            "type": "string",
+            "minLength": 12,
+            "maxLength": 256
+          },
           "locale": {
-            "type": ["string", "null"],
-            "enum": ["fr", "en", "tr", "ar", null],
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fr",
+              "en",
+              "tr",
+              "ar",
+              null
+            ],
             "description": "Preferred email language; the API defaults to fr when unknown"
           }
         }
       },
       "RegisterResponse": {
         "type": "object",
-        "required": ["status"],
+        "required": [
+          "status"
+        ],
         "properties": {
-          "status": { "type": "string", "const": "confirmation_sent" }
+          "status": {
+            "type": "string",
+            "const": "confirmation_sent"
+          }
         }
       },
       "ConfirmEmailRequest": {
         "type": "object",
-        "required": ["userId", "token"],
+        "required": [
+          "userId",
+          "token"
+        ],
         "properties": {
-          "userId": { "type": "string" },
-          "token": { "type": "string" }
+          "userId": {
+            "type": "string"
+          },
+          "token": {
+            "type": "string"
+          }
         }
       },
       "LoginRequest": {
         "type": "object",
-        "required": ["email", "password"],
+        "required": [
+          "email",
+          "password"
+        ],
         "properties": {
-          "email": { "type": "string", "format": "email" },
-          "password": { "type": "string" }
+          "email": {
+            "type": "string",
+            "format": "email"
+          },
+          "password": {
+            "type": "string"
+          }
         }
       },
       "MeResponse": {
         "type": "object",
-        "required": ["userId", "email", "displayName", "locale", "isDemo", "isAdmin"],
+        "required": [
+          "userId",
+          "email",
+          "displayName",
+          "locale",
+          "isDemo",
+          "isAdmin"
+        ],
         "properties": {
-          "userId": { "type": "string" },
-          "email": { "type": "string" },
-          "displayName": { "type": "string" },
-          "locale": { "type": "string" },
-          "isDemo": { "type": "boolean" },
-          "isAdmin": { "type": "boolean" }
+          "userId": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "locale": {
+            "type": "string"
+          },
+          "isDemo": {
+            "type": "boolean"
+          },
+          "isAdmin": {
+            "type": "boolean"
+          }
         }
       },
       "FavoriteResponse": {
         "type": "object",
-        "required": ["targetType", "targetId", "createdAt"],
+        "required": [
+          "targetType",
+          "targetId",
+          "createdAt"
+        ],
         "properties": {
-          "targetType": { "type": "string", "const": "neighborhood" },
-          "targetId": { "type": "string" },
-          "name": { "type": ["string", "null"] },
-          "district": { "type": ["string", "null"] },
-          "createdAt": { "type": "string", "format": "date-time" }
+          "targetType": {
+            "type": "string",
+            "const": "neighborhood"
+          },
+          "targetId": {
+            "type": "string"
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "district": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
         }
       },
       "FavoritesResponse": {
         "type": "object",
-        "required": ["items"],
+        "required": [
+          "items"
+        ],
         "properties": {
           "items": {
             "type": "array",
-            "items": { "$ref": "#/components/schemas/FavoriteResponse" }
+            "items": {
+              "$ref": "#/components/schemas/FavoriteResponse"
+            }
           }
         }
       },
       "AdminUserResponse": {
         "type": "object",
-        "required": ["userId", "email", "displayName", "createdAt", "emailConfirmed", "isDemo", "isAdmin"],
+        "required": [
+          "userId",
+          "email",
+          "displayName",
+          "createdAt",
+          "emailConfirmed",
+          "isDemo",
+          "isAdmin"
+        ],
         "properties": {
-          "userId": { "type": "string" },
-          "email": { "type": "string" },
-          "displayName": { "type": "string" },
-          "createdAt": { "type": "string", "format": "date-time" },
-          "emailConfirmed": { "type": "boolean" },
-          "isDemo": { "type": "boolean" },
-          "isAdmin": { "type": "boolean" }
+          "userId": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "emailConfirmed": {
+            "type": "boolean"
+          },
+          "isDemo": {
+            "type": "boolean"
+          },
+          "isAdmin": {
+            "type": "boolean"
+          }
         }
       },
       "AdminUsersResponse": {
         "type": "object",
-        "required": ["items"],
+        "required": [
+          "items"
+        ],
         "properties": {
           "items": {
             "type": "array",
-            "items": { "$ref": "#/components/schemas/AdminUserResponse" }
+            "items": {
+              "$ref": "#/components/schemas/AdminUserResponse"
+            }
+          }
+        }
+      },
+      "ProblemDetails": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "instance": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string",
+            "description": "Code stable : metrics_required, unknown_metric, city_not_found, neighborhood_not_found, database_unavailable, internal_error, invalid_request, preferences_required, too_many_preferences, invalid_preference, duplicate_metric, invalid_weight, invalid_target, no_scorable_preference, invalid_limit, invalid_city, invalid_text, invalid_reference, invalid_adjustment, duplicate_adjustment, too_many_adjustments, reference_not_found, no_scorable_reference, ai_disabled, ai_unavailable, ai_busy, invalid_session, invalid_map_context, invalid_suggestion, invalid_request_id, job_already_running, job_not_found"
+          }
+        }
+      },
+      "ChatTurnRequest": {
+        "type": "object",
+        "required": [
+          "sessionId",
+          "text",
+          "mapContext"
+        ],
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Opaque client-generated session id (not a secret), used only to attach the previous understood criteria"
+          },
+          "text": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 500,
+            "description": "The person's own words; the server never receives criteria"
+          },
+          "locale": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fr",
+              "en",
+              "tr",
+              null
+            ],
+            "description": "Interface language for the judgment model; defaults to fr"
+          },
+          "mapContext": {
+            "type": "object",
+            "required": [
+              "cityId"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "cityId": {
+                "type": "integer",
+                "format": "int32",
+                "minimum": 1,
+                "maximum": 81,
+                "description": "Province plate code (1-81); the only accepted key"
+              }
+            }
+          },
+          "clientRequestId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 100,
+            "description": "Idempotency key: the same value returns the same job"
+          },
+          "suggestionKey": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "calm",
+              "cafes",
+              "metro",
+              null
+            ],
+            "description": "Predefined suggestion; runs fixed criteria through the engine without calling the model"
+          }
+        }
+      },
+      "ChatTurnAcceptedResponse": {
+        "type": "object",
+        "required": [
+          "jobId",
+          "status",
+          "queuePosition"
+        ],
+        "properties": {
+          "jobId": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "queued",
+              "running"
+            ]
+          },
+          "queuePosition": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Number of queued jobs ahead of this one; 0 means next"
+          }
+        }
+      },
+      "AiJobResponse": {
+        "type": "object",
+        "required": [
+          "jobId",
+          "status",
+          "queuePosition"
+        ],
+        "properties": {
+          "jobId": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "queued",
+              "running",
+              "done",
+              "failed",
+              "cancelled"
+            ]
+          },
+          "stage": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "gates",
+              "understanding",
+              "wish",
+              "matching",
+              null
+            ],
+            "description": "Current pipeline stage while the job runs"
+          },
+          "queuePosition": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "result": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ChatTurnResult"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "error": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AiJobError"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "AiJobError": {
+        "type": "object",
+        "required": [
+          "code",
+          "detail"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Stable code: ai_timeout, ai_unavailable, not_a_neighborhood_request, no_metrics, city_not_found, invalid_city, database_unavailable, internal"
+          },
+          "detail": {
+            "type": "string"
+          }
+        }
+      },
+      "ChatTurnResult": {
+        "type": "object",
+        "required": [
+          "message",
+          "actions",
+          "matches",
+          "coverage",
+          "methodVersion"
+        ],
+        "properties": {
+          "message": {
+            "type": "string",
+            "description": "Composed by server-side templates from computed results; never written by the model"
+          },
+          "matches": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ChatMatch"
+            }
+          },
+          "reference": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ChatReference"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "coverage": {
+            "$ref": "#/components/schemas/ChatCoverage"
+          },
+          "actions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ChatAction"
+            }
+          },
+          "methodVersion": {
+            "type": "string",
+            "example": "preferences-v5"
+          }
+        }
+      },
+      "ChatMatch": {
+        "type": "object",
+        "required": [
+          "neighborhoodId",
+          "name",
+          "districtName",
+          "matchPercent",
+          "isPartial",
+          "reasons",
+          "limits"
+        ],
+        "properties": {
+          "neighborhoodId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "name": {
+            "type": "string"
+          },
+          "districtName": {
+            "type": "string"
+          },
+          "matchPercent": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "isPartial": {
+            "type": "boolean",
+            "description": "True when some criteria could not be evaluated for this neighborhood"
+          },
+          "reasons": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ChatReason"
+            }
+          },
+          "limits": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ChatReason"
+            }
+          }
+        }
+      },
+      "ChatReason": {
+        "type": "object",
+        "required": [
+          "metricKey",
+          "effect"
+        ],
+        "properties": {
+          "metricKey": {
+            "type": "string"
+          },
+          "effect": {
+            "type": "string",
+            "enum": [
+              "positive",
+              "negative"
+            ]
+          }
+        }
+      },
+      "ChatReference": {
+        "type": "object",
+        "required": [
+          "name",
+          "level",
+          "profile"
+        ],
+        "properties": {
+          "neighborhoodId": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "Absent for a district reference"
+          },
+          "name": {
+            "type": "string"
+          },
+          "districtName": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "level": {
+            "type": "string",
+            "enum": [
+              "neighborhood",
+              "district"
+            ]
+          },
+          "profile": {
+            "type": "string",
+            "enum": [
+              "own",
+              "district_weighted_mean"
+            ]
+          }
+        }
+      },
+      "ChatCoverage": {
+        "type": "object",
+        "required": [
+          "approximated",
+          "uncertain",
+          "conflicts",
+          "notCovered"
+        ],
+        "properties": {
+          "approximated": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Concept keys understood approximately (calm, lively, family, student, everyday); they are not metric keys"
+          },
+          "uncertain": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ChatClarification"
+            }
+          },
+          "conflicts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Metric keys mentioned with contradictory directions"
+          },
+          "notCovered": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ChatNotCovered"
+            },
+            "description": "Requested aspects the MVP cannot measure"
+          }
+        }
+      },
+      "ChatClarification": {
+        "type": "object",
+        "required": [
+          "metricKey"
+        ],
+        "properties": {
+          "metricKey": {
+            "type": "string"
+          }
+        }
+      },
+      "ChatNotCovered": {
+        "type": "object",
+        "required": [
+          "topic"
+        ],
+        "properties": {
+          "topic": {
+            "type": "string",
+            "example": "price"
+          }
+        }
+      },
+      "ChatAction": {
+        "type": "object",
+        "required": [
+          "type",
+          "code",
+          "options",
+          "metricKeys"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "ask",
+              "showMatches",
+              "openCard",
+              "fitBounds"
+            ]
+          },
+          "code": {
+            "type": "string",
+            "description": "Stable code interpreted by the client: clarify, direction_uncertain, reference_ambiguous, reference_not_found, unsupported_price, not_matching; empty for openCard and fitBounds"
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ChatActionOption"
+            }
+          },
+          "metricKeys": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "ChatActionOption": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "level"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "name": {
+            "type": "string"
+          },
+          "districtName": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "level": {
+            "type": "string",
+            "enum": [
+              "district",
+              "neighborhood"
+            ]
+          }
+        }
+      },
+      "MatchRequest": {
+        "type": "object",
+        "required": [
+          "cityId"
+        ],
+        "properties": {
+          "cityId": {
+            "type": "integer",
+            "description": "Code de plaque de la province (1 à 81)"
+          },
+          "preferences": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/MatchPreferenceRequest"
+            }
+          },
+          "limit": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1,
+            "maximum": 100
+          },
+          "reference": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MatchReferenceRequest"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "MatchPreferenceRequest": {
+        "type": "object",
+        "properties": {
+          "metricKey": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "weight": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "target": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "high",
+              "low",
+              "any",
+              null
+            ]
+          }
+        }
+      },
+      "MatchAdjustmentRequest": {
+        "type": "object",
+        "properties": {
+          "metricKey": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "adjustment": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "same",
+              "more",
+              "less",
+              null
+            ]
+          }
+        }
+      },
+      "MatchReferenceRequest": {
+        "type": "object",
+        "required": [
+          "neighborhoodId"
+        ],
+        "properties": {
+          "neighborhoodId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "adjustments": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/MatchAdjustmentRequest"
+            }
+          }
+        }
+      },
+      "MatchResponse": {
+        "type": "object",
+        "required": [
+          "results",
+          "methodVersion"
+        ],
+        "properties": {
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MatchResult"
+            }
+          },
+          "methodVersion": {
+            "type": "string",
+            "example": "match-v1"
+          }
+        }
+      },
+      "MatchResult": {
+        "type": "object",
+        "required": [
+          "neighborhoodId",
+          "score",
+          "coverage",
+          "isPartial",
+          "contributions",
+          "strengths",
+          "weaknesses"
+        ],
+        "properties": {
+          "neighborhoodId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "score": {
+            "type": "number"
+          },
+          "coverage": {
+            "type": "number"
+          },
+          "isPartial": {
+            "type": "boolean"
+          },
+          "contributions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MatchContribution"
+            }
+          },
+          "strengths": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "weaknesses": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "MatchContribution": {
+        "type": "object",
+        "required": [
+          "metricKey",
+          "contribution",
+          "normalized"
+        ],
+        "properties": {
+          "metricKey": {
+            "type": "string"
+          },
+          "contribution": {
+            "type": "number"
+          },
+          "normalized": {
+            "type": "number"
           }
         }
       },
@@ -1391,40 +2930,98 @@
           "isMine"
         ],
         "properties": {
-          "id": { "type": "integer", "format": "int64" },
-          "targetId": { "type": "string" },
-          "authorDisplayName": { "type": "string" },
-          "rating": { "type": "integer", "minimum": 1, "maximum": 5 },
-          "tags": { "type": "array", "items": { "type": "string" } },
-          "body": { "type": "string" },
-          "createdAt": { "type": "string", "format": "date-time" },
-          "updatedAt": { "type": "string", "format": "date-time" },
-          "isMine": { "type": "boolean" }
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "targetId": {
+            "type": "string"
+          },
+          "authorDisplayName": {
+            "type": "string"
+          },
+          "rating": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "body": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "isMine": {
+            "type": "boolean"
+          }
         }
       },
       "NeighborhoodReviewsResponse": {
         "type": "object",
-        "required": ["targetId", "totalCount", "averageRating", "reviews"],
+        "required": [
+          "targetId",
+          "totalCount",
+          "averageRating",
+          "reviews"
+        ],
         "properties": {
-          "targetId": { "type": "string" },
-          "totalCount": { "type": "integer" },
-          "averageRating": { "type": ["number", "null"] },
+          "targetId": {
+            "type": "string"
+          },
+          "totalCount": {
+            "type": "integer"
+          },
+          "averageRating": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
           "reviews": {
             "type": "array",
-            "items": { "$ref": "#/components/schemas/ReviewResponse" }
+            "items": {
+              "$ref": "#/components/schemas/ReviewResponse"
+            }
           }
         }
       },
       "UpsertReviewRequest": {
         "type": "object",
-        "required": ["rating", "body"],
+        "required": [
+          "rating",
+          "body"
+        ],
         "properties": {
-          "rating": { "type": "integer", "minimum": 1, "maximum": 5 },
-          "tags": {
-            "type": ["array", "null"],
-            "items": { "type": "string" }
+          "rating": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
           },
-          "body": { "type": "string", "minLength": 1, "maxLength": 280 }
+          "tags": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "body": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 280
+          }
         }
       },
       "TrendingNeighborhoodResponse": {
@@ -1439,37 +3036,46 @@
           "latestReviewAt"
         ],
         "properties": {
-          "neighborhoodId": { "type": "integer", "format": "int64" },
-          "name": { "type": "string" },
-          "districtName": { "type": "string" },
-          "reviewCount": { "type": "integer" },
-          "averageRating": { "type": "number" },
-          "score": { "type": "number" },
-          "latestReviewAt": { "type": "string", "format": "date-time" }
+          "neighborhoodId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "name": {
+            "type": "string"
+          },
+          "districtName": {
+            "type": "string"
+          },
+          "reviewCount": {
+            "type": "integer"
+          },
+          "averageRating": {
+            "type": "number"
+          },
+          "score": {
+            "type": "number"
+          },
+          "latestReviewAt": {
+            "type": "string",
+            "format": "date-time"
+          }
         }
       },
       "TrendingResponse": {
         "type": "object",
-        "required": ["items", "methodVersion"],
+        "required": [
+          "items",
+          "methodVersion"
+        ],
         "properties": {
           "items": {
             "type": "array",
-            "items": { "$ref": "#/components/schemas/TrendingNeighborhoodResponse" }
+            "items": {
+              "$ref": "#/components/schemas/TrendingNeighborhoodResponse"
+            }
           },
-          "methodVersion": { "type": "string" }
-        }
-      },
-      "ProblemDetails": {
-        "type": "object",
-        "properties": {
-          "type": { "type": "string" },
-          "title": { "type": "string" },
-          "status": { "type": "integer" },
-          "detail": { "type": "string" },
-          "instance": { "type": "string" },
-          "code": {
-            "type": "string",
-            "description": "Code stable : metrics_required, unknown_metric, city_not_found, neighborhood_not_found, database_unavailable, internal_error"
+          "methodVersion": {
+            "type": "string"
           }
         }
       }

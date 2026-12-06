@@ -1519,14 +1519,14 @@
       "filename": "src/features/metrics/metric-presentation.ts",
       "loc": {
         "start": {
-          "line": 105,
+          "line": 112,
           "column": 13,
-          "index": 3720
+          "index": 4021
         },
         "end": {
-          "line": 105,
+          "line": 112,
           "column": 95,
-          "index": 3802
+          "index": 4103
         }
       },
       "project": "",
@@ -1548,14 +1548,14 @@
       "filename": "src/features/metrics/metric-presentation.ts",
       "loc": {
         "start": {
-          "line": 107,
+          "line": 114,
           "column": 13,
-          "index": 3839
+          "index": 4140
         },
         "end": {
-          "line": 107,
+          "line": 114,
           "column": 70,
-          "index": 3896
+          "index": 4197
         }
       },
       "project": "",
@@ -1577,14 +1577,14 @@
       "filename": "src/features/metrics/metric-presentation.ts",
       "loc": {
         "start": {
-          "line": 109,
+          "line": 116,
           "column": 13,
-          "index": 3929
+          "index": 4230
         },
         "end": {
-          "line": 109,
+          "line": 116,
           "column": 70,
-          "index": 3986
+          "index": 4287
         }
       },
       "project": "",
@@ -1606,14 +1606,14 @@
       "filename": "src/features/metrics/metric-presentation.ts",
       "loc": {
         "start": {
-          "line": 111,
+          "line": 118,
           "column": 13,
-          "index": 4026
+          "index": 4327
         },
         "end": {
-          "line": 111,
+          "line": 118,
           "column": 84,
-          "index": 4097
+          "index": 4398
         }
       },
       "project": "",
@@ -1635,14 +1635,14 @@
       "filename": "src/features/metrics/metric-presentation.ts",
       "loc": {
         "start": {
-          "line": 113,
+          "line": 120,
           "column": 13,
-          "index": 4127
+          "index": 4428
         },
         "end": {
-          "line": 113,
+          "line": 120,
           "column": 65,
-          "index": 4179
+          "index": 4480
         }
       },
       "project": "",
@@ -1859,9 +1859,9 @@
     },
     {
       "hashToLeaf": {
-        "09+5gagG95MCqtLZS5L73w==": {
+        "efIYgDlxZ1l9J6MmS9FGiA==": {
           "desc": "Empty state of the active criteria group in the lens panel",
-          "text": "Aucun critère actif : ajoute-les depuis le chat."
+          "text": "Aucun critère actif : décris un quartier dans le chat."
         }
       },
       "filename": "src/features/map-view/lens-panel.tsx",
@@ -1874,7 +1874,7 @@
         "end": {
           "line": 295,
           "column": 24,
-          "index": 10022
+          "index": 10028
         }
       },
       "project": "",
@@ -1882,7 +1882,7 @@
         "m": [],
         "t": {
           "desc": "Empty state of the active criteria group in the lens panel",
-          "text": "Aucun critère actif : ajoute-les depuis le chat."
+          "text": "Aucun critère actif : décris un quartier dans le chat."
         }
       }
     },
@@ -1898,12 +1898,12 @@
         "start": {
           "line": 306,
           "column": 16,
-          "index": 10445
+          "index": 10451
         },
         "end": {
           "line": 306,
           "column": 96,
-          "index": 10525
+          "index": 10531
         }
       },
       "project": "",
@@ -1927,12 +1927,12 @@
         "start": {
           "line": 309,
           "column": 16,
-          "index": 10657
+          "index": 10663
         },
         "end": {
           "line": 311,
           "column": 22,
-          "index": 10804
+          "index": 10810
         }
       },
       "project": "",
@@ -5086,14 +5086,14 @@
       "filename": "src/features/chat-view/chat-composer.tsx",
       "loc": {
         "start": {
-          "line": 46,
+          "line": 50,
           "column": 20,
-          "index": 1319
+          "index": 1488
         },
         "end": {
-          "line": 49,
+          "line": 53,
           "column": 9,
-          "index": 1432
+          "index": 1601
         }
       },
       "project": "",
@@ -5115,14 +5115,14 @@
       "filename": "src/features/chat-view/chat-composer.tsx",
       "loc": {
         "start": {
-          "line": 50,
+          "line": 54,
           "column": 21,
-          "index": 1455
+          "index": 1624
         },
         "end": {
-          "line": 53,
+          "line": 57,
           "column": 9,
-          "index": 1601
+          "index": 1770
         }
       },
       "project": "",
@@ -5144,14 +5144,14 @@
       "filename": "src/features/chat-view/chat-composer.tsx",
       "loc": {
         "start": {
-          "line": 60,
+          "line": 64,
           "column": 20,
-          "index": 1909
+          "index": 2138
         },
         "end": {
-          "line": 60,
+          "line": 64,
           "column": 67,
-          "index": 1956
+          "index": 2185
         }
       },
       "project": "",
@@ -5165,117 +5165,1364 @@
     },
     {
       "hashToLeaf": {
-        "FN+wqTB8/wsgiZf05cKS2A==": {
-          "desc": "Label of the café density stat on a sample result",
-          "text": "Cafés / km²"
+        "cVE3yhZt99fRUGA8aunM1Q==": {
+          "desc": "Chat error when the decision model is disabled on the server",
+          "text": "Le chat est désactivé sur cette instance. La carte et la vue Données restent disponibles."
         }
       },
-      "filename": "src/features/chat-view/chat-view.tsx",
+      "filename": "src/features/chat-view/chat-copy.ts",
       "loc": {
         "start": {
-          "line": 26,
+          "line": 10,
           "column": 13,
-          "index": 923
+          "index": 270
         },
         "end": {
-          "line": 26,
-          "column": 84,
-          "index": 994
+          "line": 13,
+          "column": 7,
+          "index": 455
         }
       },
       "project": "",
       "jsfbt": {
         "m": [],
         "t": {
-          "desc": "Label of the café density stat on a sample result",
-          "text": "Cafés / km²"
+          "desc": "Chat error when the decision model is disabled on the server",
+          "text": "Le chat est désactivé sur cette instance. La carte et la vue Données restent disponibles."
         }
       }
     },
     {
       "hashToLeaf": {
-        "gq5Hd6vksdAdU1FqO/LFyA==": {
-          "desc": "Label of the walking distance to the metro stat",
-          "text": "Métro à pied"
+        "P4JeKh5cJPw2UpDyRB7RWA==": {
+          "desc": "Chat error when the decision model cannot be reached",
+          "text": "L'assistant est indisponible pour le moment. La carte et la vue Données restent disponibles."
         }
       },
-      "filename": "src/features/chat-view/chat-view.tsx",
+      "filename": "src/features/chat-view/chat-copy.ts",
       "loc": {
         "start": {
-          "line": 31,
+          "line": 15,
           "column": 13,
-          "index": 1075
+          "index": 497
         },
         "end": {
-          "line": 31,
-          "column": 83,
-          "index": 1145
+          "line": 18,
+          "column": 7,
+          "index": 677
         }
       },
       "project": "",
       "jsfbt": {
         "m": [],
         "t": {
-          "desc": "Label of the walking distance to the metro stat",
-          "text": "Métro à pied"
+          "desc": "Chat error when the decision model cannot be reached",
+          "text": "L'assistant est indisponible pour le moment. La carte et la vue Données restent disponibles."
         }
       }
     },
     {
       "hashToLeaf": {
-        "vqF1S1fLWN03MZzaYmQN8g==": {
-          "desc": "Label of the green cover stat on a sample result",
-          "text": "Verdure"
+        "oVdL7WHGczSAIODyy8RXZQ==": {
+          "desc": "Chat error when the bounded job queue is full",
+          "text": "Trop de demandes sont déjà en cours. Réessaie dans un instant."
         }
       },
-      "filename": "src/features/chat-view/chat-view.tsx",
+      "filename": "src/features/chat-view/chat-copy.ts",
       "loc": {
         "start": {
-          "line": 36,
+          "line": 20,
           "column": 13,
-          "index": 1226
+          "index": 712
         },
         "end": {
-          "line": 36,
-          "column": 79,
-          "index": 1292
+          "line": 23,
+          "column": 7,
+          "index": 855
         }
       },
       "project": "",
       "jsfbt": {
         "m": [],
         "t": {
-          "desc": "Label of the green cover stat on a sample result",
-          "text": "Verdure"
+          "desc": "Chat error when the bounded job queue is full",
+          "text": "Trop de demandes sont déjà en cours. Réessaie dans un instant."
         }
       }
     },
     {
       "hashToLeaf": {
-        "xTYA4KetEEp8l8LAFk/8ow==": {
-          "desc": "Label of the button removing a search criterion chip",
-          "text": "Retirer ce critère"
+        "kn9Fa55P8wPjQEK04tsnjQ==": {
+          "desc": "Chat error when the analysis exceeds its deadline",
+          "text": "L'analyse a pris trop de temps. Réessaie avec une demande plus courte."
         }
       },
-      "filename": "src/features/chat-view/chat-view.tsx",
+      "filename": "src/features/chat-view/chat-copy.ts",
+      "loc": {
+        "start": {
+          "line": 25,
+          "column": 13,
+          "index": 893
+        },
+        "end": {
+          "line": 28,
+          "column": 7,
+          "index": 1048
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Chat error when the analysis exceeds its deadline",
+          "text": "L'analyse a pris trop de temps. Réessaie avec une demande plus courte."
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "7YEgsEjSCf99rHWFjEjUUQ==": {
+          "desc": "Chat error when the message is not a neighborhood request",
+          "text": "Ce message ne décrit pas un quartier où vivre. Décris l'ambiance, les commerces ou les transports qui comptent pour toi."
+        }
+      },
+      "filename": "src/features/chat-view/chat-copy.ts",
+      "loc": {
+        "start": {
+          "line": 30,
+          "column": 13,
+          "index": 1102
+        },
+        "end": {
+          "line": 33,
+          "column": 7,
+          "index": 1315
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Chat error when the message is not a neighborhood request",
+          "text": "Ce message ne décrit pas un quartier où vivre. Décris l'ambiance, les commerces ou les transports qui comptent pour toi."
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "1qn4ffJYDKGZvUsdDIcMUw==": {
+          "desc": "Chat error when the message length is invalid",
+          "text": "Décris ta recherche en quelques mots, entre 3 et 500 caractères."
+        }
+      },
+      "filename": "src/features/chat-view/chat-copy.ts",
+      "loc": {
+        "start": {
+          "line": 35,
+          "column": 13,
+          "index": 1355
+        },
+        "end": {
+          "line": 38,
+          "column": 7,
+          "index": 1500
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Chat error when the message length is invalid",
+          "text": "Décris ta recherche en quelques mots, entre 3 et 500 caractères."
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "aDME9wJb+ciY5XMUqzb9Lw==": {
+          "desc": "Chat error when the city plate code is invalid",
+          "text": "Cette ville n'est pas disponible pour le moment."
+        }
+      },
+      "filename": "src/features/chat-view/chat-copy.ts",
+      "loc": {
+        "start": {
+          "line": 40,
+          "column": 13,
+          "index": 1540
+        },
+        "end": {
+          "line": 43,
+          "column": 7,
+          "index": 1670
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Chat error when the city plate code is invalid",
+          "text": "Cette ville n'est pas disponible pour le moment."
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "iR9w/y7rNvFsxrxIcEgGUA==": {
+          "desc": "Chat error when the city does not exist in the database",
+          "text": "Cette ville n'est pas encore publiée."
+        }
+      },
+      "filename": "src/features/chat-view/chat-copy.ts",
+      "loc": {
+        "start": {
+          "line": 45,
+          "column": 13,
+          "index": 1712
+        },
+        "end": {
+          "line": 48,
+          "column": 7,
+          "index": 1840
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Chat error when the city does not exist in the database",
+          "text": "Cette ville n'est pas encore publiée."
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "Dp88cb73e/YdXNMvTdyOtQ==": {
+          "desc": "Chat error when the database is unavailable",
+          "text": "Les données ne sont pas joignables pour le moment. Réessaie dans un instant."
+        }
+      },
+      "filename": "src/features/chat-view/chat-copy.ts",
       "loc": {
         "start": {
           "line": 50,
-          "column": 22,
-          "index": 1651
+          "column": 13,
+          "index": 1888
         },
         "end": {
           "line": 53,
-          "column": 3,
-          "index": 1745
+          "column": 7,
+          "index": 2043
         }
       },
       "project": "",
       "jsfbt": {
         "m": [],
         "t": {
-          "desc": "Label of the button removing a search criterion chip",
-          "text": "Retirer ce critère"
+          "desc": "Chat error when the database is unavailable",
+          "text": "Les données ne sont pas joignables pour le moment. Réessaie dans un instant."
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "D0n+k4MkEpL4BwlcY1Ry2A==": {
+          "desc": "Chat error when the polled job has expired",
+          "text": "Ce résultat a expiré. Relance la recherche."
+        }
+      },
+      "filename": "src/features/chat-view/chat-copy.ts",
+      "loc": {
+        "start": {
+          "line": 55,
+          "column": 13,
+          "index": 2084
+        },
+        "end": {
+          "line": 58,
+          "column": 7,
+          "index": 2205
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Chat error when the polled job has expired",
+          "text": "Ce résultat a expiré. Relance la recherche."
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "QSc3sFZPYfHp+kFz3tszhw==": {
+          "desc": "Chat error when the network request fails",
+          "text": "Impossible de joindre le serveur. Vérifie ta connexion puis réessaie."
+        }
+      },
+      "filename": "src/features/chat-view/chat-copy.ts",
+      "loc": {
+        "start": {
+          "line": 60,
+          "column": 13,
+          "index": 2246
+        },
+        "end": {
+          "line": 63,
+          "column": 7,
+          "index": 2392
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Chat error when the network request fails",
+          "text": "Impossible de joindre le serveur. Vérifie ta connexion puis réessaie."
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "UyksqmFFZPI9ogRm7XekcQ==": {
+          "desc": "Generic chat error message",
+          "text": "Une erreur inattendue est survenue. Réessaie dans un instant."
+        }
+      },
+      "filename": "src/features/chat-view/chat-copy.ts",
+      "loc": {
+        "start": {
+          "line": 65,
+          "column": 13,
+          "index": 2420
+        },
+        "end": {
+          "line": 68,
+          "column": 7,
+          "index": 2543
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Generic chat error message",
+          "text": "Une erreur inattendue est survenue. Réessaie dans un instant."
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "ie525xTP0mEJJatSk8YKpg==": {
+          "desc": "Chat job stage: gates",
+          "text": "Je vérifie que ta demande parle bien d'un quartier…"
+        }
+      },
+      "filename": "src/features/chat-view/chat-copy.ts",
+      "loc": {
+        "start": {
+          "line": 75,
+          "column": 13,
+          "index": 2675
+        },
+        "end": {
+          "line": 75,
+          "column": 96,
+          "index": 2758
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Chat job stage: gates",
+          "text": "Je vérifie que ta demande parle bien d'un quartier…"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "p7ofJKC46YvwZqTEChycVQ==": {
+          "desc": "Chat job stage: understanding the criteria",
+          "text": "Je repère ce qui compte pour toi et dans quel sens…"
+        }
+      },
+      "filename": "src/features/chat-view/chat-copy.ts",
+      "loc": {
+        "start": {
+          "line": 77,
+          "column": 13,
+          "index": 2799
+        },
+        "end": {
+          "line": 80,
+          "column": 7,
+          "index": 2928
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Chat job stage: understanding the criteria",
+          "text": "Je repère ce qui compte pour toi et dans quel sens…"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "DE1YlPwSzqNpwn7YUZhJ3g==": {
+          "desc": "Chat job stage: reading the wishes",
+          "text": "Je vérifie ce que tu veux retrouver ou éviter…"
+        }
+      },
+      "filename": "src/features/chat-view/chat-copy.ts",
+      "loc": {
+        "start": {
+          "line": 82,
+          "column": 13,
+          "index": 2960
+        },
+        "end": {
+          "line": 85,
+          "column": 7,
+          "index": 3076
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Chat job stage: reading the wishes",
+          "text": "Je vérifie ce que tu veux retrouver ou éviter…"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "musQig7ARMaM5ooVKLW2OQ==": {
+          "desc": "Chat job stage: matching",
+          "text": "Je classe les quartiers…"
+        }
+      },
+      "filename": "src/features/chat-view/chat-copy.ts",
+      "loc": {
+        "start": {
+          "line": 87,
+          "column": 13,
+          "index": 3112
+        },
+        "end": {
+          "line": 87,
+          "column": 72,
+          "index": 3171
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Chat job stage: matching",
+          "text": "Je classe les quartiers…"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "hJH3pXhwEtzvyq9MPD3N8Q==": {
+          "desc": "Chat job stage while queued",
+          "text": "J'analyse ta demande…"
+        }
+      },
+      "filename": "src/features/chat-view/chat-copy.ts",
+      "loc": {
+        "start": {
+          "line": 89,
+          "column": 13,
+          "index": 3199
+        },
+        "end": {
+          "line": 89,
+          "column": 72,
+          "index": 3258
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Chat job stage while queued",
+          "text": "J'analyse ta demande…"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "3GUC6SY/shiTjTmSVpFTuA==": {
+          "desc": "Clarification answer meaning more of a metric",
+          "text": "plus de"
+        }
+      },
+      "filename": "src/features/chat-view/chat-copy.ts",
+      "loc": {
+        "start": {
+          "line": 108,
+          "column": 13,
+          "index": 3788
+        },
+        "end": {
+          "line": 108,
+          "column": 76,
+          "index": 3851
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Clarification answer meaning more of a metric",
+          "text": "plus de"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "Xz9emHa+Dn2dZOhFWt0yng==": {
+          "desc": "Clarification answer meaning less of a metric",
+          "text": "moins de"
+        }
+      },
+      "filename": "src/features/chat-view/chat-copy.ts",
+      "loc": {
+        "start": {
+          "line": 110,
+          "column": 13,
+          "index": 3882
+        },
+        "end": {
+          "line": 110,
+          "column": 77,
+          "index": 3946
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Clarification answer meaning less of a metric",
+          "text": "moins de"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "lU9WcrHfC1zl4e4ouyQNAg==": {
+          "desc": "Clarification answer meaning no preference on a metric",
+          "text": "aucune préférence sur"
+        }
+      },
+      "filename": "src/features/chat-view/chat-copy.ts",
+      "loc": {
+        "start": {
+          "line": 112,
+          "column": 13,
+          "index": 3977
+        },
+        "end": {
+          "line": 112,
+          "column": 99,
+          "index": 4063
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Clarification answer meaning no preference on a metric",
+          "text": "aucune préférence sur"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "4w4ODyggiD8BgDqOXpVidA==": {
+          "desc": "Aspect the MVP cannot measure yet",
+          "text": "le prix"
+        }
+      },
+      "filename": "src/features/chat-view/chat-copy.ts",
+      "loc": {
+        "start": {
+          "line": 133,
+          "column": 11,
+          "index": 4551
+        },
+        "end": {
+          "line": 133,
+          "column": 62,
+          "index": 4602
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Aspect the MVP cannot measure yet",
+          "text": "le prix"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "s8B0ueoClofV0DCSbgIr+w==": {
+          "desc": "Approximated concept: a calm neighborhood",
+          "text": "le calme"
+        }
+      },
+      "filename": "src/features/chat-view/chat-copy.ts",
+      "loc": {
+        "start": {
+          "line": 142,
+          "column": 13,
+          "index": 4764
+        },
+        "end": {
+          "line": 142,
+          "column": 73,
+          "index": 4824
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Approximated concept: a calm neighborhood",
+          "text": "le calme"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "eVlyXby71peKHi3DZeRJkQ==": {
+          "desc": "Approximated concept: a lively neighborhood",
+          "text": "l'animation"
+        }
+      },
+      "filename": "src/features/chat-view/chat-copy.ts",
+      "loc": {
+        "start": {
+          "line": 144,
+          "column": 13,
+          "index": 4858
+        },
+        "end": {
+          "line": 144,
+          "column": 78,
+          "index": 4923
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Approximated concept: a lively neighborhood",
+          "text": "l'animation"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "jiEt3dBpNRihGAwvx8y3eg==": {
+          "desc": "Approximated concept: a family-friendly neighborhood",
+          "text": "un cadre familial"
+        }
+      },
+      "filename": "src/features/chat-view/chat-copy.ts",
+      "loc": {
+        "start": {
+          "line": 146,
+          "column": 13,
+          "index": 4957
+        },
+        "end": {
+          "line": 146,
+          "column": 93,
+          "index": 5037
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Approximated concept: a family-friendly neighborhood",
+          "text": "un cadre familial"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "qKQQQMz+uj/GS9aiG6t0IQ==": {
+          "desc": "Approximated concept: a student-friendly neighborhood",
+          "text": "un cadre étudiant"
+        }
+      },
+      "filename": "src/features/chat-view/chat-copy.ts",
+      "loc": {
+        "start": {
+          "line": 148,
+          "column": 13,
+          "index": 5072
+        },
+        "end": {
+          "line": 148,
+          "column": 94,
+          "index": 5153
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Approximated concept: a student-friendly neighborhood",
+          "text": "un cadre étudiant"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "zPwkq22r+pMb/IN5vv+6bw==": {
+          "desc": "Approximated concept: a neighborhood convenient for daily life",
+          "text": "la praticité au quotidien"
+        }
+      },
+      "filename": "src/features/chat-view/chat-copy.ts",
+      "loc": {
+        "start": {
+          "line": 150,
+          "column": 13,
+          "index": 5189
+        },
+        "end": {
+          "line": 153,
+          "column": 7,
+          "index": 5312
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Approximated concept: a neighborhood convenient for daily life",
+          "text": "la praticité au quotidien"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "HyntNVbqKxkriLZ12kMnQQ==": {
+          "desc": "Badge on a match card when some criteria could not be evaluated",
+          "text": "Estimation partielle : certaines données manquent pour ce quartier."
+        }
+      },
+      "filename": "src/features/chat-view/chat-screen.tsx",
+      "loc": {
+        "start": {
+          "line": 84,
+          "column": 10,
+          "index": 2553
+        },
+        "end": {
+          "line": 86,
+          "column": 16,
+          "index": 2726
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Badge on a match card when some criteria could not be evaluated",
+          "text": "Estimation partielle : certaines données manquent pour ce quartier."
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "ith43MRIs9ay/E14Qd+uow==": {
+          "desc": "Label before the list of criteria that support a match",
+          "text": "Critères qui soutiennent ce quartier :"
+        }
+      },
+      "filename": "src/features/chat-view/chat-screen.tsx",
+      "loc": {
+        "start": {
+          "line": 93,
+          "column": 12,
+          "index": 2879
+        },
+        "end": {
+          "line": 95,
+          "column": 18,
+          "index": 3018
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Label before the list of criteria that support a match",
+          "text": "Critères qui soutiennent ce quartier :"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "MGoVgJGVE4/KeLuMsqnZpA==": {
+          "desc": "Label before the list of criteria that work against a match",
+          "text": "Critères qui le pénalisent :"
+        }
+      },
+      "filename": "src/features/chat-view/chat-screen.tsx",
+      "loc": {
+        "start": {
+          "line": 107,
+          "column": 12,
+          "index": 3335
+        },
+        "end": {
+          "line": 109,
+          "column": 18,
+          "index": 3469
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Label before the list of criteria that work against a match",
+          "text": "Critères qui le pénalisent :"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "eS4uTzIjvGscipcgZSktxg==": {
+          "desc": "Button opening the map on a matched neighborhood",
+          "text": "Voir sur la carte"
+        }
+      },
+      "filename": "src/features/chat-view/chat-screen.tsx",
+      "loc": {
+        "start": {
+          "line": 124,
+          "column": 8,
+          "index": 3792
+        },
+        "end": {
+          "line": 124,
+          "column": 92,
+          "index": 3876
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Button opening the map on a matched neighborhood",
+          "text": "Voir sur la carte"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "FHvmAvcmzH2mFaTAlhQDJA==": {
+          "desc": "Question shown when several places share the same name",
+          "text": "Plusieurs lieux correspondent à ce nom. Lequel veux-tu utiliser ?"
+        }
+      },
+      "filename": "src/features/chat-view/chat-screen.tsx",
+      "loc": {
+        "start": {
+          "line": 161,
+          "column": 8,
+          "index": 4754
+        },
+        "end": {
+          "line": 163,
+          "column": 14,
+          "index": 4912
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Question shown when several places share the same name",
+          "text": "Plusieurs lieux correspondent à ce nom. Lequel veux-tu utiliser ?"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "QPk3sHxioriwGM0A6wukbg==": {
+          "desc": "Heading of the clarification questions about uncertain criteria",
+          "text": "Aide-moi à préciser :"
+        }
+      },
+      "filename": "src/features/chat-view/chat-screen.tsx",
+      "loc": {
+        "start": {
+          "line": 190,
+          "column": 8,
+          "index": 5469
+        },
+        "end": {
+          "line": 192,
+          "column": 14,
+          "index": 5592
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Heading of the clarification questions about uncertain criteria",
+          "text": "Aide-moi à préciser :"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "gf6kASZPLaBqhGQhijHPgw==": {
+          "desc": "Question asking whether the person wants more or less of a metric",
+          "text": "Plus ou moins de {metric} ?"
+        }
+      },
+      "filename": "src/features/chat-view/chat-screen.tsx",
+      "loc": {
+        "start": {
+          "line": 201,
+          "column": 16,
+          "index": 5922
+        },
+        "end": {
+          "line": 203,
+          "column": 22,
+          "index": 6104
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Question asking whether the person wants more or less of a metric",
+          "text": "Plus ou moins de {metric} ?"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "ZhaGx3qr36cj51EAttH2Mg==": {
+          "desc": "Answer meaning more of a criterion",
+          "text": "Plus"
+        }
+      },
+      "filename": "src/features/chat-view/chat-screen.tsx",
+      "loc": {
+        "start": {
+          "line": 223,
+          "column": 26,
+          "index": 6887
+        },
+        "end": {
+          "line": 223,
+          "column": 83,
+          "index": 6944
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Answer meaning more of a criterion",
+          "text": "Plus"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "3LArLbXvNzfZkHRZN2WTSw==": {
+          "desc": "Answer meaning less of a criterion",
+          "text": "Moins"
+        }
+      },
+      "filename": "src/features/chat-view/chat-screen.tsx",
+      "loc": {
+        "start": {
+          "line": 225,
+          "column": 26,
+          "index": 7020
+        },
+        "end": {
+          "line": 225,
+          "column": 84,
+          "index": 7078
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Answer meaning less of a criterion",
+          "text": "Moins"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "AY4x7SWRlY/8zxEh8Jsc1w==": {
+          "desc": "Answer meaning no preference on a criterion",
+          "text": "Peu importe"
+        }
+      },
+      "filename": "src/features/chat-view/chat-screen.tsx",
+      "loc": {
+        "start": {
+          "line": 227,
+          "column": 26,
+          "index": 7135
+        },
+        "end": {
+          "line": 227,
+          "column": 99,
+          "index": 7208
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Answer meaning no preference on a criterion",
+          "text": "Peu importe"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "+jTdeInyQQTUiydqCdU6Aw==": {
+          "desc": "Heading of the note explaining what the match result covers",
+          "text": "À savoir"
+        }
+      },
+      "filename": "src/features/chat-view/chat-screen.tsx",
+      "loc": {
+        "start": {
+          "line": 260,
+          "column": 8,
+          "index": 7972
+        },
+        "end": {
+          "line": 260,
+          "column": 94,
+          "index": 8058
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Heading of the note explaining what the match result covers",
+          "text": "À savoir"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "KOy1NxTBq46lhjPgdP8M0A==": {
+          "desc": "Coverage note: some criteria were understood through an approximate concept",
+          "text": "Approximations :"
+        }
+      },
+      "filename": "src/features/chat-view/chat-screen.tsx",
+      "loc": {
+        "start": {
+          "line": 265,
+          "column": 12,
+          "index": 8176
+        },
+        "end": {
+          "line": 267,
+          "column": 18,
+          "index": 8314
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Coverage note: some criteria were understood through an approximate concept",
+          "text": "Approximations :"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "sBP1irYt4yi7O7OL2YFGJA==": {
+          "desc": "Coverage note: some criteria were mentioned with contradictory directions",
+          "text": "Souhaits contradictoires :"
+        }
+      },
+      "filename": "src/features/chat-view/chat-screen.tsx",
+      "loc": {
+        "start": {
+          "line": 273,
+          "column": 12,
+          "index": 8494
+        },
+        "end": {
+          "line": 275,
+          "column": 18,
+          "index": 8640
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Coverage note: some criteria were mentioned with contradictory directions",
+          "text": "Souhaits contradictoires :"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "hoIQGmDSzmRDXEB0xHeM4w==": {
+          "desc": "Coverage note: an aspect of the request is not measured yet",
+          "text": "Pas encore pris en compte :"
+        }
+      },
+      "filename": "src/features/chat-view/chat-screen.tsx",
+      "loc": {
+        "start": {
+          "line": 281,
+          "column": 12,
+          "index": 8785
+        },
+        "end": {
+          "line": 283,
+          "column": 18,
+          "index": 8918
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Coverage note: an aspect of the request is not measured yet",
+          "text": "Pas encore pris en compte :"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "B/higU4sBL020Dy8jMWQnw==": {
+          "desc": "Chip showing that the result is compared with a district average",
+          "text": "Moyenne du district {district}"
+        }
+      },
+      "filename": "src/features/chat-view/chat-screen.tsx",
+      "loc": {
+        "start": {
+          "line": 298,
+          "column": 8,
+          "index": 9393
+        },
+        "end": {
+          "line": 300,
+          "column": 14,
+          "index": 9571
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Chip showing that the result is compared with a district average",
+          "text": "Moyenne du district {district}"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "IP3njRHna71MyKUAsnD44Q==": {
+          "desc": "Sentence showing which neighborhood the person's tastes are compared to",
+          "text": "Tes goûts sont comparés à {name} ( {district})."
+        }
+      },
+      "filename": "src/features/chat-view/chat-screen.tsx",
+      "loc": {
+        "start": {
+          "line": 308,
+          "column": 8,
+          "index": 9696
+        },
+        "end": {
+          "line": 311,
+          "column": 14,
+          "index": 9961
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Sentence showing which neighborhood the person's tastes are compared to",
+          "text": "Tes goûts sont comparés à {name} ( {district})."
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "XyZCiU/4pgN0IP2k9XWg3Q==": {
+          "desc": "Sentence showing which neighborhood the person's tastes are compared to",
+          "text": "Tes goûts sont comparés à {name}."
+        }
+      },
+      "filename": "src/features/chat-view/chat-screen.tsx",
+      "loc": {
+        "start": {
+          "line": 313,
+          "column": 8,
+          "index": 9982
+        },
+        "end": {
+          "line": 315,
+          "column": 14,
+          "index": 10170
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Sentence showing which neighborhood the person's tastes are compared to",
+          "text": "Tes goûts sont comparés à {name}."
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "eBFrelERrcUROCYkOJDo2g==": {
+          "desc": "Button opening the named place on the map",
+          "text": "Voir sur la carte"
+        }
+      },
+      "filename": "src/features/chat-view/chat-screen.tsx",
+      "loc": {
+        "start": {
+          "line": 369,
+          "column": 12,
+          "index": 11576
+        },
+        "end": {
+          "line": 369,
+          "column": 89,
+          "index": 11653
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Button opening the named place on the map",
+          "text": "Voir sur la carte"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "4xqzBK/sFuvWzI6wh9B8zA==": {
+          "desc": "Disclosure title explaining how the match result is computed",
+          "text": "Comment ce résultat est calculé"
+        }
+      },
+      "filename": "src/features/chat-view/chat-screen.tsx",
+      "loc": {
+        "start": {
+          "line": 407,
+          "column": 10,
+          "index": 12749
+        },
+        "end": {
+          "line": 409,
+          "column": 16,
+          "index": 12883
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Disclosure title explaining how the match result is computed",
+          "text": "Comment ce résultat est calculé"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "rixGEWCGnWYjz1mEuP+C5w==": {
+          "desc": "Explanation of the match result method",
+          "text": "L'assistant lit ta demande, puis le code applique des seuils explicites et classe les quartiers de la ville. Le pourcentage est un indice relatif à la ville, pas une probabilité."
+        }
+      },
+      "filename": "src/features/chat-view/chat-screen.tsx",
+      "loc": {
+        "start": {
+          "line": 412,
+          "column": 10,
+          "index": 12942
+        },
+        "end": {
+          "line": 416,
+          "column": 16,
+          "index": 13225
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Explanation of the match result method",
+          "text": "L'assistant lit ta demande, puis le code applique des seuils explicites et classe les quartiers de la ville. Le pourcentage est un indice relatif à la ville, pas une probabilité."
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "E/Z7hplUMvg16RaxOkLcVg==": {
+          "desc": "Label showing the matching method version",
+          "text": "Méthode {version}."
+        }
+      },
+      "filename": "src/features/chat-view/chat-screen.tsx",
+      "loc": {
+        "start": {
+          "line": 417,
+          "column": 10,
+          "index": 13241
+        },
+        "end": {
+          "line": 419,
+          "column": 16,
+          "index": 13394
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Label showing the matching method version",
+          "text": "Méthode {version}."
         }
       }
     },
@@ -5286,17 +6533,17 @@
           "text": "Décris le quartier que tu cherches"
         }
       },
-      "filename": "src/features/chat-view/chat-view.tsx",
+      "filename": "src/features/chat-view/chat-screen.tsx",
       "loc": {
         "start": {
-          "line": 58,
+          "line": 445,
           "column": 8,
-          "index": 1924
+          "index": 13875
         },
         "end": {
-          "line": 58,
+          "line": 445,
           "column": 100,
-          "index": 2016
+          "index": 13967
         }
       },
       "project": "",
@@ -5310,117 +6557,204 @@
     },
     {
       "hashToLeaf": {
-        "rxus3wy/o+lNrPX4xNuhmg==": {
-          "desc": "Empty state shown when every criterion chip has been removed",
-          "text": "Aucun critère pour l'instant : décris ce que tu cherches pour en ajouter."
+        "G1SBBENQdqPKYr/GZ55JBQ==": {
+          "desc": "Subtitle explaining that the chat produces a match result",
+          "text": "Écris ce qui compte pour toi : l'assistant compare les quartiers de la ville et t'explique ses choix."
         }
       },
-      "filename": "src/features/chat-view/chat-view.tsx",
+      "filename": "src/features/chat-view/chat-screen.tsx",
       "loc": {
         "start": {
-          "line": 68,
-          "column": 10,
-          "index": 2337
+          "line": 448,
+          "column": 8,
+          "index": 14043
         },
         "end": {
-          "line": 70,
-          "column": 16,
-          "index": 2513
-        }
-      },
-      "project": "",
-      "jsfbt": {
-        "m": [],
-        "t": {
-          "desc": "Empty state shown when every criterion chip has been removed",
-          "text": "Aucun critère pour l'instant : décris ce que tu cherches pour en ajouter."
-        }
-      }
-    },
-    {
-      "hashToLeaf": {
-        "1w5c1mht5hugpVQeOnE0eg==": {
-          "desc": "Legend of the suggested criterion buttons in the chat view",
-          "text": "Ajouter un critère"
-        }
-      },
-      "filename": "src/features/chat-view/chat-view.tsx",
-      "loc": {
-        "start": {
-          "line": 85,
-          "column": 10,
-          "index": 2928
-        },
-        "end": {
-          "line": 87,
-          "column": 16,
-          "index": 3047
-        }
-      },
-      "project": "",
-      "jsfbt": {
-        "m": [],
-        "t": {
-          "desc": "Legend of the suggested criterion buttons in the chat view",
-          "text": "Ajouter un critère"
-        }
-      }
-    },
-    {
-      "hashToLeaf": {
-        "iuT1Klvd9NBGTDvgYSvpPw==": {
-          "desc": "Badge shown on the first sample result",
-          "text": "Meilleur résultat"
-        }
-      },
-      "filename": "src/features/chat-view/chat-view.tsx",
-      "loc": {
-        "start": {
-          "line": 124,
-          "column": 18,
-          "index": 4431
-        },
-        "end": {
-          "line": 124,
-          "column": 92,
-          "index": 4505
-        }
-      },
-      "project": "",
-      "jsfbt": {
-        "m": [],
-        "t": {
-          "desc": "Badge shown on the first sample result",
-          "text": "Meilleur résultat"
-        }
-      }
-    },
-    {
-      "hashToLeaf": {
-        "EInlNtTZ/atO0WMeOSqfRw==": {
-          "desc": "Button opening the map view for a sample result",
-          "text": "Voir sur la carte"
-        }
-      },
-      "filename": "src/features/chat-view/chat-view.tsx",
-      "loc": {
-        "start": {
-          "line": 143,
+          "line": 451,
           "column": 14,
-          "index": 5265
-        },
-        "end": {
-          "line": 143,
-          "column": 97,
-          "index": 5348
+          "index": 14250
         }
       },
       "project": "",
       "jsfbt": {
         "m": [],
         "t": {
-          "desc": "Button opening the map view for a sample result",
-          "text": "Voir sur la carte"
+          "desc": "Subtitle explaining that the chat produces a match result",
+          "text": "Écris ce qui compte pour toi : l'assistant compare les quartiers de la ville et t'explique ses choix."
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "yiNGwHL3szbEIdrLEh1bdg==": {
+          "desc": "Error shown in the chat when the city cannot be loaded",
+          "text": "La ville n'est pas disponible pour le moment. Le chat en a besoin pour chercher des quartiers."
+        }
+      },
+      "filename": "src/features/chat-view/chat-screen.tsx",
+      "loc": {
+        "start": {
+          "line": 461,
+          "column": 12,
+          "index": 14510
+        },
+        "end": {
+          "line": 464,
+          "column": 18,
+          "index": 14719
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Error shown in the chat when the city cannot be loaded",
+          "text": "La ville n'est pas disponible pour le moment. Le chat en a besoin pour chercher des quartiers."
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "fdL+DVKLe6DNghHe/Jnn4w==": {
+          "desc": "Button retrying the city request",
+          "text": "Réessayer"
+        }
+      },
+      "filename": "src/features/chat-view/chat-screen.tsx",
+      "loc": {
+        "start": {
+          "line": 467,
+          "column": 12,
+          "index": 14834
+        },
+        "end": {
+          "line": 467,
+          "column": 72,
+          "index": 14894
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Button retrying the city request",
+          "text": "Réessayer"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "dhdHCgRIi/cze3qMDdVjuw==": {
+          "desc": "Chat status while the turn is submitted",
+          "text": "Je lance l'analyse…"
+        }
+      },
+      "filename": "src/features/chat-view/chat-screen.tsx",
+      "loc": {
+        "start": {
+          "line": 480,
+          "column": 16,
+          "index": 15353
+        },
+        "end": {
+          "line": 480,
+          "column": 85,
+          "index": 15422
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Chat status while the turn is submitted",
+          "text": "Je lance l'analyse…"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "5977yQeJUTRdfQZkbqkylw==": {
+          "desc": "Button cancelling the running chat analysis",
+          "text": "Annuler"
+        }
+      },
+      "filename": "src/features/chat-view/chat-screen.tsx",
+      "loc": {
+        "start": {
+          "line": 484,
+          "column": 12,
+          "index": 15559
+        },
+        "end": {
+          "line": 484,
+          "column": 81,
+          "index": 15628
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Button cancelling the running chat analysis",
+          "text": "Annuler"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "FogHj/RyBEMmsbEZJWXziA==": {
+          "desc": "Button retrying the last chat message",
+          "text": "Réessayer"
+        }
+      },
+      "filename": "src/features/chat-view/chat-screen.tsx",
+      "loc": {
+        "start": {
+          "line": 497,
+          "column": 18,
+          "index": 16148
+        },
+        "end": {
+          "line": 497,
+          "column": 83,
+          "index": 16213
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Button retrying the last chat message",
+          "text": "Réessayer"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "z3HX1FAuEZwiRR/E5tps5g==": {
+          "desc": "Empty state shown before the first chat message",
+          "text": "Aucun résultat pour l'instant : décris le quartier que tu cherches pour commencer."
+        }
+      },
+      "filename": "src/features/chat-view/chat-screen.tsx",
+      "loc": {
+        "start": {
+          "line": 519,
+          "column": 10,
+          "index": 16750
+        },
+        "end": {
+          "line": 521,
+          "column": 16,
+          "index": 16922
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Empty state shown before the first chat message",
+          "text": "Aucun résultat pour l'instant : décris le quartier que tu cherches pour commencer."
         }
       }
     },
@@ -7406,14 +8740,14 @@
       "filename": "src/app/app-shell.tsx",
       "loc": {
         "start": {
-          "line": 24,
+          "line": 25,
           "column": 13,
-          "index": 795
+          "index": 818
         },
         "end": {
-          "line": 24,
+          "line": 25,
           "column": 62,
-          "index": 844
+          "index": 867
         }
       },
       "project": "",
@@ -7435,14 +8769,14 @@
       "filename": "src/app/app-shell.tsx",
       "loc": {
         "start": {
-          "line": 26,
+          "line": 27,
           "column": 13,
-          "index": 875
+          "index": 898
         },
         "end": {
-          "line": 26,
+          "line": 27,
           "column": 62,
-          "index": 924
+          "index": 947
         }
       },
       "project": "",
@@ -7464,14 +8798,14 @@
       "filename": "src/app/app-shell.tsx",
       "loc": {
         "start": {
-          "line": 28,
+          "line": 29,
           "column": 13,
-          "index": 956
+          "index": 979
         },
         "end": {
-          "line": 28,
+          "line": 29,
           "column": 65,
-          "index": 1008
+          "index": 1031
         }
       },
       "project": "",
@@ -7493,14 +8827,14 @@
       "filename": "src/app/app-shell.tsx",
       "loc": {
         "start": {
-          "line": 30,
+          "line": 31,
           "column": 13,
-          "index": 1044
+          "index": 1067
         },
         "end": {
-          "line": 30,
+          "line": 31,
           "column": 71,
-          "index": 1102
+          "index": 1125
         }
       },
       "project": "",
@@ -7522,14 +8856,14 @@
       "filename": "src/app/app-shell.tsx",
       "loc": {
         "start": {
-          "line": 54,
+          "line": 56,
           "column": 8,
-          "index": 1702
+          "index": 1746
         },
         "end": {
-          "line": 54,
+          "line": 56,
           "column": 72,
-          "index": 1766
+          "index": 1810
         }
       },
       "project": "",
@@ -7551,14 +8885,14 @@
       "filename": "src/app/app-shell.tsx",
       "loc": {
         "start": {
-          "line": 63,
+          "line": 65,
           "column": 12,
-          "index": 2347
+          "index": 2391
         },
         "end": {
-          "line": 63,
+          "line": 65,
           "column": 85,
-          "index": 2420
+          "index": 2464
         }
       },
       "project": "",
@@ -7580,14 +8914,14 @@
       "filename": "src/app/app-shell.tsx",
       "loc": {
         "start": {
-          "line": 66,
+          "line": 68,
           "column": 24,
-          "index": 2480
+          "index": 2524
         },
         "end": {
-          "line": 66,
+          "line": 68,
           "column": 99,
-          "index": 2555
+          "index": 2599
         }
       },
       "project": "",
@@ -7596,6 +8930,35 @@
         "t": {
           "desc": "Accessibility label for the main navigation",
           "text": "Navigation principale"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "3ddfQuSyCJ1shAJuZi7EjA==": {
+          "desc": "Screen reader hint that a chat result is waiting",
+          "text": "Nouveau résultat disponible"
+        }
+      },
+      "filename": "src/app/app-shell.tsx",
+      "loc": {
+        "start": {
+          "line": 84,
+          "column": 22,
+          "index": 3390
+        },
+        "end": {
+          "line": 86,
+          "column": 28,
+          "index": 3532
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Screen reader hint that a chat result is waiting",
+          "text": "Nouveau résultat disponible"
         }
       }
     },
@@ -7841,14 +9204,14 @@
       "filename": "src/app/routes.tsx",
       "loc": {
         "start": {
-          "line": 131,
+          "line": 134,
           "column": 11,
-          "index": 4216
+          "index": 4253
         },
         "end": {
-          "line": 131,
+          "line": 134,
           "column": 82,
-          "index": 4287
+          "index": 4324
         }
       },
       "project": "",
@@ -7870,14 +9233,14 @@
       "filename": "src/app/routes.tsx",
       "loc": {
         "start": {
-          "line": 292,
+          "line": 295,
           "column": 27,
-          "index": 9058
+          "index": 9095
         },
         "end": {
-          "line": 295,
+          "line": 298,
           "column": 3,
-          "index": 9157
+          "index": 9194
         }
       },
       "project": "",
@@ -7899,14 +9262,14 @@
       "filename": "src/app/routes.tsx",
       "loc": {
         "start": {
-          "line": 297,
+          "line": 300,
           "column": 26,
-          "index": 9186
+          "index": 9223
         },
         "end": {
-          "line": 300,
+          "line": 303,
           "column": 3,
-          "index": 9300
+          "index": 9337
         }
       },
       "project": "",

@@ -68,12 +68,19 @@ export function displaySourceLink({ metricKey, url }: { metricKey: string; url: 
 }
 
 export function localizedMetricName(metric: MetricDefinition, locale: string): string {
-  const translation =
+  return localizedMetricTranslation(metric, locale)?.name ?? metric.key;
+}
+
+export function localizedMetricSubject(metric: MetricDefinition, locale: string): string {
+  return localizedMetricTranslation(metric, locale)?.subject ?? localizedMetricName(metric, locale);
+}
+
+function localizedMetricTranslation(metric: MetricDefinition, locale: string) {
+  return (
     metric.translations.find((candidate) => candidate.locale === locale) ??
     metric.translations.find((candidate) => candidate.locale === "fr") ??
-    metric.translations[0];
-
-  return translation?.name ?? metric.key;
+    metric.translations[0]
+  );
 }
 
 export function formatMetricValue({
