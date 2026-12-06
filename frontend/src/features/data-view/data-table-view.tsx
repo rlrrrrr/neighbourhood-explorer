@@ -1,6 +1,7 @@
 import { Fragment, ViewTransition, startTransition, useDeferredValue, useState } from "react";
 import { useTable, type PaginationState, type SortingState } from "@tanstack/react-table";
-import { ArrowUpDown, ChevronDown, ChevronUp } from "lucide-react";
+import { fbs } from "fbtee";
+import { ArrowUpDown, ChevronDown, ChevronUp, X } from "lucide-react";
 import { Button } from "../../components/ui/button";
 import { cn } from "../../components/ui/cn";
 import { useScrollOverflowHint } from "../../components/ui/scroll-affordance";
@@ -36,6 +37,7 @@ import { DataTableSources } from "./data-table-sources";
 import { DataTableToolbar } from "./data-table-toolbar";
 import type { DataTableData } from "./data-table-client";
 import type { DataTableState } from "./use-data-table";
+import { NeighborhoodReviewsContent } from "../reviews/neighborhood-reviews-content";
 
 const PAGE_SIZE = 50;
 
@@ -173,6 +175,13 @@ function DataTableContent({
   const [showGroupAverage, setShowGroupAverage] = useState(true);
   const [collapsedDistricts, setCollapsedDistricts] = useState<readonly string[]>([]);
   const [searchText, setSearchText] = useState("");
+
+  const [selectedReviewNeighborhood, setSelectedReviewNeighborhood] = useState<{
+    id: number;
+    name: string;
+    districtName: string;
+  } | null>(null);
+
   const deferredSearchText = useDeferredValue(searchText);
 
   const rows = groupByDistrict
@@ -206,6 +215,7 @@ function DataTableContent({
     highlightsMerit,
     showDistrict: !groupByDistrict,
     onShowOnMap,
+    onOpenReviews: setSelectedReviewNeighborhood,
   });
 
   const sorting: SortingState =
@@ -624,6 +634,34 @@ function DataTableContent({
       )}
 
       <DataTableSources metrics={data.metrics} locale={locale} />
+
+      {selectedReviewNeighborhood !== null ? (
+        <aside
+          aria-label={fbs("Avis du quartier", "Accessible title of the data page reviews drawer")}
+          className="material-panel grain fixed inset-y-4 end-4 z-30 flex w-[min(24rem,calc(100vw-2rem))] flex-col overflow-clip rounded-2xl shadow-elevated"
+        >
+          <div className="flex items-center justify-between gap-2 border-b border-border px-4 py-3">
+            <h2 className="text-sm font-bold">
+              <fbt desc="Heading of the reviews drawer on the data page">Avis du quartier</fbt>
+            </h2>
+            <button
+              type="button"
+              aria-label={fbs("Fermer les avis", "Close button of the data page reviews drawer")}
+              onClick={() => setSelectedReviewNeighborhood(null)}
+              className="flex size-8 cursor-pointer items-center justify-center rounded-full text-text-secondary transition-colors duration-150 ease-out hover:bg-surface hover:text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action"
+            >
+              <X aria-hidden="true" className="size-4" />
+            </button>
+          </div>
+          <div className="min-h-0 flex-1 overflow-y-auto p-4">
+            <NeighborhoodReviewsContent
+              neighborhoodId={selectedReviewNeighborhood.id}
+              neighborhoodName={selectedReviewNeighborhood.name}
+              districtName={selectedReviewNeighborhood.districtName}
+            />
+          </div>
+        </aside>
+      ) : null}
     </>
   );
 }

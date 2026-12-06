@@ -1,6 +1,6 @@
-import { Suspense, lazy } from "react";
+import { Suspense, lazy, useEffect, useRef, useState } from "react";
 import { Outlet, useLocation, useNavigate, useSearch } from "@tanstack/react-router";
-import { fbt } from "fbtee";
+import { fbt, useLocaleContext } from "fbtee";
 import { AppShell } from "./app-shell";
 import { useDocumentMeta } from "./route-meta";
 import {
@@ -18,6 +18,31 @@ import { HomeView } from "../features/home-view/home-view";
 import { ChatView } from "../features/chat-view/chat-view";
 import { DataView } from "../features/data-view/data-view";
 import { toggleCriterion, withoutCriterion, type Criteria } from "../features/criteria/criteria";
+import { AccountMenu } from "../features/accounts/account-menu";
+import {
+  accountActionResultFromError,
+  type AccountActionResult,
+} from "../features/accounts/account-action-result";
+import { accountErrorMessage } from "../features/accounts/account-error-message";
+import { confirmationCredentialsFromSearch } from "../features/accounts/account-confirmation";
+import { toAccountLocale } from "../features/accounts/account-locale";
+import {
+  useAdminUsers,
+  useConfirmEmailMutation,
+  useLoginMutation,
+  useRegisterMutation,
+  useRemoveAdminUserMutation,
+  useSession,
+} from "../features/accounts/account-queries";
+import { ConfirmEmailPage, type ConfirmEmailStatus } from "../features/accounts/confirm-email-page";
+import { LoginPage } from "../features/accounts/login-page";
+import { SignupPage } from "../features/accounts/signup-page";
+import { FavoritesPage } from "../features/favorites/favorites-page";
+import { FavoriteWidget } from "../features/favorites/favorite-widget";
+import { useFavoritesState } from "../features/favorites/use-favorites-state";
+import { useLocalFavoritesSync } from "../features/favorites/use-local-favorites-sync";
+import { AdminUsersPage } from "../features/administration/admin-users-page";
+import { TrendingPage } from "../features/trending-view/trending-page";
 
 const MapView = lazy(() =>
   import("../features/map-view/map-view").then((module) => ({ default: module.MapView })),
@@ -58,10 +83,17 @@ export function AppLayout() {
   const location = useLocation();
   const openView = useOpenView();
   const view = viewForPath(location.pathname);
+  const sessionQuery = useSession();
+  useLocalFavoritesSync(sessionQuery.data);
   useDocumentMeta(view);
 
   return (
-    <AppShell view={view} onNavigate={openView}>
+    <AppShell
+      view={view}
+      onNavigate={openView}
+      favoritesSlot={<FavoriteWidget />}
+      accountSlot={<AccountMenu />}
+    >
       <Outlet />
     </AppShell>
   );
@@ -141,6 +173,117 @@ export function DataRoute() {
         });
       }}
       onShowOnMap={openMapAt}
+    />
+  );
+}
+
+export function LoginRoute() {
+  const navigate = useNavigate();
+  const loginMutation = useLoginMutation();
+
+  return (
+    <LoginPage
+      onSubmit={async (input) => {
+        try {
+          await loginMutation.mutateAsync(input);
+          await navigate({ to: "/" });
+
+          return { status: "success" };
+        } catch (error) {
+          return accountActionResultFromError(error);
+        }
+      }}
+      onGoToSignup={() => void navigate({ to: "/signup" })}
+    />
+  );
+}
+
+export function SignupRoute() {
+  const navigate = useNavigate();
+  const { locale } = useLocaleContext();
+  const registerMutation = useRegisterMutation();
+
+  return (
+    <SignupPage
+      locale={toAccountLocale(locale)}
+      onSubmit={async (input): Promise<AccountActionResult> => {
+        try {
+          await registerMutation.mutateAsync(input);
+
+          return { status: "success" };
+        } catch (error) {
+          return accountActionResultFromError(error);
+        }
+      }}
+      onGoToLogin={() => void navigate({ to: "/login" })}
+    />
+  );
+}
+
+export function ConfirmEmailRoute() {
+  const navigate = useNavigate();
+  const { mutate, isError, isSuccess, error } = useConfirmEmailMutation();
+
+  const [credentials] = useState(() =>
+    confirmationCredentialsFromSearch(typeof window === "undefined" ? "" : window.location.search),
+  );
+
+  const hasRequestedConfirmation = useRef(false);
+
+  useEffect(() => {
+    if (credentials === null || hasRequestedConfirmation.current) {
+      return;
+    }
+
+    hasRequestedConfirmation.current = true;
+    mutate(credentials);
+  }, [credentials, mutate]);
+
+  let status: ConfirmEmailStatus = { status: "verifying" };
+
+  if (credentials === null) {
+    status = { status: "error", code: "invalid_token", errors: [] };
+  } else if (isSuccess) {
+    status = { status: "success" };
+  } else if (isError) {
+    const failure = accountActionResultFromError(error);
+    status = { status: "error", code: failure.code, errors: failure.errors };
+  }
+
+  return <ConfirmEmailPage status={status} onGoToLogin={() => void navigate({ to: "/login" })} />;
+}
+
+export function FavoritesRoute() {
+  return <FavoritesPage {...useFavoritesState()} />;
+}
+
+export function TrendingRoute() {
+  const openMapAt = useOpenMapAt();
+
+  return <TrendingPage onShowOnMap={openMapAt} />;
+}
+
+export function AdminUsersRoute() {
+  const navigate = useNavigate();
+  const sessionQuery = useSession();
+  const session = sessionQuery.data ?? null;
+  const usersQuery = useAdminUsers(session);
+  const removeUserMutation = useRemoveAdminUserMutation();
+
+  const failure = usersQuery.error ?? removeUserMutation.error;
+  const errorMessage = failure ? accountErrorMessage(accountActionResultFromError(failure)) : null;
+
+  return (
+    <AdminUsersPage
+      signedIn={session !== null}
+      isAdmin={session?.isAdmin === true}
+      isLoading={sessionQuery.isPending || (session?.isAdmin === true && usersQuery.isPending)}
+      users={usersQuery.data ?? []}
+      currentUserId={session?.userId ?? ""}
+      removingUserId={removeUserMutation.isPending ? (removeUserMutation.variables ?? null) : null}
+      errorMessage={errorMessage}
+      onRemove={(userId) => removeUserMutation.mutate(userId)}
+      onSignIn={() => void navigate({ to: "/login" })}
     />
   );
 }

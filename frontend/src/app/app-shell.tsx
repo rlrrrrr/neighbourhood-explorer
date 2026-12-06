@@ -8,11 +8,13 @@ import type { ViewName } from "./url-state";
 
 type NavigationView = Exclude<ViewName, "home">;
 
-const NAV_VIEWS: readonly NavigationView[] = ["chat", "map", "data"];
+const NAV_VIEWS: readonly NavigationView[] = ["chat", "map", "data", "trending"];
 
 interface AppShellProps {
   view: ViewName;
   onNavigate: (view: ViewName) => void;
+  favoritesSlot?: ReactNode;
+  accountSlot?: ReactNode;
   children: ReactNode;
 }
 
@@ -24,10 +26,18 @@ function navigationLabel(view: NavigationView): TranslatedString {
       return fbt("Carte", "Navigation label for the map view");
     case "data":
       return fbt("Données", "Navigation label for the data view");
+    case "trending":
+      return fbt("Tendances", "Navigation label for the trending view");
   }
 }
 
-export function AppShell({ view, onNavigate, children }: AppShellProps) {
+export function AppShell({
+  view,
+  onNavigate,
+  favoritesSlot,
+  accountSlot,
+  children,
+}: AppShellProps) {
   const [theme, setTheme] = useState<ThemeName>(readCurrentTheme);
 
   const changeTheme = (nextTheme: ThemeName) => {
@@ -69,6 +79,8 @@ export function AppShell({ view, onNavigate, children }: AppShellProps) {
             ))}
           </nav>
           <div className="col-start-2 row-start-1 flex min-w-0 flex-wrap items-center justify-end gap-1 sm:col-start-3 sm:flex-nowrap">
+            {favoritesSlot}
+            {accountSlot}
             <LanguageSwitcher />
             <ThemeSwitcher theme={theme} onChange={changeTheme} />
           </div>

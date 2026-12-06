@@ -8,6 +8,7 @@ const PAGE_TITLES: Readonly<Record<ViewName, () => TranslatedString>> = {
   chat: () => entryTitle("chat"),
   map: () => entryTitle("map"),
   data: () => entryTitle("data"),
+  trending: () => fbt("Tendances", "Browser tab title of the trending page"),
 };
 
 const PAGE_DESCRIPTIONS: Readonly<Record<ViewName, () => TranslatedString>> = {
@@ -30,6 +31,11 @@ const PAGE_DESCRIPTIONS: Readonly<Record<ViewName, () => TranslatedString>> = {
     fbt(
       "Parcours les valeurs brutes, les unités et les sources des quartiers.",
       "Meta description of the data view",
+    ),
+  trending: () =>
+    fbt(
+      "Découvre les quartiers les mieux notés selon les avis de la communauté.",
+      "Meta description of the trending view",
     ),
 };
 

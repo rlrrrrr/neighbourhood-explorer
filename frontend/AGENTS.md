@@ -16,7 +16,7 @@ Trois vues de même niveau, reliées par une barre de navigation toujours visibl
 
 Navigation mobile : la barre reste **en haut**, sur deux lignes sous `sm` (marque et sélecteurs, puis les trois vues), ce qui supprime le débordement horizontal. La variante **barre en bas est abandonnée** (décision du 17/10/2026) ; `../docs/ux-ui-review.md` reste le tableau de suivi (document de travail local : `docs/` est ignoré par Git).
 
-Chaque vue est adressable : `/` (accueil), `/chat`, `/map`, `/data`, avec le quartier sélectionné (`neighborhood`) et la métrique de classement (`sort`, `order`) dans l'URL. Un lien partagé ou un rafraîchissement recharge la même vue.
+Chaque vue est adressable : `/` (accueil), `/chat`, `/map`, `/data`, avec le quartier sélectionné (`neighborhood`) et la métrique de classement (`sort`, `order`) dans l'URL. Un lien partagé ou un rafraîchissement recharge la même vue. Les comptes sont facultatifs : `/login`, `/signup`, `/confirm-email`, `/favorites` et `/admin/users` s'ajoutent aux trois vues, sans jamais conditionner la carte, le chat ni les données.
 
 ## Pile
 
@@ -50,6 +50,11 @@ src/
 │   ├── chat-view/            # vue Chat
 │   ├── map-view/             # vue Carte (couches, commandes de carte, fiches)
 │   ├── data-view/            # vue Données (tableau de classement)
+│   ├── accounts/             # session, connexion, inscription, confirmation, menu de compte, administration
+│   ├── favorites/            # favoris locaux (localStorage) puis fusionnés après connexion
+│   ├── reviews/              # lecture, publication et suppression des avis par quartier (Carte + Données)
+│   ├── trending-view/        # vue Tendances (/trending), classement des quartiers selon les avis
+│   ├── administration/       # liste des comptes (réservée au rôle admin)
 │   ├── neighborhood-detail/
 │   ├── compare/
 │   ├── selection/            # quartiers enregistrés (localStorage)
@@ -67,21 +72,27 @@ Pas de `utils`, `helpers`, `common`, `misc`. Du code partagé n'existe que quand
 
 Source de vérité : `../backend/openapi/openapi.v1.json`. Ne jamais deviner un champ : regénérer les types. Besoin d'un changement de contrat : le noter dans `../docs/contract-requests.md`.
 
-| Endpoint                                                              | Usage côté frontend                                                          |
-| --------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| `GET /api/v1/cities`                                                  | liste des villes                                                             |
-| `GET /api/v1/cities/{cityId}/neighborhoods`                           | géométries simplifiées, cacheables                                           |
-| `GET /api/v1/metrics`                                                 | définitions, source, date                                                    |
-| `GET /api/v1/cities/{cityId}/metric-values?metrics=`                  | valeurs compactes pour la carte et le tableau                                |
-| `GET /api/v1/neighborhoods/{id}` et `/metrics`                        | fiche détail                                                                 |
-| `POST /api/v1/compare`                                                | 2 à 4 quartiers                                                              |
-| `POST /api/v1/match`                                                  | classement **expliqué** : score, couverture, contributions                   |
-| `POST /api/v1/preferences/parse`                                      | optionnel : texte libre → préférences proposées                              |
-| `POST /api/v1/chat/turn`                                              | optionnel (phase IA) : message → `message` composé par gabarit + `actions[]` |
-| `GET /api/v1/neighborhoods/{id}/isochrone`, `POST /api/v1/isochrones` | isochrones (quota)                                                           |
-| `GET /api/v1/health`                                                  | santé, dont `ai: disabled \| warming \| ready \| unavailable`                |
+| Endpoint                                                                                          | Usage côté frontend                                                            |
+| ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| `GET /api/v1/cities`                                                                              | liste des villes                                                               |
+| `GET /api/v1/cities/{cityId}/neighborhoods`                                                       | géométries simplifiées, cacheables                                             |
+| `GET /api/v1/metrics`                                                                             | définitions, source, date                                                      |
+| `GET /api/v1/cities/{cityId}/metric-values?metrics=`                                              | valeurs compactes pour la carte et le tableau                                  |
+| `GET /api/v1/neighborhoods/{id}` et `/metrics`                                                    | fiche détail                                                                   |
+| `POST /api/v1/compare`                                                                            | 2 à 4 quartiers                                                                |
+| `POST /api/v1/match`                                                                              | classement **expliqué** : score, couverture, contributions                     |
+| `POST /api/v1/preferences/parse`                                                                  | optionnel : texte libre → préférences proposées                                |
+| `POST /api/v1/chat/turn`                                                                          | optionnel (phase IA) : message → `message` composé par gabarit + `actions[]`   |
+| `GET /api/v1/neighborhoods/{id}/isochrone`, `POST /api/v1/isochrones`                             | isochrones (quota)                                                             |
+| `GET /api/v1/health`                                                                              | santé, dont `ai: disabled \| warming \| ready \| unavailable`                  |
+| `GET /api/v1/auth/csrf`                                                                           | jeton anti-falsification pour toute écriture authentifiée                      |
+| `POST /api/v1/auth/register`, `/confirm-email`, `/login`, `/logout`                               | comptes facultatifs ; cookie de session `ne.session`                           |
+| `GET /api/v1/me`, `/me/favorites`                                                                 | profil connecté et favoris privés                                              |
+| `GET /api/v1/neighborhoods/{id}/reviews`, `PUT`, `DELETE`                                         | avis publics d'un quartier, publication (connecté), suppression (auteur/admin) |
+| `GET /api/v1/trending`                                                                            | quartiers classés selon leurs avis (`reviews-v1`)                              |
+| `GET /api/v1/admin/users`, `DELETE /api/v1/admin/users/{id}`, `DELETE /api/v1/admin/reviews/{id}` | administration des comptes et modération des avis (rôle `admin`)               |
 
-Erreurs : `application/problem+json` avec un `code` stable. États à gérer explicitement : `ai_disabled`, `ai_unavailable`, `ai_busy` (503), `ai_timeout` (504), `isochrone_quota_exceeded` (503), `not_a_neighborhood_request` (422), `invalid_text` (422).
+Erreurs : `application/problem+json` avec un `code` stable pour les endpoints de lecture ; les endpoints de comptes renvoient `application/json` sous la forme `{ code, errors }`. États à gérer explicitement : `ai_disabled`, `ai_unavailable`, `ai_busy` (503), `ai_timeout` (504), `isochrone_quota_exceeded` (503), `not_a_neighborhood_request` (422), `invalid_text` (422), `validation_failed` (400), `invalid_credentials` (401), `email_not_confirmed` (403), `account_locked` (423), `rate_limited` (429).
 
 ## Critères : un seul état pour les trois vues
 

@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { fbs } from "fbtee";
 import { Button } from "../../components/ui/button";
 import {
@@ -13,6 +13,7 @@ import {
 import type { NeighborhoodMetricsState } from "./use-neighborhood-metrics";
 
 export interface NeighborhoodMetricsPanelProps {
+  favoriteSlot?: ReactNode;
   neighborhoodName: string;
   districtName: string;
   rows: readonly NeighborhoodMetricRow[];
@@ -22,6 +23,7 @@ export interface NeighborhoodMetricsPanelProps {
 }
 
 export function NeighborhoodMetricsPanel({
+  favoriteSlot,
   neighborhoodName,
   districtName,
   rows,
@@ -38,10 +40,15 @@ export function NeighborhoodMetricsPanel({
 
   return (
     <section aria-labelledby="neighborhood-metrics-title" className="rounded-xl bg-surface p-3">
-      <h3 id="neighborhood-metrics-title" className="text-sm font-bold">
-        {neighborhoodName}
-      </h3>
-      <p className="text-xs text-text-secondary">{districtName}</p>
+      <div className="flex items-start justify-between gap-2">
+        <div className="min-w-0">
+          <h3 id="neighborhood-metrics-title" className="text-sm font-bold">
+            {neighborhoodName}
+          </h3>
+          <p className="text-xs text-text-secondary">{districtName}</p>
+        </div>
+        {favoriteSlot}
+      </div>
 
       {state.status === "loading" ? (
         <p role="status" className="mt-3 text-xs text-text-secondary">
