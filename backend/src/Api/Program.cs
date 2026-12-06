@@ -105,7 +105,7 @@ if (databaseConnectionString is not null)
         options.Cookie.SameSite = SameSiteMode.Lax;
         options.Cookie.SecurePolicy = builder.Environment.IsDevelopment()
             ? CookieSecurePolicy.None
-            : CookieSecurePolicy.Always;
+            : CookieSecurePolicy.SameAsRequest;
         options.ExpireTimeSpan = TimeSpan.FromDays(14);
         options.SlidingExpiration = true;
 
@@ -130,7 +130,7 @@ if (databaseConnectionString is not null)
         options.Cookie.SameSite = SameSiteMode.Lax;
         options.Cookie.SecurePolicy = builder.Environment.IsDevelopment()
             ? CookieSecurePolicy.None
-            : CookieSecurePolicy.Always;
+            : CookieSecurePolicy.SameAsRequest;
     });
 
     builder.Services.AddRateLimiter(options =>
