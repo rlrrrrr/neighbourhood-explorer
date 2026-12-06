@@ -128,7 +128,7 @@ export function SignupPage({ locale, onSubmit, onGoToLogin }: SignupPageProps) {
         <button
           type="button"
           onClick={onGoToLogin}
-          className="cursor-pointer font-semibold text-text underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action"
+          className="cursor-pointer font-semibold text-text underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           <fbt desc="Link from the registration page to the login page">Se connecter</fbt>
         </button>

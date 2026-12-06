@@ -45,6 +45,12 @@ import { AdminUsersPage } from "../features/administration/admin-users-page";
 import { useChatTurn } from "../features/chat-view/use-chat-turn";
 import { TrendingPage } from "../features/trending-view/trending-page";
 
+declare module "@tanstack/react-router" {
+  interface HistoryState {
+    homePrompt?: string;
+  }
+}
+
 const MapView = lazy(() =>
   import("../features/map-view/map-view").then((module) => ({ default: module.MapView })),
 );
@@ -104,16 +110,32 @@ export function AppLayout() {
 
 export function HomeRoute() {
   const openView = useOpenView();
+  const openMapAt = useOpenMapAt();
+  const navigate = useNavigate();
 
-  return <HomeView onNavigate={openView} />;
+  return (
+    <HomeView
+      onNavigate={openView}
+      onOpenNeighborhood={openMapAt}
+      onPrompt={(homePrompt) => {
+        void navigate({
+          to: viewPath("chat"),
+          search: (previous) => previous,
+          state: (previous) => ({ ...previous, homePrompt }),
+        });
+      }}
+    />
+  );
 }
 
 export function ChatRoute() {
+  const initialPrompt = useLocation({ select: (location) => location.state.homePrompt });
   const openMapAt = useOpenMapAt();
   const navigate = useNavigate();
 
   return (
     <ChatView
+      initialPrompt={initialPrompt}
       onShowOnMap={openMapAt}
       onOpenMap={() => {
         void navigate({ to: viewPath("map"), search: (previous) => previous });

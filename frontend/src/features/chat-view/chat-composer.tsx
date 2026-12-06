@@ -37,7 +37,7 @@ export function ChatComposer({ onSubmit, disabled = false }: ChatComposerProps) 
   return (
     <form
       onSubmit={handleSubmit}
-      className="flex items-end gap-2 rounded-3xl border border-border bg-surface p-2 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-action"
+      className="flex items-end gap-2 rounded-3xl border border-border bg-surface p-2 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent"
     >
       <textarea
         id="chat-command"
@@ -52,7 +52,7 @@ export function ChatComposer({ onSubmit, disabled = false }: ChatComposerProps) 
           "Accessibility label of the chat input",
         )}
         placeholder={fbs(
-          "Ex. un quartier calme avec des cafés, près du métro",
+          "Un quartier calme avec des cafés, près du métro",
           "Placeholder of the chat input, with an example search",
         )}
         className="field-sizing-content max-h-40 min-h-11 flex-1 resize-none overflow-y-auto bg-transparent px-3 py-2.5 text-base outline-none placeholder:text-text-secondary disabled:cursor-not-allowed disabled:opacity-60"

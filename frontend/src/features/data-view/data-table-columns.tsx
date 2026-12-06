@@ -68,7 +68,7 @@ export function createDataTableColumns({
             type="button"
             title={row.original.name}
             onClick={() => onShowOnMap(row.original.neighborhoodId)}
-            className="min-w-0 w-full max-w-[6.5rem] cursor-pointer truncate text-start font-medium text-text transition-colors duration-150 ease-out hover:text-action focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action sm:w-auto sm:max-w-[16rem]"
+            className="min-w-0 w-full max-w-[6.5rem] cursor-pointer truncate text-start font-medium text-text transition-colors duration-150 ease-out hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:w-auto sm:max-w-[16rem]"
           >
             {row.original.name}
           </button>
@@ -132,7 +132,7 @@ export function createDataTableColumns({
                     districtName: row.original.districtName,
                   })
                 }
-                className="inline-flex size-8 cursor-pointer items-center justify-center rounded-md text-text-secondary transition-colors duration-150 ease-out hover:bg-bg hover:text-action focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action"
+                className="inline-flex size-8 cursor-pointer items-center justify-center rounded-md text-text-secondary transition-colors duration-150 ease-out hover:bg-bg hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
                 <MessageSquare aria-hidden="true" className="size-4" />
               </button>
@@ -142,7 +142,7 @@ export function createDataTableColumns({
               aria-label={mapLabel}
               title={mapLabel}
               onClick={() => onShowOnMap(row.original.neighborhoodId)}
-              className="inline-flex size-8 cursor-pointer items-center justify-center rounded-md text-text-secondary transition-colors duration-150 ease-out hover:bg-bg hover:text-action focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action"
+              className="inline-flex size-8 cursor-pointer items-center justify-center rounded-md text-text-secondary transition-colors duration-150 ease-out hover:bg-bg hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               <Map aria-hidden="true" className="size-4" />
             </button>

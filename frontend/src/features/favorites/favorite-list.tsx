@@ -18,7 +18,7 @@ export function FavoriteList({ items, removingId, onRemove, onShowOnMap }: Favor
           key={`${favorite.targetType}:${favorite.targetId}`}
           className="grain relative flex flex-wrap items-center gap-3 rounded-2xl bg-surface p-4 pe-12 shadow-elevated"
         >
-          <div className="min-w-0 flex-1">
+          <div className="min-w-40 flex-1">
             <p className="font-semibold">{favorite.name ?? favorite.targetId}</p>
             {favorite.district && (
               <p className="text-xs text-text-secondary">{favorite.district}</p>

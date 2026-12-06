@@ -17,6 +17,7 @@
   --color-highlight-text: var(--highlight-text);
   --color-action: var(--action);
   --color-action-text: var(--action-text);
+  --color-accent: var(--accent);
   --color-info: var(--info);
   --color-no-data: var(--no-data);
   --color-ramp-1: var(--ramp-1);
@@ -42,7 +43,6 @@ body {
 }
 
 :root {
-  color-scheme: light;
   --grain-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
   --grain-opacity: 0.04;
   /* Lisière ondulante : turbulence + flou font fondre le bord de l'image dans le fond, sans WebGL. */
@@ -100,6 +100,261 @@ body::before {
   mask-size: 100% 100%;
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
+}
+
+/* Motifs d'ornement, toujours en arrière-plan : le dessin sert de masque. Deux couches :
+   le remplissage très léger, à la couleur d'origine du motif, et un trait fin (le même dessin,
+   réduit à son bord) sur lequel passe un reflet spéculaire. Le reflet suit le pointeur
+   (--spec-x et --spec-y, posés par use-specular-highlight) et glisse doucement au repos. */
+.motif-ornament {
+  position: absolute;
+  pointer-events: none;
+}
+
+.motif-ornament::before,
+.motif-ornament::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+.motif-ornament::before {
+  -webkit-mask-image: var(--motif-shape);
+  mask-image: var(--motif-shape);
+  background-color: var(--ornament);
+  opacity: var(--ornament-opacity);
+}
+
+.motif-ornament::after {
+  -webkit-mask-image: var(--motif-outline);
+  mask-image: var(--motif-outline);
+  background-color: color-mix(
+    in srgb,
+    var(--ornament-line) var(--ornament-line-strength),
+    transparent
+  );
+  background-image:
+    radial-gradient(
+      9rem circle at var(--spec-x, -50%) var(--spec-y, -50%),
+      var(--ornament-shine),
+      transparent 70%
+    ),
+    linear-gradient(
+      115deg,
+      transparent 42%,
+      color-mix(in srgb, var(--ornament-shine) 85%, transparent) 50%,
+      transparent 58%
+    );
+  background-size:
+    100% 100%,
+    300% 100%;
+  background-position:
+    0 0,
+    150% 0;
+  background-repeat: no-repeat;
+  animation: motif-glint 9s ease-in-out infinite;
+}
+
+@keyframes motif-glint {
+  0%,
+  55% {
+    background-position:
+      0 0,
+      150% 0;
+  }
+  100% {
+    background-position:
+      0 0,
+      -50% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motif-ornament::after {
+    animation: none;
+  }
+}
+
+.motif-carnation {
+  --motif-shape: url("/assets/motifs/carnation.webp");
+  --motif-outline: url("/assets/motifs/carnation-outline.webp");
+}
+
+.motif-sprig {
+  --motif-shape: url("/assets/motifs/sprig.webp");
+  --motif-outline: url("/assets/motifs/sprig-outline.webp");
+}
+
+.motif-leaf-curved {
+  --motif-shape: url("/assets/motifs/leaf-curved.webp");
+  --motif-outline: url("/assets/motifs/leaf-curved-outline.webp");
+}
+
+/* Sur l'accueil, les bordures s'effacent pour laisser la page respirer. */
+.home-view {
+  --border: var(--border-soft);
+}
+
+/* La photo du hero est la même en clair et en sombre : le texte posé sur son ciel garde
+   donc les mêmes couleurs dans les deux thèmes. */
+.home-hero-ink {
+  color: #000831;
+  text-shadow: 0 1px 18px rgb(255 255 255 / 0.6);
+}
+
+.home-hero-ink-secondary {
+  color: #2f3150;
+  text-shadow: 0 1px 12px rgb(255 255 255 / 0.7);
+}
+
+/* La photo se fond dans le fond de la page, en clair comme en sombre. */
+.home-hero-fade {
+  background-image: linear-gradient(to bottom, transparent, var(--bg));
+}
+
+/* Le ciel derrière la carte inclinée : doux en haut, il rejoint le fond au pied de la page. */
+.home-sky {
+  background-image: linear-gradient(
+    to bottom,
+    var(--sky-top) 0%,
+    var(--sky-horizon) 42%,
+    var(--bg) 78%
+  );
+}
+
+/* Le réseau de rues flotte : il naît du ciel et se dissout avant le bord. Seul le dessin
+   est masqué, l'attribution reste lisible. */
+.home-backdrop .maplibregl-canvas {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 28%,
+    rgb(0 0 0 / 0.3) 45%,
+    #000 66%,
+    #000 84%,
+    transparent 99%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 28%,
+    rgb(0 0 0 / 0.3) 45%,
+    #000 66%,
+    #000 84%,
+    transparent 99%
+  );
+}
+
+/* Carte à plat du concept : la mer et les terres se dissolvent dans le papier de la page,
+   sans cadre. Les commandes et l'infobulle restent nettes. */
+.home-concept-map .maplibregl-canvas-container {
+  position: absolute;
+  inset: 0;
+  background-color: var(--map-sea);
+  -webkit-mask-image:
+    linear-gradient(to bottom, transparent, #000 20%, #000 78%, transparent),
+    linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+  mask-image:
+    linear-gradient(to bottom, transparent, #000 20%, #000 78%, transparent),
+    linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+/* Les limites des quartiers restent en réserve, à peine tracées. */
+.home-concept-map .maplibregl-map {
+  --border: color-mix(in srgb, var(--map-seam) 45%, transparent);
+}
+
+/* L'aide aux gestes tient dans une étiquette plutôt que de voiler toute la carte. */
+.home-concept-map .maplibregl-cooperative-gesture-screen {
+  align-items: flex-end;
+  padding: 0 1rem 5rem;
+  background: transparent;
+}
+
+.home-concept-map .maplibregl-desktop-message,
+.home-concept-map .maplibregl-mobile-message {
+  border-radius: 999px;
+  background-color: var(--surface);
+  box-shadow: var(--elevated);
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  color: var(--text);
+}
+
+.home-district-name {
+  display: block;
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text);
+  text-shadow:
+    0 0 2px var(--surface),
+    0 0 4px var(--surface),
+    0 0 6px var(--surface);
+}
+
+/* Sur petit écran, la forme de la ville se lit mieux sans les noms et avec des limites
+   plus légères. */
+@media (max-width: 639px) {
+  .home-concept-map .maplibregl-map {
+    --border: color-mix(in srgb, var(--map-seam) 30%, transparent);
+  }
+
+  .home-district-name {
+    display: none;
+  }
+}
+
+/* L'image du pied de page naît du fond : son ciel se dissout dans le papier, où se pose
+   le texte, et son bord inférieur s'efface de même. */
+.home-footer-art {
+  filter: var(--footer-photo-filter);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 18%,
+    rgb(0 0 0 / 0.22) 32%,
+    rgb(0 0 0 / 0.75) 48%,
+    #000 62%,
+    #000 93%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 18%,
+    rgb(0 0 0 / 0.22) 32%,
+    rgb(0 0 0 / 0.75) 48%,
+    #000 62%,
+    #000 93%,
+    transparent
+  );
+}
+
+/* Exemple de conversation : chaque message monte à son tour. */
+.home-reveal {
+  animation: home-reveal 360ms var(--ease-out) both;
+}
+
+@keyframes home-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-reveal {
+    animation: none;
+  }
+}
+
+.home-prompt {
+  box-shadow: var(--prompt-shadow);
 }
 
 /* Valeur manquante : la couleur seule ne la distingue pas d'un cran de la rampe. */
@@ -163,6 +418,11 @@ body::before {
       opacity 120ms ease,
       visibility 120ms;
   }
+}
+
+/* Vue courante dans la barre haute : un cran de surface, pas d'aplat d'accent. */
+:root {
+  --nav-active: color-mix(in srgb, var(--text) 8%, transparent);
 }
 
 /* Matière flottante : fond translucide et flou séparent la surface, sans trait dur. */
@@ -292,23 +552,6 @@ body::before {
   }
 }
 
-[data-theme="moda"],
-[data-theme="gunes"],
-[data-theme="lale"],
-[data-theme="gul"],
-[data-theme="sabah"],
-[data-theme="kandil"],
-[data-theme="carsi"],
-[data-theme="yeditepe"] {
-  color-scheme: light;
-}
-
-[data-theme="fener"],
-[data-theme="sis"],
-[data-theme="gece"] {
-  color-scheme: dark;
-}
-
 .theme-switching *,
 .theme-switching *::before,
 .theme-switching *::after {
@@ -325,6 +568,20 @@ body::before {
   }
 }
 
+/* La mention de MapLibre est blanche par défaut : elle suit le thème sur toutes les cartes. */
+.maplibregl-map .maplibregl-ctrl.maplibregl-ctrl-attrib {
+  background-color: var(--surface);
+  color: var(--text-secondary);
+}
+
+.maplibregl-map .maplibregl-ctrl-attrib a {
+  color: inherit;
+}
+
+[data-theme="dark"] .maplibregl-ctrl-attrib-button {
+  filter: invert(1);
+}
+
 .neighborhood-hover-popup .maplibregl-popup-content {
   padding: 4px 10px;
   border: 1px solid var(--border);
@@ -338,4 +595,41 @@ body::before {
 
 .neighborhood-hover-popup .maplibregl-popup-tip {
   display: none;
+}
+
+/* Bandes « jardin » : on avance dans les carreaux en défilant (zoom doux lié au défilement),
+   et l'éclat s'adoucit en thème sombre pour se fondre dans le fond noir. */
+.garden-band {
+  overflow: hidden;
+}
+
+.garden-band img {
+  transform-origin: 50% 60%;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .garden-band img {
+      animation: garden-walk linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 80%;
+    }
+  }
+}
+
+@keyframes garden-walk {
+  from {
+    transform: scale(1.14) translateY(3%);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+[data-theme="light"] .garden-band {
+  filter: saturate(0.92) contrast(0.98);
+}
+
+[data-theme="dark"] .garden-band {
+  filter: brightness(0.6) saturate(0.85) sepia(0.15) hue-rotate(-12deg);
 }

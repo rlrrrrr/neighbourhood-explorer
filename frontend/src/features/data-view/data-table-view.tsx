@@ -421,7 +421,7 @@ function DataTableContent({
                       <button
                         type="button"
                         onClick={column.getToggleSortingHandler()}
-                        className="flex w-full cursor-pointer flex-col items-end gap-0.5 rounded py-1 text-end transition-colors duration-150 ease-out hover:bg-surface/60 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-action"
+                        className="flex w-full cursor-pointer flex-col items-end gap-0.5 rounded py-1 text-end transition-colors duration-150 ease-out hover:bg-surface/60 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
                       >
                         <span
                           className={cn(
@@ -509,7 +509,7 @@ function DataTableContent({
                             aria-expanded={!section.collapsed}
                             aria-controls={rowsId}
                             onClick={() => toggleDistrict(group.districtName)}
-                            className="flex w-full cursor-pointer items-center gap-2 px-3 py-1.5 text-start focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-action"
+                            className="flex w-full cursor-pointer items-center gap-2 px-3 py-1.5 text-start focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
                           >
                             <span className="sr-only">
                               <fbt desc="Accessible label of the button collapsing a district group">
@@ -693,11 +693,11 @@ function RankBadge({ rank, highlightMerit }: { rank: number; highlightMerit: boo
 
 function SortIcon({ direction }: { direction: "asc" | "desc" | null }) {
   if (direction === "asc") {
-    return <ChevronUp aria-hidden="true" className="size-3.5 shrink-0 text-action" />;
+    return <ChevronUp aria-hidden="true" className="size-3.5 shrink-0 text-accent" />;
   }
 
   if (direction === "desc") {
-    return <ChevronDown aria-hidden="true" className="size-3.5 shrink-0 text-action" />;
+    return <ChevronDown aria-hidden="true" className="size-3.5 shrink-0 text-accent" />;
   }
 
   return <ArrowUpDown aria-hidden="true" className="size-3.5 shrink-0 text-text-secondary" />;

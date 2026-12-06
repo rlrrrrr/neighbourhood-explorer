@@ -111,7 +111,7 @@ export function AdminUsersPage({
                       )}
                     </span>
                     {user.isAdmin && (
-                      <span className="font-semibold text-action">
+                      <span className="font-semibold text-accent">
                         <fbt desc="Badge marking an administrator account">Admin</fbt>
                       </span>
                     )}

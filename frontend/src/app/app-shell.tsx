@@ -1,9 +1,9 @@
 import { useState, type ReactNode } from "react";
 import { fbs, fbt, type TranslatedString } from "fbtee";
 import { applyTheme, readCurrentTheme, type ThemeName } from "./theme";
-import { ThemeSwitcher } from "./theme-switcher";
+import { AppearanceToggle } from "./appearance-toggle";
 import { LanguageSwitcher } from "./language-switcher";
-import { Button } from "../components/ui/button";
+import { cn } from "../components/ui/cn";
 import type { ViewName } from "./url-state";
 
 type NavigationView = Exclude<ViewName, "home">;
@@ -32,6 +32,32 @@ function navigationLabel(view: NavigationView): TranslatedString {
   }
 }
 
+// Liens de texte, sans fond : la vue courante passe à l'encre pleine, l'accent reste
+// réservé aux actions.
+function NavLink({
+  active,
+  onClick,
+  children,
+}: {
+  active: boolean;
+  onClick: () => void;
+  children: ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      aria-current={active ? "page" : undefined}
+      onClick={onClick}
+      className={cn(
+        "nav-link min-h-11 cursor-pointer rounded-md px-3 text-sm font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:min-h-9",
+        active ? "bg-(--nav-active) text-text" : "text-text-secondary hover:text-text",
+      )}
+    >
+      {children}
+    </button>
+  );
+}
+
 export function AppShell({
   view,
   onNavigate,
@@ -55,31 +81,33 @@ export function AppShell({
       >
         <fbt desc="Skip link to the main content">Aller au contenu</fbt>
       </a>
-      <header className="grain material-panel sticky top-0 z-30">
-        <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,auto)] items-center gap-x-2 gap-y-2 px-3 py-2 sm:grid-cols-[auto_1fr_auto] sm:gap-4 sm:px-8 sm:py-3">
+      <header className="grain material-panel sticky top-0 z-30 shadow-[0_1px_0_var(--border-soft)]">
+        <div className="mx-auto grid max-w-[76rem] grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 px-3 sm:px-6 lg:grid-cols-[auto_1fr_auto] lg:gap-x-6">
           <button
             type="button"
-            className="col-start-1 row-start-1 flex min-h-11 cursor-pointer items-center text-sm font-extrabold tracking-tight focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action sm:min-h-9"
+            className="col-start-1 row-start-1 flex min-h-14 cursor-pointer items-center gap-2.5 rounded-md text-start text-sm leading-tight font-semibold tracking-tight max-sm:max-w-36 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             onClick={() => onNavigate("home")}
           >
+            <img src="/favicon.svg" alt="" aria-hidden="true" className="size-6 shrink-0" />
             <fbt desc="Product name shown in the header">Neighbourhood Explorer</fbt>
           </button>
           <nav
             aria-label={fbs("Navigation principale", "Accessibility label for the main navigation")}
-            className="col-span-2 col-start-1 row-start-2 flex justify-center gap-1 sm:col-span-1 sm:col-start-2 sm:row-start-1"
+            className="col-span-2 col-start-1 row-start-2 -mt-1 flex items-center justify-center gap-0.5 pb-1.5 lg:col-span-1 lg:col-start-2 lg:row-start-1 lg:mt-0 lg:justify-start lg:pb-0"
           >
             {NAV_VIEWS.map((navigationView) => (
-              <Button
+              <NavLink
                 key={navigationView}
-                variant={navigationView === view ? "primary" : "ghost"}
-                size="sm"
-                aria-current={navigationView === view ? "page" : undefined}
+                active={navigationView === view}
                 onClick={() => onNavigate(navigationView)}
               >
                 {navigationLabel(navigationView)}
                 {navigationView === "chat" && chatAlert && (
                   <>
-                    <span className="size-2 rounded-full bg-action" aria-hidden="true" />
+                    <span
+                      className="ms-2 inline-block size-2 rounded-full bg-action"
+                      aria-hidden="true"
+                    />
                     <span className="sr-only">
                       <fbt desc="Screen reader hint that a chat result is waiting">
                         Nouveau résultat disponible
@@ -87,14 +115,14 @@ export function AppShell({
                     </span>
                   </>
                 )}
-              </Button>
+              </NavLink>
             ))}
           </nav>
-          <div className="col-start-2 row-start-1 flex min-w-0 flex-wrap items-center justify-end gap-1 sm:col-start-3 sm:flex-nowrap">
+          <div className="col-start-2 row-start-1 flex min-w-0 items-center justify-end gap-1 max-sm:gap-0 lg:col-start-3">
             {favoritesSlot}
             {accountSlot}
             <LanguageSwitcher />
-            <ThemeSwitcher theme={theme} onChange={changeTheme} />
+            <AppearanceToggle theme={theme} onChange={changeTheme} />
           </div>
         </div>
       </header>
