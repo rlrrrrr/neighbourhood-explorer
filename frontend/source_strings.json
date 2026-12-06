@@ -4556,9 +4556,9 @@
     },
     {
       "hashToLeaf": {
-        "p9eGQbQ/26XY6WO9GQoseQ==": {
-          "desc": "Placeholder for the miniature credits, to be completed",
-          "text": "Miniatures : [titres, collections et droits à compléter]"
+        "eHry5RTiaER8lPKNEnjfxg==": {
+          "desc": "Placeholder for the garden image credits, to be completed",
+          "text": "Carreaux et motifs : [sources et droits à compléter]"
         }
       },
       "filename": "src/features/home-view/home-footer.tsx",
@@ -4571,15 +4571,15 @@
         "end": {
           "line": 91,
           "column": 16,
-          "index": 4563
+          "index": 4562
         }
       },
       "project": "",
       "jsfbt": {
         "m": [],
         "t": {
-          "desc": "Placeholder for the miniature credits, to be completed",
-          "text": "Miniatures : [titres, collections et droits à compléter]"
+          "desc": "Placeholder for the garden image credits, to be completed",
+          "text": "Carreaux et motifs : [sources et droits à compléter]"
         }
       }
     },

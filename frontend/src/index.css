@@ -596,3 +596,40 @@ body::before {
 .neighborhood-hover-popup .maplibregl-popup-tip {
   display: none;
 }
+
+/* Bandes « jardin » : on avance dans les carreaux en défilant (zoom doux lié au défilement),
+   et l'éclat s'adoucit en thème sombre pour se fondre dans le fond noir. */
+.garden-band {
+  overflow: hidden;
+}
+
+.garden-band img {
+  transform-origin: 50% 60%;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .garden-band img {
+      animation: garden-walk linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 80%;
+    }
+  }
+}
+
+@keyframes garden-walk {
+  from {
+    transform: scale(1.14) translateY(3%);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+[data-theme="light"] .garden-band {
+  filter: saturate(0.92) contrast(0.98);
+}
+
+[data-theme="dark"] .garden-band {
+  filter: brightness(0.6) saturate(0.85) sepia(0.15) hue-rotate(-12deg);
+}

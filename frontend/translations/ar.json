@@ -3246,17 +3246,6 @@
       ],
       "types": []
     },
-    "p9eGQbQ/26XY6WO9GQoseQ==": {
-      "description": "Placeholder for the miniature credits, to be completed",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "المنمنمات: [العناوين والمجموعات والحقوق تُستكمل لاحقًا]",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
     "pP9Z5XUawv6ngzUSrVs21Q==": {
       "description": "Label of the password field on the registration form",
       "tokens": [],
@@ -4017,6 +4006,18 @@
       "translations": [
         {
           "translation": "Envoyer",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "eHry5RTiaER8lPKNEnjfxg==": {
+      "description": "Placeholder for the garden image credits, to be completed",
+      "status": "new",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "البلاط والزخارف: [المصادر والحقوق قيد الاستكمال]",
           "variations": {}
         }
       ],

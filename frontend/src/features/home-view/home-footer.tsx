@@ -86,8 +86,8 @@ export function HomeFooter({ onNavigate }: { onNavigate: (view: EntryView) => vo
           </fbt>
         </p>
         <p className="mt-2 mb-0">
-          <fbt desc="Placeholder for the miniature credits, to be completed">
-            Miniatures : [titres, collections et droits à compléter]
+          <fbt desc="Placeholder for the garden image credits, to be completed">
+            Carreaux et motifs : [sources et droits à compléter]
           </fbt>
         </p>
       </div>
