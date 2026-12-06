@@ -8,7 +8,7 @@ const result = {
   reference: null,
   coverage: { approximated: [], uncertain: [], conflicts: [], notCovered: [] },
   actions: [],
-  methodVersion: "preferences-v4",
+  methodVersion: "preferences-v5",
 };
 
 function job(overrides: Partial<AiJobResponse>): AiJobResponse {

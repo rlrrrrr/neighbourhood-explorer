@@ -2,7 +2,7 @@ namespace NeighbourhoodExplorer.Api.Features.PreferenceParsing;
 
 public static class PreferenceThresholds
 {
-    public const string MethodVersion = "preferences-v4";
+    public const string MethodVersion = "preferences-v5";
 
     public const double RejectRequestAt = 0.30;
 

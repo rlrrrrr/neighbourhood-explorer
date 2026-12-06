@@ -2486,7 +2486,7 @@
           },
           "methodVersion": {
             "type": "string",
-            "example": "preferences-v4"
+            "example": "preferences-v5"
           }
         }
       },

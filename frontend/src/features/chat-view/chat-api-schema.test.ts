@@ -35,7 +35,7 @@ const result = {
       metricKeys: ["nightlife"],
     },
   ],
-  methodVersion: "preferences-v4",
+  methodVersion: "preferences-v5",
 };
 
 describe("chat API schema", () => {

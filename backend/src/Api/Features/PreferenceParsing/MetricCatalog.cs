@@ -21,6 +21,7 @@ public static class MetricCatalog
         new("restaurant_density", "les restaurants", "restaurants", "restoranlar"),
         new("transport_accessibility", "l'accès aux transports en commun", "access to public transport", "toplu taşımaya erişim"),
         new("walkability", "la marchabilité", "walkability", "yürünebilirlik"),
+        new("housing_price_per_m2", "le prix de vente au m²", "sale price per m²", "metrekare başına satış fiyatı"),
     ];
 
     public static IReadOnlyList<string> Keys { get; } =

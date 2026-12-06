@@ -54,7 +54,7 @@ const result: ChatTurnResult = {
       metricKeys: ["nightlife"],
     },
   ],
-  methodVersion: "preferences-v4",
+  methodVersion: "preferences-v5",
 };
 
 function renderScreen(overrides: Partial<ChatScreenProps> = {}) {
@@ -100,7 +100,7 @@ describe("chat screen", () => {
     expect(markup).toContain("vie nocturne");
     expect(markup).toContain("Tes goûts sont comparés à");
     expect(markup.match(/Voir sur la carte/g)).toHaveLength(1);
-    expect(markup).toContain("preferences-v4");
+    expect(markup).toContain("preferences-v5");
   });
 
   it("asks for an uncertain direction and shows what the result covers", () => {
@@ -152,7 +152,7 @@ describe("chat screen", () => {
           metricKeys: [],
         },
       ],
-      methodVersion: "preferences-v4",
+      methodVersion: "preferences-v5",
     };
 
     const markup = renderScreen({ state: { status: "ready", result: ambiguousResult } });
@@ -178,7 +178,7 @@ describe("chat screen", () => {
           metricKeys: [],
         },
       ],
-      methodVersion: "preferences-v4",
+      methodVersion: "preferences-v5",
     };
 
     const markup = renderScreen({ state: { status: "ready", result: openResult } });

@@ -146,6 +146,7 @@ public static class FakeJudgmentRules
         ["restaurant_density"] = ["restaurant", "restaurants", "resto", "restos", "manger", "food"],
         ["transport_accessibility"] = ["metro", "transport", "transports", "bus", "tram", "tramway", "gare", "train", "transit"],
         ["walkability"] = ["marche", "pieton", "pietons", "walkable", "walking", "pedestrian"],
+        ["housing_price_per_m2"] = ["prix de vente", "prix au m2", "prix au m²", "m2", "m²", "price per m2", "price per m²", "sale price", "housing_price_per_m2"],
     };
 
     private static readonly Dictionary<string, string[]> ConceptKeywords = new(StringComparer.Ordinal)

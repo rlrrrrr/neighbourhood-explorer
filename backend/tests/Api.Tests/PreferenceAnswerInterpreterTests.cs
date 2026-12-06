@@ -57,6 +57,58 @@ public sealed class PreferenceAnswerInterpreterTests
     }
 
     [Fact]
+    public void Reads_housing_price_per_m2_as_a_scorable_preference()
+    {
+        var read = Read(
+            explicitAnswers: [Explicit("housing_price_per_m2", 0, 0, 1, 0)],
+            wishAnswers: [Choice("wish__housing_price_per_m2", "avoid", 0.95)],
+            metricKeys: ["housing_price_per_m2"]);
+
+        var preference = Assert.Single(read.Preferences);
+        Assert.Equal("housing_price_per_m2", preference.MetricKey);
+        Assert.Equal(MatchTarget.Low, preference.Target);
+        Assert.Equal("explicit", preference.Source);
+        Assert.False(read.MentionsUnsupportedPrice);
+    }
+
+    [Fact]
+    public void Does_not_report_price_unsupported_when_housing_price_per_m2_is_scorable()
+    {
+        var read = PreferenceAnswerInterpreter.Interpret(new PreferenceInterpretationRequest(
+            new Dictionary<string, JudgmentAnswer>(StringComparer.Ordinal)
+            {
+                ["gate__is_neighborhood_request"] = new YesNoAnswer("gate__is_neighborhood_request", 0.95),
+                ["gate__mentions_reference"] = new YesNoAnswer("gate__mentions_reference", 0.1),
+                ["gate__mentions_unsupported_price"] = new YesNoAnswer("gate__mentions_unsupported_price", 0.95),
+            },
+            Answers([]),
+            Answers([Explicit("housing_price_per_m2", 0, 0, 1, 0)]),
+            Answers([Choice("wish__housing_price_per_m2", "avoid", 0.95)]),
+            ["housing_price_per_m2"]));
+
+        Assert.NotEmpty(read.Preferences);
+        Assert.False(read.MentionsUnsupportedPrice);
+    }
+
+    [Fact]
+    public void Reports_price_unsupported_when_no_supported_price_metric_is_scorable()
+    {
+        var read = PreferenceAnswerInterpreter.Interpret(new PreferenceInterpretationRequest(
+            new Dictionary<string, JudgmentAnswer>(StringComparer.Ordinal)
+            {
+                ["gate__is_neighborhood_request"] = new YesNoAnswer("gate__is_neighborhood_request", 0.95),
+                ["gate__mentions_reference"] = new YesNoAnswer("gate__mentions_reference", 0.1),
+                ["gate__mentions_unsupported_price"] = new YesNoAnswer("gate__mentions_unsupported_price", 0.95),
+            },
+            Answers([]),
+            Answers([]),
+            Answers([]),
+            ["cafes_density"]));
+
+        Assert.True(read.MentionsUnsupportedPrice);
+    }
+
+    [Fact]
     public void Reads_an_avoid_wish_as_a_low_target()
     {
         var read = Read(

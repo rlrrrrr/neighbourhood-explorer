@@ -20,6 +20,8 @@ public sealed record PreferenceInterpretationResult(
 
 public static class PreferenceAnswerInterpreter
 {
+    public const string HousingPriceMetricKey = "housing_price_per_m2";
+
     public static PreferenceInterpretationResult Interpret(
         PreferenceInterpretationRequest request)
     {
@@ -62,7 +64,8 @@ public static class PreferenceAnswerInterpreter
             ConflictingMetrics(request.ConceptAnswers),
             IsNeighborhoodRequest(request.GateAnswers),
             MentionsReference(request.GateAnswers),
-            MentionsUnsupportedPrice(request.GateAnswers));
+            MentionsUnsupportedPrice(request.GateAnswers)
+                && !preferences.Any(preference => preference.MetricKey == HousingPriceMetricKey));
     }
 
     public static double GateProbability(

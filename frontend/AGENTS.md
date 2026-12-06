@@ -99,7 +99,7 @@ Erreurs : `application/problem+json` avec un `code` stable pour les endpoints de
 ## Correspondance : un résultat, jamais de critères à éditer
 
 - Décision du 22 novembre 2026 : les **critères sont internes au matching** (`../docs/judgments.md`). La personne écrit une phrase ; elle ne construit, n'édite ni n'encode aucun critère, et le chat n'affiche aucun réglage de critère.
-- La méthode de parsing et d'interprétation est versionnée `preferences-v4` ; le frontend affiche `methodVersion` tel quel, sans le réécrire.
+- La méthode de parsing et d'interprétation est versionnée `preferences-v5` ; le frontend affiche `methodVersion` tel quel, sans le réécrire.
 - Un seul état de correspondance : le **résultat du dernier tour** (`matches` avec `matchPercent`, `reasons`, `limits`, `reference`, `coverage`), porté par `chat-turn-provider` au-dessus des vues. La carte et la vue Données ne l'affichent pas : « Voir sur la carte » ouvre le quartier, la carte reste la lentille des métriques brutes.
 - Le serveur renvoie des **codes** (`metricKey`, `effect`, `topic`) ; le frontend fabrique les phrases (fbtee) et n'affiche **jamais** de probabilité brute. `matchPercent` est un indice relatif à la ville, pas une probabilité.
 - `coverage` est affichée honnêtement : `approximated` (« calme » est une approximation), `notCovered` (« Le prix n'est pas encore pris en compte »). Le texte de la personne ne va jamais dans l'URL (décision du 17/10/2026).

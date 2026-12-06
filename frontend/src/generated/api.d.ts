@@ -724,7 +724,7 @@ export interface components {
             reference?: components["schemas"]["ChatReference"] | null;
             coverage: components["schemas"]["ChatCoverage"];
             actions: components["schemas"]["ChatAction"][];
-            /** @example preferences-v4 */
+            /** @example preferences-v5 */
             methodVersion: string;
         };
         ChatMatch: {
