@@ -1,6 +1,6 @@
 # Neighbourhood Explorer
 
-## Group12 - Tripp Beckers 26COMP1052, RiyadhLarbaoui 26COMP1051
+## Group12 - Tripp Beckers 26COMP1052, Riyad Larbaoui 26COMP1051
 
 A student, non-commercial web application for exploring the neighbourhoods (_mahalle_) of Istanbul on a map. The map is the product: metrics, criteria and filtered lists exist to explain what you see on it.
 
@@ -250,7 +250,7 @@ The session is a `HttpOnly` cookie named `ne.session` (14-day sliding expiration
 Open the account menu in the header (it shows the display name you chose). It contains:
 
 - the **email address** and display name returned by `GET /api/v1/me`;
-- **Favoris** ("Favorites") → `/favorites`: neighborhoods saved locally before login are merged here after sign-in; each row can be removed or opened on the map with **Voir sur la carte**. the **star** in the header opens the same list in an anchored widget without leaving the current page;
+- **Favoris** ("Favorites") → `/favorites`: neighborhoods saved locally before login are merged here after sign-in; each row can be removed or opened on the map with **Voir sur la carte**. The **star** in the header opens the same list in an anchored widget without leaving the current page;
 - **Administration** → `/admin/users`, only when the address is listed in `ADMIN_EMAILS` in `.env` (an administrator can list accounts and permanently remove another account, but not their own);
 - **Se déconnecter** ("Sign out") → clears the session.
 
@@ -306,7 +306,102 @@ The selection is stored in the URL (`?neighborhood=<id>`), so a refresh or a sha
 
 ---
 
-## 6. Checks and troubleshooting
+## 6. Workflow 3 — Compare values in the Data view
+
+**Requirement covered:** compare raw metric values across neighborhoods, sort/search/paginate the table, and jump from a row to the map.
+
+1. Open <http://localhost:5173/data> (or click **Données** in the header).
+2. Use **Trier par** ("Sort by") to pick a metric (for example **Densité de cafés**). The URL becomes shareable and keeps `sort`/`order` (for example `/data?sort=cafes_density&order=desc`).
+3. Use **Rechercher un quartier** ("Search a neighborhood") to filter rows by name (the filter is local to the table; the search term is not written to the URL).
+4. Click **Voir sur la carte** ("See on map") on a row to open `/map?neighborhood=<id>`.
+5. Use **Suivant / Précédent** ("Next / Previous") to paginate (50 rows per page).
+6. Click **Voir les avis** ("See reviews") on a row to open the neighborhood reviews panel for that row (see workflow 4).
+
+**What proves it works:** sorting changes the row order, the selected row opens the matching neighborhood on the map, and pagination moves through the full list.
+
+---
+
+## 7. Workflow 4 — Read and publish neighborhood reviews
+
+**Requirement covered:** anyone can read reviews; a signed-in member can publish, update or delete their own review.
+
+### Read reviews (no account needed)
+
+- From **Données**: click **Voir les avis** on a neighborhood row to open the **Avis du quartier** ("Neighborhood reviews") panel.
+- From **Carte**: select a neighborhood, then click **Avis** to open the map reviews panel for the selected neighborhood and current lens/criteria context.
+- From **Tendances**: open <http://localhost:5173/trending> to see neighborhoods ranked by published reviews (Bayesian score, `reviews-v1`), then **Voir sur la carte**.
+
+### Publish / edit / delete your own review (signed-in)
+
+1. Sign in (workflow 1).
+2. Open a neighborhood on the map and click **Avis** (or open reviews from the Data table).
+3. Choose a rating (**1–5 / 5**), optionally up to 3 tags, and write text (max 280 characters).
+4. Click **Publier** ("Publish"). The same form becomes **Modifier ton avis** ("Edit your review"); use **Mettre à jour** ("Update") to change it.
+5. Click **Supprimer cet avis** ("Delete this review") to remove your own review.
+
+Reviews are stored per `(user, neighborhood)` (`PUT /api/v1/neighborhoods/{id}/reviews`, CSRF protected). The author or an admin can delete a review.
+
+**What proves it works:** after publishing, the review appears in the panel with “Mon avis” and the neighborhood can appear on `/trending` once reviews exist.
+
+---
+
+## 8. Workflow 5 — Save favorites
+
+**Requirement covered:** save neighborhoods as favorites, keep anonymous favorites locally, and merge them after login.
+
+1. Open a neighborhood on the map (workflow 2).
+2. Click **Enregistrer** ("Save") on the neighborhood card. When saved, the button becomes **Enregistré**.
+3. Anonymous visitors: the favorite is stored in browser `localStorage` (`favorites:local:v1`). It survives reloads on the same browser.
+4. Signed-in users: the favorite is stored through `PUT /api/v1/me/favorites/neighborhood/{targetId}` (CSRF protected) and is tied to the account.
+5. If you saved favorites while anonymous and then sign in, local favorites are merged into the account.
+6. Open favorites from the **star** button in the header (anchored widget) or from the account menu → **Favoris** (`/favorites`).
+7. In the list, use **Voir sur la carte** to reopen `/map?neighborhood=<id>` or remove the favorite.
+
+**What proves it works:** the button state toggles immediately, the star/widget lists the saved neighborhood, and “Voir sur la carte” restores the same neighborhood.
+
+---
+
+## 9. Workflow 6 — Search with chat (AI optional)
+
+**Requirement covered:** ask for a neighborhood in natural language; the chat returns match results when AI is available, and degrades cleanly when AI is unavailable.
+
+1. Open <http://localhost:5173/chat> (or click **Chat** / send a prompt from the home page).
+2. Describe what you want (for example “A quiet neighborhood with cafes, near the metro”) and click **Envoyer**.
+3. If AI is ready: the chat shows ranked neighborhood matches with percentages/reasons; click **Voir sur la carte** on a result to open the map at that neighborhood.
+4. If AI is unavailable/disabled (`/api/v1/health` reports `ai` not ready): the chat shows an alert and a **Réessayer** ("Retry") action, but the map/data/navigation remain usable.
+
+The chat uses `POST /api/v1/chat/turn` and AI jobs endpoints; map, data, reviews, trends, favorites and accounts do not depend on the model.
+
+**What proves it works:** with AI disabled, the user sees the unavailable state and can still navigate to the map; with AI ready, a match opens `/map?neighborhood=<id>`.
+
+---
+
+## 10. Workflow 7 — Share or restore a view
+
+**Requirement covered:** the main map/data state is represented in the URL so a link restores the same view.
+
+- Map selection: `/map?neighborhood=<id>`
+- Map/data metric sort: `sort=<metricKey>&order=desc|asc` (for example `/map?sort=cafes_density&order=desc`)
+- Active criteria: `criteria=...` (removing a criterion from **La lentille** updates the URL)
+
+Open a copied URL in a new tab or reload the page: the selected neighborhood and sort/order/criteria are restored.
+
+---
+
+## 11. Workflow 8 — Administer accounts (admin only)
+
+**Requirement covered:** an administrator can review accounts; non-admin users are refused.
+
+1. Set `ADMIN_EMAILS=your-address@example.test` in `.env` (comma-separated list supported) and restart the API.
+2. Register and confirm that address, then sign in.
+3. Open <http://localhost:5173/admin/users> (or **Administration** in the account menu).
+4. The page lists accounts and allows removing another account (not the current admin account).
+
+A signed-in non-admin user sees “Cette page est réservée aux administrateurs.” The admin API is also protected server-side (`GET/DELETE /api/v1/admin/users...`).
+
+---
+
+## 12. Checks and troubleshooting
 
 ```bash
 # Mode A (mise), from the repository root
@@ -324,11 +419,22 @@ docker run --rm -v "$PWD/frontend:/app" -v /app/node_modules -w /app node:22-alp
   sh -c "npm install -g pnpm@12.11.2 && pnpm install --frozen-lockfile && pnpm exec vp test"
 ```
 
+End-to-end tests (Playwright-based `e2e`, frontend):
+
+```bash
+# from frontend/, with API reachable at http://127.0.0.1:5080 and PostGIS loaded
+vp exec e2e run                        # full suite
+vp exec e2e run tests/<file>.e2e.ts    # one scenario
+vp exec e2e doctor                     # local prerequisites
+```
+
+The E2E config starts the frontend dev server (`http://127.0.0.1:5173`) when needed. Scenarios are deterministic (semantic locators, no model call). Admin scenario 9 only exercises the admin branch when `E2E_ADMIN_EMAIL`/`E2E_ADMIN_PASSWORD` are set.
+
 Common problems:
 
 | Symptom                                                                                                 | Cause / fix                                                                                                                                                                                                                          |
 | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `GET /api/v1/cities` returns `{"cities":[]}`, map returns `404 city_not_found`                          | No ETL data: follow section 6.                                                                                                                                                                                                       |
+| `GET /api/v1/cities` returns `{"cities":[]}`, map returns `404 city_not_found`                          | No ETL data: follow section 13.                                                                                                                                                                                                      |
 | A browser console error about `content.js` and `unsafe-eval`                                            | A Chrome extension injecting a script that uses `eval`; unrelated to the application. Disable the extension or ignore the message.                                                                                                   |
 | `csrf_failed` on a write                                                                                | Fetch `/api/v1/auth/csrf` again after login/logout; the anti-forgery token is bound to the current session.                                                                                                                          |
 | `429 rate_limited`                                                                                      | 10 authentication requests per minute per IP; wait a minute.                                                                                                                                                                         |
@@ -343,16 +449,36 @@ Common problems:
 
 ---
 
-## 7. Tests, contract and data credits
+## 13. Optional: load the real Istanbul data (ETL)
+
+The committed archive ships with an **empty database** (`data/raw/` is empty). The `db` service starts from a Docker volume (source of truth for the active stack), not from an in-repo snapshot. Run the ETL once to fill it. It downloads OSM, WorldPop and Overture, then computes the 11 metrics (about 2.2 GB downloads, 15–30 minutes, ~20 GB free disk space, network required). This is **not required** for the account workflow.
+
+```bash
+# Mode A
+mise etl
+# equivalent: docker compose --profile etl run --rm etl
+
+# Mode B (db started manually)
+docker compose --profile etl run --rm etl
+
+# Mode C (Docker only)
+docker compose --profile etl run --rm etl
+```
+
+Load a subset first if you want a quicker smoke test: `docker compose --profile etl run --rm etl --sources istanbul-osm,istanbul-ibb-district-population`. Re-run the same command to refresh; the ETL is transactional/idempotent and records provenance in the `ingestion_run` table. You can point the API at a different database with `DATABASE_TARGET=local|remote` and `DATABASE_CONNECTION_STRING` / `DATABASE_CONNECTION_STRING_REMOTE` in `.env` (see `.env.example`).
+
+---
+
+## 14. Tests, contract and data credits
 
 - The OpenAPI contract in `backend/openapi/openapi.v1.json` is the source of truth; `frontend/src/generated/api.d.ts` is generated from it with `vp exec openapi-typescript ../backend/openapi/openapi.v1.json -o src/generated/api.d.ts`.
-- Frontend tests render components in SSR and validate API responses at the boundary with zod. Backend tests use a real PostgreSQL/PostGIS database and real Identity; deterministic fakes replace only external services (email, AI, isochrones).
+- Frontend unit/render tests use Vitest (`vp test`). E2E scenarios live in `frontend/tests/*.e2e.ts` (`vp exec e2e run`). Backend tests use a real PostgreSQL/PostGIS database and real Identity; deterministic fakes replace only external services (email, AI, isochrones).
 - Map data and basemap: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) (ODbL), OpenFreeMap and OpenMapTiles (attribution shown in the map control). WorldPop 2025 is CC BY 4.0. Full source list, licences and methodology are in `data/sources/*.yaml` and `dependencies.md`.
 
 This project is a non-commercial student project with no monetisation, no SLA and no production maintenance commitment.
 
-## 8. Contribution
+## 15. Contribution
 
-Tripp: Login/Sigin page and database host
+Tripp: Made the Login/Sigin page, Favorite page, Review page, Admin account features and hostes the database and ai model
 
-Riyadh: Map page with integration of OpenStreetMap and inserter of the data inside the data base.
+Riyadh: Home page, Map page with integration of OpenStreetMap, Data page, optional AI chat features, build the tests and inserter of the data inside the data base.
