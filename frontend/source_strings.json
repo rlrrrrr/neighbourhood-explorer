@@ -960,93 +960,6 @@
     },
     {
       "hashToLeaf": {
-        "f4Snd3h1kYhxcxdwF/7sfw==": {
-          "desc": "Sample result sentence for the Moda neighborhood",
-          "text": "Calme, beaucoup de cafés, métro à moins de 10 minutes."
-        }
-      },
-      "filename": "src/features/neighborhood-detail/sample-neighborhoods.ts",
-      "loc": {
-        "start": {
-          "line": 22,
-          "column": 6,
-          "index": 467
-        },
-        "end": {
-          "line": 25,
-          "column": 7,
-          "index": 605
-        }
-      },
-      "project": "",
-      "jsfbt": {
-        "m": [],
-        "t": {
-          "desc": "Sample result sentence for the Moda neighborhood",
-          "text": "Calme, beaucoup de cafés, métro à moins de 10 minutes."
-        }
-      }
-    },
-    {
-      "hashToLeaf": {
-        "sTJaJiKsOKaBHReEGJG7zQ==": {
-          "desc": "Sample result sentence for the Cihangir neighborhood",
-          "text": "Animé le soir, très bien desservi, verdure moyenne."
-        }
-      },
-      "filename": "src/features/neighborhood-detail/sample-neighborhoods.ts",
-      "loc": {
-        "start": {
-          "line": 35,
-          "column": 6,
-          "index": 773
-        },
-        "end": {
-          "line": 38,
-          "column": 7,
-          "index": 912
-        }
-      },
-      "project": "",
-      "jsfbt": {
-        "m": [],
-        "t": {
-          "desc": "Sample result sentence for the Cihangir neighborhood",
-          "text": "Animé le soir, très bien desservi, verdure moyenne."
-        }
-      }
-    },
-    {
-      "hashToLeaf": {
-        "IAz9bhQBNgXYJ4IK5FAIog==": {
-          "desc": "Sample result sentence for the Yeldeğirmeni neighborhood",
-          "text": "Résidentiel et populaire, cafés en hausse, métro un peu loin."
-        }
-      },
-      "filename": "src/features/neighborhood-detail/sample-neighborhoods.ts",
-      "loc": {
-        "start": {
-          "line": 48,
-          "column": 6,
-          "index": 1085
-        },
-        "end": {
-          "line": 51,
-          "column": 7,
-          "index": 1238
-        }
-      },
-      "project": "",
-      "jsfbt": {
-        "m": [],
-        "t": {
-          "desc": "Sample result sentence for the Yeldeğirmeni neighborhood",
-          "text": "Résidentiel et populaire, cafés en hausse, métro un peu loin."
-        }
-      }
-    },
-    {
-      "hashToLeaf": {
         "x6B5uk3LcAD3ayzExlj05Q==": {
           "desc": "Unit of population density, people per square kilometre",
           "text": "habitants/km²"
@@ -1664,14 +1577,14 @@
       "filename": "src/features/map-view/lens-panel.tsx",
       "loc": {
         "start": {
-          "line": 206,
+          "line": 210,
           "column": 16,
-          "index": 5969
+          "index": 6123
         },
         "end": {
-          "line": 206,
+          "line": 210,
           "column": 72,
-          "index": 6025
+          "index": 6179
         }
       },
       "project": "",
@@ -1693,14 +1606,14 @@
       "filename": "src/features/map-view/lens-panel.tsx",
       "loc": {
         "start": {
-          "line": 207,
+          "line": 211,
           "column": 21,
-          "index": 6048
+          "index": 6202
         },
         "end": {
-          "line": 207,
+          "line": 211,
           "column": 94,
-          "index": 6121
+          "index": 6275
         }
       },
       "project": "",
@@ -1722,14 +1635,14 @@
       "filename": "src/features/map-view/lens-panel.tsx",
       "loc": {
         "start": {
-          "line": 243,
+          "line": 247,
           "column": 16,
-          "index": 7753
+          "index": 7907
         },
         "end": {
-          "line": 243,
+          "line": 247,
           "column": 81,
-          "index": 7818
+          "index": 7972
         }
       },
       "project": "",
@@ -1751,14 +1664,14 @@
       "filename": "src/features/map-view/lens-panel.tsx",
       "loc": {
         "start": {
-          "line": 248,
+          "line": 252,
           "column": 14,
-          "index": 8007
+          "index": 8161
         },
         "end": {
-          "line": 248,
+          "line": 252,
           "column": 100,
-          "index": 8093
+          "index": 8247
         }
       },
       "project": "",
@@ -1780,14 +1693,14 @@
       "filename": "src/features/map-view/lens-panel.tsx",
       "loc": {
         "start": {
-          "line": 254,
+          "line": 258,
           "column": 24,
-          "index": 8243
+          "index": 8397
         },
         "end": {
-          "line": 254,
+          "line": 258,
           "column": 98,
-          "index": 8317
+          "index": 8471
         }
       },
       "project": "",
@@ -1809,14 +1722,14 @@
       "filename": "src/features/map-view/lens-panel.tsx",
       "loc": {
         "start": {
-          "line": 272,
+          "line": 276,
           "column": 24,
-          "index": 8924
+          "index": 9078
         },
         "end": {
-          "line": 275,
+          "line": 279,
           "column": 17,
-          "index": 9060
+          "index": 9214
         }
       },
       "project": "",
@@ -1838,14 +1751,14 @@
       "filename": "src/features/map-view/lens-panel.tsx",
       "loc": {
         "start": {
-          "line": 289,
+          "line": 293,
           "column": 16,
-          "index": 9592
+          "index": 9746
         },
         "end": {
-          "line": 289,
+          "line": 293,
           "column": 96,
-          "index": 9672
+          "index": 9826
         }
       },
       "project": "",
@@ -1867,14 +1780,14 @@
       "filename": "src/features/map-view/lens-panel.tsx",
       "loc": {
         "start": {
-          "line": 293,
+          "line": 297,
           "column": 18,
-          "index": 9857
+          "index": 10011
         },
         "end": {
-          "line": 295,
+          "line": 299,
           "column": 24,
-          "index": 10028
+          "index": 10182
         }
       },
       "project": "",
@@ -1896,14 +1809,14 @@
       "filename": "src/features/map-view/lens-panel.tsx",
       "loc": {
         "start": {
-          "line": 306,
+          "line": 314,
           "column": 16,
-          "index": 10451
+          "index": 10709
         },
         "end": {
-          "line": 306,
+          "line": 314,
           "column": 96,
-          "index": 10531
+          "index": 10789
         }
       },
       "project": "",
@@ -1925,14 +1838,14 @@
       "filename": "src/features/map-view/lens-panel.tsx",
       "loc": {
         "start": {
-          "line": 309,
+          "line": 317,
           "column": 16,
-          "index": 10663
+          "index": 10921
         },
         "end": {
-          "line": 311,
+          "line": 319,
           "column": 22,
-          "index": 10810
+          "index": 11068
         }
       },
       "project": "",
@@ -4274,14 +4187,14 @@
       "filename": "src/features/home-view/home-footer.tsx",
       "loc": {
         "start": {
-          "line": 22,
+          "line": 23,
           "column": 17,
-          "index": 1118
+          "index": 1186
         },
         "end": {
-          "line": 25,
+          "line": 26,
           "column": 13,
-          "index": 1333
+          "index": 1401
         }
       },
       "project": "",
@@ -4303,14 +4216,14 @@
       "filename": "src/features/home-view/home-footer.tsx",
       "loc": {
         "start": {
-          "line": 37,
+          "line": 38,
           "column": 14,
-          "index": 1925
+          "index": 1993
         },
         "end": {
-          "line": 39,
+          "line": 40,
           "column": 20,
-          "index": 2066
+          "index": 2134
         }
       },
       "project": "",
@@ -4332,14 +4245,14 @@
       "filename": "src/features/home-view/home-footer.tsx",
       "loc": {
         "start": {
-          "line": 42,
+          "line": 43,
           "column": 14,
-          "index": 2155
+          "index": 2223
         },
         "end": {
-          "line": 44,
+          "line": 45,
           "column": 20,
-          "index": 2295
+          "index": 2363
         }
       },
       "project": "",
@@ -4361,14 +4274,14 @@
       "filename": "src/features/home-view/home-footer.tsx",
       "loc": {
         "start": {
-          "line": 49,
+          "line": 50,
           "column": 21,
-          "index": 2466
+          "index": 2534
         },
         "end": {
-          "line": 49,
+          "line": 50,
           "column": 90,
-          "index": 2535
+          "index": 2603
         }
       },
       "project": "",
@@ -4390,14 +4303,14 @@
       "filename": "src/features/home-view/home-footer.tsx",
       "loc": {
         "start": {
-          "line": 59,
+          "line": 60,
           "column": 33,
-          "index": 2894
+          "index": 2962
         },
         "end": {
-          "line": 59,
+          "line": 60,
           "column": 89,
-          "index": 2950
+          "index": 3018
         }
       },
       "project": "",
@@ -4419,14 +4332,14 @@
       "filename": "src/features/home-view/home-footer.tsx",
       "loc": {
         "start": {
-          "line": 61,
+          "line": 62,
           "column": 16,
-          "index": 3018
+          "index": 3086
         },
         "end": {
-          "line": 61,
+          "line": 62,
           "column": 76,
-          "index": 3078
+          "index": 3146
         }
       },
       "project": "",
@@ -4448,14 +4361,14 @@
       "filename": "src/features/home-view/home-footer.tsx",
       "loc": {
         "start": {
-          "line": 64,
+          "line": 65,
           "column": 16,
-          "index": 3184
+          "index": 3252
         },
         "end": {
-          "line": 64,
+          "line": 65,
           "column": 85,
-          "index": 3253
+          "index": 3321
         }
       },
       "project": "",
@@ -4477,14 +4390,14 @@
       "filename": "src/features/home-view/home-footer.tsx",
       "loc": {
         "start": {
-          "line": 67,
+          "line": 68,
           "column": 33,
-          "index": 3343
+          "index": 3411
         },
         "end": {
-          "line": 67,
+          "line": 68,
           "column": 88,
-          "index": 3398
+          "index": 3466
         }
       },
       "project": "",
@@ -4498,6 +4411,35 @@
     },
     {
       "hashToLeaf": {
+        "iaa6V/ojqmFczLi117QIQQ==": {
+          "desc": "Footer link to the image credits",
+          "text": "Crédits images"
+        }
+      },
+      "filename": "src/features/home-view/home-footer.tsx",
+      "loc": {
+        "start": {
+          "line": 74,
+          "column": 16,
+          "index": 3775
+        },
+        "end": {
+          "line": 74,
+          "column": 81,
+          "index": 3840
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Footer link to the image credits",
+          "text": "Crédits images"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
         "WQzPBwLLdUIsIfWg0Yz48g==": {
           "desc": "Credit of the generated image in the home page footer",
           "text": "Image générée avec Gemini"
@@ -4506,14 +4448,14 @@
       "filename": "src/features/home-view/home-footer.tsx",
       "loc": {
         "start": {
-          "line": 73,
+          "line": 77,
           "column": 16,
-          "index": 3738
+          "index": 3968
         },
         "end": {
-          "line": 75,
+          "line": 79,
           "column": 22,
-          "index": 3871
+          "index": 4101
         }
       },
       "project": "",
@@ -4535,14 +4477,14 @@
       "filename": "src/features/home-view/home-footer.tsx",
       "loc": {
         "start": {
-          "line": 83,
+          "line": 87,
           "column": 10,
-          "index": 4098
+          "index": 4328
         },
         "end": {
-          "line": 86,
+          "line": 90,
           "column": 16,
-          "index": 4352
+          "index": 4582
         }
       },
       "project": "",
@@ -4556,30 +4498,30 @@
     },
     {
       "hashToLeaf": {
-        "eHry5RTiaER8lPKNEnjfxg==": {
-          "desc": "Placeholder for the garden image credits, to be completed",
-          "text": "Carreaux et motifs : [sources et droits à compléter]"
+        "dw9Pt8qOajNFEXqd53pBfQ==": {
+          "desc": "Image credits in the home page footer",
+          "text": "Photos : Unsplash · Image de pied de page : générée avec Gemini."
         }
       },
       "filename": "src/features/home-view/home-footer.tsx",
       "loc": {
         "start": {
-          "line": 89,
+          "line": 93,
           "column": 10,
-          "index": 4410
+          "index": 4640
         },
         "end": {
-          "line": 91,
+          "line": 95,
           "column": 16,
-          "index": 4562
+          "index": 4784
         }
       },
       "project": "",
       "jsfbt": {
         "m": [],
         "t": {
-          "desc": "Placeholder for the garden image credits, to be completed",
-          "text": "Carreaux et motifs : [sources et droits à compléter]"
+          "desc": "Image credits in the home page footer",
+          "text": "Photos : Unsplash · Image de pied de page : générée avec Gemini."
         }
       }
     },
@@ -6942,14 +6884,14 @@
       "filename": "src/features/criteria/criteria-chips.tsx",
       "loc": {
         "start": {
-          "line": 24,
+          "line": 20,
           "column": 19,
-          "index": 714
+          "index": 610
         },
         "end": {
-          "line": 27,
+          "line": 23,
           "column": 7,
-          "index": 820
+          "index": 716
         }
       },
       "project": "",
@@ -6958,122 +6900,6 @@
         "t": {
           "desc": "Label of the button removing a search criterion chip",
           "text": "Retirer ce critère"
-        }
-      }
-    },
-    {
-      "hashToLeaf": {
-        "f3Shm3jobSPjE8Y38RF9iQ==": {
-          "desc": "Sample search criterion chip: quietness",
-          "text": "Calme"
-        }
-      },
-      "filename": "src/features/criteria/sample-metrics.ts",
-      "loc": {
-        "start": {
-          "line": 11,
-          "column": 17,
-          "index": 232
-        },
-        "end": {
-          "line": 11,
-          "column": 72,
-          "index": 287
-        }
-      },
-      "project": "",
-      "jsfbt": {
-        "m": [],
-        "t": {
-          "desc": "Sample search criterion chip: quietness",
-          "text": "Calme"
-        }
-      }
-    },
-    {
-      "hashToLeaf": {
-        "kCPlq36Zm85nwi/tBe4f/g==": {
-          "desc": "Sample search criterion chip: cafés",
-          "text": "Cafés"
-        }
-      },
-      "filename": "src/features/criteria/sample-metrics.ts",
-      "loc": {
-        "start": {
-          "line": 15,
-          "column": 17,
-          "index": 333
-        },
-        "end": {
-          "line": 15,
-          "column": 68,
-          "index": 384
-        }
-      },
-      "project": "",
-      "jsfbt": {
-        "m": [],
-        "t": {
-          "desc": "Sample search criterion chip: cafés",
-          "text": "Cafés"
-        }
-      }
-    },
-    {
-      "hashToLeaf": {
-        "yqZZXGSWo3OP45Qoo4NeCw==": {
-          "desc": "Sample search criterion chip: nearby metro",
-          "text": "Métro proche"
-        }
-      },
-      "filename": "src/features/criteria/sample-metrics.ts",
-      "loc": {
-        "start": {
-          "line": 19,
-          "column": 17,
-          "index": 430
-        },
-        "end": {
-          "line": 19,
-          "column": 82,
-          "index": 495
-        }
-      },
-      "project": "",
-      "jsfbt": {
-        "m": [],
-        "t": {
-          "desc": "Sample search criterion chip: nearby metro",
-          "text": "Métro proche"
-        }
-      }
-    },
-    {
-      "hashToLeaf": {
-        "Ka8a3UOxq799OnICAK3fsg==": {
-          "desc": "Sample search criterion chip: sale price per square metre",
-          "text": "Prix de vente au m²"
-        }
-      },
-      "filename": "src/features/criteria/sample-metrics.ts",
-      "loc": {
-        "start": {
-          "line": 24,
-          "column": 6,
-          "index": 562
-        },
-        "end": {
-          "line": 24,
-          "column": 93,
-          "index": 649
-        }
-      },
-      "project": "",
-      "jsfbt": {
-        "m": [],
-        "t": {
-          "desc": "Sample search criterion chip: sale price per square metre",
-          "text": "Prix de vente au m²"
         }
       }
     },

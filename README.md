@@ -26,6 +26,7 @@ This README is self-contained. Read section 2 to install the dependencies, secti
 ├── scripts/           database target selection, Compose helpers
 ├── docker-compose.yml db + api services, plus the ETL profile
 ├── .env.example       safe, committed configuration template
+├── CREDITS.md         image credits (Unsplash, generated illustration)
 ├── mise.toml          pinned tool versions and task shortcuts
 └── AGENTS.md          project rules and documentation index
 ```
@@ -110,7 +111,7 @@ docker compose up -d db
 
 ```bash
 # Linux / macOS
-export DATABASE_CONNECTION_STRING='Host=localhost;Port=5432;Database=explorer;Username=explorer;Password='
+export DATABASE_CONNECTION_STRING='Host=localhost;Port=5432;Database=explorer;Username=explorer;Password=explorer'
 export FRONTEND_BASE_URL=http://localhost:5173
 export EMAIL_OUTBOX_PATH=../data/outbox
 cd backend
@@ -120,7 +121,7 @@ dotnet run --project src/Api/Api.csproj
 
 ```powershell
 # Windows PowerShell
-$env:DATABASE_CONNECTION_STRING = 'Host=localhost;Port=5432;Database=explorer;Username=explorer;Password='
+$env:DATABASE_CONNECTION_STRING = 'Host=localhost;Port=5432;Database=explorer;Username=explorer;Password=explorer'
 $env:FRONTEND_BASE_URL = 'http://localhost:5173'
 $env:EMAIL_OUTBOX_PATH = '../data/outbox'
 cd backend
@@ -348,6 +349,9 @@ Common problems:
 - The OpenAPI contract in `backend/openapi/openapi.v1.json` is the source of truth; `frontend/src/generated/api.d.ts` is generated from it with `vp exec openapi-typescript ../backend/openapi/openapi.v1.json -o src/generated/api.d.ts`.
 - Frontend tests render components in SSR and validate API responses at the boundary with zod. Backend tests use a real PostgreSQL/PostGIS database and real Identity; deterministic fakes replace only external services (email, AI, isochrones).
 - Map data and basemap: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) (ODbL), OpenFreeMap and OpenMapTiles (attribution shown in the map control). WorldPop 2025 is CC BY 4.0. Full source list, licences and methodology are in `data/sources/*.yaml` and `dependencies.md`.
+- Home page photos and generated illustrations: see [`CREDITS.md`](CREDITS.md).
+
+Before a staging or public deployment, serve the static frontend build and the API over HTTPS behind one reverse proxy, set `FRONTEND_BASE_URL` and `CORS_ALLOWED_ORIGIN` to the public HTTPS origin, a real `ADMIN_EMAILS`, and `DATA_VERSION`, and configure `FORWARDED_HEADERS_KNOWN_PROXIES` with the proxy address so `X-Forwarded-For` and `X-Forwarded-Proto` are trusted and `Secure` cookies work over HTTPS (by default only loopback proxies are trusted). Two known limits remain: confirmation emails are still written to `data/outbox/` instead of being sent, and the project targets .NET 9, which is out of support (a .NET 10 LTS upgrade is recommended).
 
 This project is a non-commercial student project with no monetisation, no SLA and no production maintenance commitment.
 

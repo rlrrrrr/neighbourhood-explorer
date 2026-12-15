@@ -22,6 +22,19 @@ public class HealthEndpointTests
         Assert.Equal("unavailable", health.Database);
         Assert.Equal("disabled", health.Ai);
         Assert.Null(health.DataVersion);
+        Assert.Equal("nosniff", response.Headers.GetValues("X-Content-Type-Options").Single());
+        Assert.Equal("DENY", response.Headers.GetValues("X-Frame-Options").Single());
+    }
+
+    [Fact]
+    public void Rejects_an_invalid_forwarded_proxy_address()
+    {
+        using var factory = new WebApplicationFactory<Program>().WithWebHostBuilder(builder => builder
+            .UseSetting("AI_ENABLED", "false")
+            .UseSetting("DATABASE_CONNECTION_STRING", "")
+            .UseSetting("FORWARDED_HEADERS_KNOWN_PROXIES", "not-an-ip"));
+
+        Assert.Throws<InvalidOperationException>(() => factory.CreateClient());
     }
 
     [Fact]

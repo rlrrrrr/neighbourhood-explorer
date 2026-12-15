@@ -191,6 +191,11 @@ export function LensPanel({
   const { locale } = useLocaleContext();
   const categories = useMemo(() => listMetricCategories(metrics), [metrics]);
 
+  const metricNames = useMemo(
+    () => new Map(metrics.map((metric) => [metric.key, localizedMetricName(metric, locale)])),
+    [metrics, locale],
+  );
+
   const visibleMetrics = useMemo(
     () =>
       filterMetricsByCategory({
@@ -296,7 +301,11 @@ export function LensPanel({
                 </p>
               ) : (
                 <div className="mt-2">
-                  <CriteriaChips criteria={criteria} onRemove={onRemoveCriterion} />
+                  <CriteriaChips
+                    criteria={criteria}
+                    onRemove={onRemoveCriterion}
+                    metricNames={metricNames}
+                  />
                 </div>
               )}
             </section>

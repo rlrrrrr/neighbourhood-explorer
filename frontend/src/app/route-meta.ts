@@ -41,17 +41,21 @@ const PAGE_DESCRIPTIONS: Readonly<Record<ViewName, () => TranslatedString>> = {
 
 export function useDocumentMeta(view: ViewName): void {
   useEffect(() => {
-    document.title = `${PAGE_TITLES[view]()} — Neighbourhood Explorer`;
+    const title = `${PAGE_TITLES[view]()} — Neighbourhood Explorer`;
+    const description = PAGE_DESCRIPTIONS[view]();
+    document.title = title;
 
-    let description = document.querySelector<HTMLMetaElement>('meta[name="description"]');
+    let descriptionMeta = document.querySelector<HTMLMetaElement>('meta[name="description"]');
 
-    if (!description) {
-      description = document.createElement("meta");
-      description.name = "description";
-      document.head.append(description);
+    if (!descriptionMeta) {
+      descriptionMeta = document.createElement("meta");
+      descriptionMeta.name = "description";
+      document.head.append(descriptionMeta);
     }
 
-    description.content = PAGE_DESCRIPTIONS[view]();
+    descriptionMeta.content = description;
+    setMetaProperty("og:title", title);
+    setMetaProperty("og:description", description);
 
     let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
 
@@ -63,4 +67,16 @@ export function useDocumentMeta(view: ViewName): void {
 
     canonical.href = `${window.location.origin}${window.location.pathname}`;
   }, [view]);
+}
+
+function setMetaProperty(property: string, content: string) {
+  let meta = document.querySelector<HTMLMetaElement>(`meta[property="${property}"]`);
+
+  if (!meta) {
+    meta = document.createElement("meta");
+    meta.setAttribute("property", property);
+    document.head.append(meta);
+  }
+
+  meta.content = content;
 }

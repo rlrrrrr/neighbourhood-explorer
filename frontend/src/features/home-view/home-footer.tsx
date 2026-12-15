@@ -6,6 +6,7 @@ import { entryTitle } from "./entry-copy";
 const FOOTER_VIEWS = ["chat", "map", "data"] as const satisfies readonly EntryView[];
 
 const REPOSITORY_URL = "https://github.com/rlrrrrr/neighbourhood-explorer";
+const IMAGE_CREDITS_URL = `${REPOSITORY_URL}/blob/main/CREDITS.md`;
 
 const LINK_CLASSES =
   "inline-flex min-h-9 cursor-pointer items-center text-sm underline-offset-4 opacity-85 hover:underline hover:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current";
@@ -69,6 +70,9 @@ export function HomeFooter({ onNavigate }: { onNavigate: (view: EntryView) => vo
                 <bdi dir="ltr">© OpenStreetMap</bdi>
               </FooterLink>
               <FooterLink href="https://openfreemap.org/">OpenFreeMap</FooterLink>
+              <FooterLink href={IMAGE_CREDITS_URL}>
+                <fbt desc="Footer link to the image credits">Crédits images</fbt>
+              </FooterLink>
               <li className="inline-flex min-h-9 items-center text-sm opacity-85">
                 <fbt desc="Credit of the generated image in the home page footer">
                   Image générée avec Gemini
@@ -86,8 +90,8 @@ export function HomeFooter({ onNavigate }: { onNavigate: (view: EntryView) => vo
           </fbt>
         </p>
         <p className="mt-2 mb-0">
-          <fbt desc="Placeholder for the garden image credits, to be completed">
-            Carreaux et motifs : [sources et droits à compléter]
+          <fbt desc="Image credits in the home page footer">
+            Photos : Unsplash · Image de pied de page : générée avec Gemini.
           </fbt>
         </p>
       </div>
