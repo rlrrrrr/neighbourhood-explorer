@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 
 const ARCH_IMAGE = "/assets/istanbul-arch.webp";
+const ARCH_DEPTH_IMAGE = "/assets/istanbul-arch.depth.webp";
 
 const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 
@@ -25,37 +26,87 @@ function usePrefersReducedMotion() {
   return reduced;
 }
 
+async function hasWebGpuAdapter(): Promise<boolean> {
+  if (typeof navigator === "undefined" || !("gpu" in navigator)) {
+    return false;
+  }
+
+  try {
+    return (await navigator.gpu.requestAdapter()) !== null;
+  } catch {
+    return false;
+  }
+}
+
+const ARCH_IMAGE_CLASSES = "absolute inset-0 block size-full object-cover object-[50%_62%]";
+
 /**
- * Fond du hero : la photo avec une profondeur estimée sur l'appareil, qui suit le pointeur
- * (ou l'inclinaison du téléphone) et se balance doucement au repos. Un seul calque : l'image se
- * déforme sans jamais se dédoubler. Sans WebGPU, ou si le modèle ne se charge pas, la photo
- * reste fixe. L'image est décorative et identique en clair et en sombre.
+ * Fond du hero : la photo avec une profondeur précompilée, qui suit le pointeur (ou l'inclinaison
+ * du téléphone) et se balance doucement au repos. Le module de parallaxe n'est chargé que si
+ * WebGPU est disponible et que la réduction de mouvement n'est pas demandée ; sinon la photo
+ * reste une image fixe.
  */
 export function HeroParallax() {
   const reducedMotion = usePrefersReducedMotion();
+  const [parallaxReady, setParallaxReady] = useState(false);
 
   useEffect(() => {
-    void import("img-auto-parallax/define");
-  }, []);
+    if (reducedMotion) {
+      setParallaxReady(false);
+
+      return;
+    }
+
+    let cancelled = false;
+
+    async function enableParallax() {
+      if (!(await hasWebGpuAdapter())) {
+        return;
+      }
+
+      await import("img-auto-parallax/define");
+
+      if (!cancelled) {
+        setParallaxReady(true);
+      }
+    }
+
+    void enableParallax();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [reducedMotion]);
 
   return (
     <>
       <div aria-hidden="true" className="absolute inset-0 z-0">
-        <img-auto-parallax
-          src={ARCH_IMAGE}
-          alt=""
-          width="1376"
-          height="768"
-          focus-blur="0.4"
-          focus-blur-on="hover"
-          smoothing="300"
-          idle="sway"
-          // Le texte recouvre le centre de la photo : le pointeur est suivi sur toute la page.
-          trigger-target="document"
-          cache-depth-map="indexeddb"
-          disabled={reducedMotion}
-          className="absolute inset-0 block size-full object-cover object-[50%_62%]"
-        />
+        {parallaxReady ? (
+          <img-auto-parallax
+            src={ARCH_IMAGE}
+            src-depth={ARCH_DEPTH_IMAGE}
+            alt=""
+            width="1376"
+            height="768"
+            fetchpriority="high"
+            focus-blur="0.4"
+            focus-blur-on="hover"
+            smoothing="300"
+            idle="sway"
+            // Le texte recouvre le centre de la photo : le pointeur est suivi sur toute la page.
+            trigger-target="document"
+            className={ARCH_IMAGE_CLASSES}
+          />
+        ) : (
+          <img
+            src={ARCH_IMAGE}
+            alt=""
+            width="1376"
+            height="768"
+            fetchPriority="high"
+            className={ARCH_IMAGE_CLASSES}
+          />
+        )}
       </div>
       <div
         aria-hidden="true"

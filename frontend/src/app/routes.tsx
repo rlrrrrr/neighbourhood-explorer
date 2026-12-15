@@ -93,7 +93,7 @@ export function AppLayout() {
   const { hasUnseenResult } = useChatTurn();
   const sessionQuery = useSession();
   useLocalFavoritesSync(sessionQuery.data);
-  useDocumentMeta(view);
+  useDocumentMeta(location.pathname);
 
   return (
     <AppShell

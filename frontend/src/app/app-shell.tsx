@@ -1,6 +1,12 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { fbs, fbt, type TranslatedString } from "fbtee";
-import { applyTheme, readCurrentTheme, type ThemeName } from "./theme";
+import {
+  applyTheme,
+  onSystemThemeChange,
+  readCurrentTheme,
+  readStoredTheme,
+  type ThemeName,
+} from "./theme";
 import { AppearanceToggle } from "./appearance-toggle";
 import { LanguageSwitcher } from "./language-switcher";
 import { cn } from "../components/ui/cn";
@@ -67,6 +73,19 @@ export function AppShell({
   children,
 }: AppShellProps) {
   const [theme, setTheme] = useState<ThemeName>(readCurrentTheme);
+
+  useEffect(
+    () =>
+      onSystemThemeChange((systemTheme) => {
+        if (readStoredTheme() !== null) {
+          return;
+        }
+
+        applyTheme(systemTheme, { persist: false });
+        setTheme(systemTheme);
+      }),
+    [],
+  );
 
   const changeTheme = (nextTheme: ThemeName) => {
     applyTheme(nextTheme);

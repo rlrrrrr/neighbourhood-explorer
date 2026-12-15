@@ -3960,17 +3960,6 @@
         }
       ],
       "types": []
-    },
-    "dw9Pt8qOajNFEXqd53pBfQ==": {
-      "description": "Image credits in the home page footer",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "Fotoğraflar: Unsplash · Alt bilgi görseli: Gemini ile oluşturuldu.",
-          "variations": {}
-        }
-      ],
-      "types": []
     }
   }
 }

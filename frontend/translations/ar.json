@@ -3960,17 +3960,6 @@
         }
       ],
       "types": []
-    },
-    "dw9Pt8qOajNFEXqd53pBfQ==": {
-      "description": "Image credits in the home page footer",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "الصور: Unsplash · صورة التذييل: مولّدة بواسطة Gemini.",
-          "variations": {}
-        }
-      ],
-      "types": []
     }
   }
 }

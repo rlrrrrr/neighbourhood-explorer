@@ -1577,14 +1577,14 @@
       "filename": "src/features/map-view/lens-panel.tsx",
       "loc": {
         "start": {
-          "line": 210,
+          "line": 211,
           "column": 16,
-          "index": 6123
+          "index": 6124
         },
         "end": {
-          "line": 210,
+          "line": 211,
           "column": 72,
-          "index": 6179
+          "index": 6180
         }
       },
       "project": "",
@@ -1606,14 +1606,14 @@
       "filename": "src/features/map-view/lens-panel.tsx",
       "loc": {
         "start": {
-          "line": 211,
+          "line": 212,
           "column": 21,
-          "index": 6202
+          "index": 6203
         },
         "end": {
-          "line": 211,
+          "line": 212,
           "column": 94,
-          "index": 6275
+          "index": 6276
         }
       },
       "project": "",
@@ -1635,14 +1635,14 @@
       "filename": "src/features/map-view/lens-panel.tsx",
       "loc": {
         "start": {
-          "line": 247,
+          "line": 248,
           "column": 16,
-          "index": 7907
+          "index": 7908
         },
         "end": {
-          "line": 247,
+          "line": 248,
           "column": 81,
-          "index": 7972
+          "index": 7973
         }
       },
       "project": "",
@@ -1664,14 +1664,14 @@
       "filename": "src/features/map-view/lens-panel.tsx",
       "loc": {
         "start": {
-          "line": 252,
+          "line": 253,
           "column": 14,
-          "index": 8161
+          "index": 8162
         },
         "end": {
-          "line": 252,
+          "line": 253,
           "column": 100,
-          "index": 8247
+          "index": 8248
         }
       },
       "project": "",
@@ -1693,14 +1693,14 @@
       "filename": "src/features/map-view/lens-panel.tsx",
       "loc": {
         "start": {
-          "line": 258,
+          "line": 259,
           "column": 24,
-          "index": 8397
+          "index": 8398
         },
         "end": {
-          "line": 258,
+          "line": 259,
           "column": 98,
-          "index": 8471
+          "index": 8472
         }
       },
       "project": "",
@@ -1722,14 +1722,14 @@
       "filename": "src/features/map-view/lens-panel.tsx",
       "loc": {
         "start": {
-          "line": 276,
+          "line": 277,
           "column": 24,
-          "index": 9078
+          "index": 9079
         },
         "end": {
-          "line": 279,
+          "line": 280,
           "column": 17,
-          "index": 9214
+          "index": 9215
         }
       },
       "project": "",
@@ -1751,14 +1751,14 @@
       "filename": "src/features/map-view/lens-panel.tsx",
       "loc": {
         "start": {
-          "line": 293,
+          "line": 294,
           "column": 16,
-          "index": 9746
+          "index": 9747
         },
         "end": {
-          "line": 293,
+          "line": 294,
           "column": 96,
-          "index": 9826
+          "index": 9827
         }
       },
       "project": "",
@@ -1780,14 +1780,14 @@
       "filename": "src/features/map-view/lens-panel.tsx",
       "loc": {
         "start": {
-          "line": 297,
+          "line": 298,
           "column": 18,
-          "index": 10011
+          "index": 10012
         },
         "end": {
-          "line": 299,
+          "line": 300,
           "column": 24,
-          "index": 10182
+          "index": 10183
         }
       },
       "project": "",
@@ -1809,14 +1809,14 @@
       "filename": "src/features/map-view/lens-panel.tsx",
       "loc": {
         "start": {
-          "line": 314,
+          "line": 315,
           "column": 16,
-          "index": 10709
+          "index": 10710
         },
         "end": {
-          "line": 314,
+          "line": 315,
           "column": 96,
-          "index": 10789
+          "index": 10790
         }
       },
       "project": "",
@@ -1838,14 +1838,14 @@
       "filename": "src/features/map-view/lens-panel.tsx",
       "loc": {
         "start": {
-          "line": 317,
+          "line": 318,
           "column": 16,
-          "index": 10921
+          "index": 10922
         },
         "end": {
-          "line": 319,
+          "line": 320,
           "column": 22,
-          "index": 11068
+          "index": 11069
         }
       },
       "project": "",
@@ -3462,14 +3462,14 @@
       "filename": "src/features/home-view/concept-map-camera.tsx",
       "loc": {
         "start": {
-          "line": 96,
+          "line": 97,
           "column": 22,
-          "index": 3006
+          "index": 3007
         },
         "end": {
-          "line": 96,
+          "line": 97,
           "column": 74,
-          "index": 3058
+          "index": 3059
         }
       },
       "project": "",
@@ -3491,14 +3491,14 @@
       "filename": "src/features/home-view/concept-map-camera.tsx",
       "loc": {
         "start": {
-          "line": 102,
+          "line": 103,
           "column": 22,
-          "index": 3262
+          "index": 3263
         },
         "end": {
-          "line": 102,
+          "line": 103,
           "column": 77,
-          "index": 3317
+          "index": 3318
         }
       },
       "project": "",
@@ -3520,14 +3520,14 @@
       "filename": "src/features/home-view/concept-map-camera.tsx",
       "loc": {
         "start": {
-          "line": 108,
+          "line": 109,
           "column": 22,
-          "index": 3523
+          "index": 3524
         },
         "end": {
-          "line": 108,
+          "line": 109,
           "column": 98,
-          "index": 3599
+          "index": 3600
         }
       },
       "project": "",
@@ -4440,35 +4440,6 @@
     },
     {
       "hashToLeaf": {
-        "WQzPBwLLdUIsIfWg0Yz48g==": {
-          "desc": "Credit of the generated image in the home page footer",
-          "text": "Image générée avec Gemini"
-        }
-      },
-      "filename": "src/features/home-view/home-footer.tsx",
-      "loc": {
-        "start": {
-          "line": 77,
-          "column": 16,
-          "index": 3968
-        },
-        "end": {
-          "line": 79,
-          "column": 22,
-          "index": 4101
-        }
-      },
-      "project": "",
-      "jsfbt": {
-        "m": [],
-        "t": {
-          "desc": "Credit of the generated image in the home page footer",
-          "text": "Image générée avec Gemini"
-        }
-      }
-    },
-    {
-      "hashToLeaf": {
         "asSgaND1ZjZpLhAS8f9PPg==": {
           "desc": "Data attributions in the home page footer",
           "text": "Données : © les contributeurs d'OpenStreetMap (ODbL), WorldPop (CC BY 4.0), ESA WorldCover 2021 (CC BY 4.0), TÜİK, İBB Open Data. Fond de carte : OpenFreeMap."
@@ -4477,14 +4448,14 @@
       "filename": "src/features/home-view/home-footer.tsx",
       "loc": {
         "start": {
-          "line": 87,
+          "line": 82,
           "column": 10,
-          "index": 4328
+          "index": 4075
         },
         "end": {
-          "line": 90,
+          "line": 85,
           "column": 16,
-          "index": 4582
+          "index": 4329
         }
       },
       "project": "",
@@ -4493,35 +4464,6 @@
         "t": {
           "desc": "Data attributions in the home page footer",
           "text": "Données : © les contributeurs d'OpenStreetMap (ODbL), WorldPop (CC BY 4.0), ESA WorldCover 2021 (CC BY 4.0), TÜİK, İBB Open Data. Fond de carte : OpenFreeMap."
-        }
-      }
-    },
-    {
-      "hashToLeaf": {
-        "dw9Pt8qOajNFEXqd53pBfQ==": {
-          "desc": "Image credits in the home page footer",
-          "text": "Photos : Unsplash · Image de pied de page : générée avec Gemini."
-        }
-      },
-      "filename": "src/features/home-view/home-footer.tsx",
-      "loc": {
-        "start": {
-          "line": 93,
-          "column": 10,
-          "index": 4640
-        },
-        "end": {
-          "line": 95,
-          "column": 16,
-          "index": 4784
-        }
-      },
-      "project": "",
-      "jsfbt": {
-        "m": [],
-        "t": {
-          "desc": "Image credits in the home page footer",
-          "text": "Photos : Unsplash · Image de pied de page : générée avec Gemini."
         }
       }
     },
@@ -10567,14 +10509,14 @@
       "filename": "src/app/app-shell.tsx",
       "loc": {
         "start": {
-          "line": 25,
+          "line": 31,
           "column": 13,
-          "index": 816
+          "index": 876
         },
         "end": {
-          "line": 25,
+          "line": 31,
           "column": 62,
-          "index": 865
+          "index": 925
         }
       },
       "project": "",
@@ -10596,14 +10538,14 @@
       "filename": "src/app/app-shell.tsx",
       "loc": {
         "start": {
-          "line": 27,
+          "line": 33,
           "column": 13,
-          "index": 896
+          "index": 956
         },
         "end": {
-          "line": 27,
+          "line": 33,
           "column": 62,
-          "index": 945
+          "index": 1005
         }
       },
       "project": "",
@@ -10625,14 +10567,14 @@
       "filename": "src/app/app-shell.tsx",
       "loc": {
         "start": {
-          "line": 29,
+          "line": 35,
           "column": 13,
-          "index": 977
+          "index": 1037
         },
         "end": {
-          "line": 29,
+          "line": 35,
           "column": 65,
-          "index": 1029
+          "index": 1089
         }
       },
       "project": "",
@@ -10654,14 +10596,14 @@
       "filename": "src/app/app-shell.tsx",
       "loc": {
         "start": {
-          "line": 31,
+          "line": 37,
           "column": 13,
-          "index": 1065
+          "index": 1125
         },
         "end": {
-          "line": 31,
+          "line": 37,
           "column": 71,
-          "index": 1123
+          "index": 1183
         }
       },
       "project": "",
@@ -10683,14 +10625,14 @@
       "filename": "src/app/app-shell.tsx",
       "loc": {
         "start": {
-          "line": 82,
+          "line": 101,
           "column": 8,
-          "index": 2466
+          "index": 2773
         },
         "end": {
-          "line": 82,
+          "line": 101,
           "column": 72,
-          "index": 2530
+          "index": 2837
         }
       },
       "project": "",
@@ -10712,14 +10654,14 @@
       "filename": "src/app/app-shell.tsx",
       "loc": {
         "start": {
-          "line": 92,
+          "line": 111,
           "column": 12,
-          "index": 3281
+          "index": 3588
         },
         "end": {
-          "line": 92,
+          "line": 111,
           "column": 85,
-          "index": 3354
+          "index": 3661
         }
       },
       "project": "",
@@ -10741,14 +10683,14 @@
       "filename": "src/app/app-shell.tsx",
       "loc": {
         "start": {
-          "line": 95,
+          "line": 114,
           "column": 24,
-          "index": 3414
+          "index": 3721
         },
         "end": {
-          "line": 95,
+          "line": 114,
           "column": 99,
-          "index": 3489
+          "index": 3796
         }
       },
       "project": "",
@@ -10770,14 +10712,14 @@
       "filename": "src/app/app-shell.tsx",
       "loc": {
         "start": {
-          "line": 112,
+          "line": 131,
           "column": 22,
-          "index": 4299
+          "index": 4606
         },
         "end": {
-          "line": 114,
+          "line": 133,
           "column": 28,
-          "index": 4441
+          "index": 4748
         }
       },
       "project": "",
@@ -10886,14 +10828,14 @@
       "filename": "src/app/route-meta.ts",
       "loc": {
         "start": {
-          "line": 7,
-          "column": 14,
-          "index": 284
+          "line": 26,
+          "column": 17,
+          "index": 740
         },
         "end": {
-          "line": 7,
-          "column": 66,
-          "index": 336
+          "line": 26,
+          "column": 69,
+          "index": 792
         }
       },
       "project": "",
@@ -10907,35 +10849,6 @@
     },
     {
       "hashToLeaf": {
-        "Fg5HI5A+K2H0N8jZzMqWrA==": {
-          "desc": "Browser tab title of the trending page",
-          "text": "Tendances"
-        }
-      },
-      "filename": "src/app/route-meta.ts",
-      "loc": {
-        "start": {
-          "line": 11,
-          "column": 18,
-          "index": 456
-        },
-        "end": {
-          "line": 11,
-          "column": 76,
-          "index": 514
-        }
-      },
-      "project": "",
-      "jsfbt": {
-        "m": [],
-        "t": {
-          "desc": "Browser tab title of the trending page",
-          "text": "Tendances"
-        }
-      }
-    },
-    {
-      "hashToLeaf": {
         "VG9SH88q30TV5QUwTvAygA==": {
           "desc": "Meta description of the home page",
           "text": "Explore les quartiers avec une carte, des critères et des données ouvertes."
@@ -10944,14 +10857,14 @@
       "filename": "src/app/route-meta.ts",
       "loc": {
         "start": {
-          "line": 16,
-          "column": 4,
-          "index": 618
+          "line": 28,
+          "column": 6,
+          "index": 823
         },
         "end": {
-          "line": 19,
-          "column": 5,
-          "index": 756
+          "line": 31,
+          "column": 7,
+          "index": 967
         }
       },
       "project": "",
@@ -10973,14 +10886,14 @@
       "filename": "src/app/route-meta.ts",
       "loc": {
         "start": {
-          "line": 21,
-          "column": 4,
-          "index": 776
+          "line": 37,
+          "column": 6,
+          "index": 1071
         },
         "end": {
-          "line": 24,
-          "column": 5,
-          "index": 907
+          "line": 40,
+          "column": 7,
+          "index": 1208
         }
       },
       "project": "",
@@ -11002,14 +10915,14 @@
       "filename": "src/app/route-meta.ts",
       "loc": {
         "start": {
-          "line": 26,
-          "column": 4,
-          "index": 926
+          "line": 46,
+          "column": 6,
+          "index": 1310
         },
         "end": {
-          "line": 29,
-          "column": 5,
-          "index": 1057
+          "line": 49,
+          "column": 7,
+          "index": 1447
         }
       },
       "project": "",
@@ -11031,14 +10944,14 @@
       "filename": "src/app/route-meta.ts",
       "loc": {
         "start": {
-          "line": 31,
-          "column": 4,
-          "index": 1077
+          "line": 55,
+          "column": 6,
+          "index": 1551
         },
         "end": {
-          "line": 34,
-          "column": 5,
-          "index": 1209
+          "line": 58,
+          "column": 7,
+          "index": 1689
         }
       },
       "project": "",
@@ -11052,6 +10965,35 @@
     },
     {
       "hashToLeaf": {
+        "Fg5HI5A+K2H0N8jZzMqWrA==": {
+          "desc": "Browser tab title of the trending page",
+          "text": "Tendances"
+        }
+      },
+      "filename": "src/app/route-meta.ts",
+      "loc": {
+        "start": {
+          "line": 62,
+          "column": 17,
+          "index": 1748
+        },
+        "end": {
+          "line": 62,
+          "column": 75,
+          "index": 1806
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Browser tab title of the trending page",
+          "text": "Tendances"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
         "OIbelKmwy2R7r7cYbZctoQ==": {
           "desc": "Meta description of the trending view",
           "text": "Découvre les quartiers les mieux notés selon les avis de la communauté."
@@ -11060,14 +11002,14 @@
       "filename": "src/app/route-meta.ts",
       "loc": {
         "start": {
-          "line": 36,
-          "column": 4,
-          "index": 1233
+          "line": 64,
+          "column": 6,
+          "index": 1837
         },
         "end": {
-          "line": 39,
-          "column": 5,
-          "index": 1371
+          "line": 67,
+          "column": 7,
+          "index": 1981
         }
       },
       "project": "",
@@ -11076,6 +11018,354 @@
         "t": {
           "desc": "Meta description of the trending view",
           "text": "Découvre les quartiers les mieux notés selon les avis de la communauté."
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "WLUizQAzJjrnv76mmLIYbQ==": {
+          "desc": "Title of the login page",
+          "text": "Se connecter"
+        }
+      },
+      "filename": "src/app/route-meta.ts",
+      "loc": {
+        "start": {
+          "line": 71,
+          "column": 17,
+          "index": 2037
+        },
+        "end": {
+          "line": 71,
+          "column": 63,
+          "index": 2083
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Title of the login page",
+          "text": "Se connecter"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "qM+xExMplYIUbEisZyHJhg==": {
+          "desc": "Subtitle of the login page",
+          "text": "Retrouve tes favoris. La carte, le chat et les données restent utilisables sans compte."
+        }
+      },
+      "filename": "src/app/route-meta.ts",
+      "loc": {
+        "start": {
+          "line": 73,
+          "column": 6,
+          "index": 2114
+        },
+        "end": {
+          "line": 76,
+          "column": 7,
+          "index": 2263
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Subtitle of the login page",
+          "text": "Retrouve tes favoris. La carte, le chat et les données restent utilisables sans compte."
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "RuKCJhyMnKV/xWVZCOM3Vg==": {
+          "desc": "Title of the registration page",
+          "text": "Créer un compte"
+        }
+      },
+      "filename": "src/app/route-meta.ts",
+      "loc": {
+        "start": {
+          "line": 80,
+          "column": 17,
+          "index": 2321
+        },
+        "end": {
+          "line": 80,
+          "column": 73,
+          "index": 2377
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Title of the registration page",
+          "text": "Créer un compte"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "U3B6UdrtFnExmzebpViPLw==": {
+          "desc": "Subtitle of the registration page",
+          "text": "Un compte sync tes favoris entre tes appareils. La carte reste accessible sans compte."
+        }
+      },
+      "filename": "src/app/route-meta.ts",
+      "loc": {
+        "start": {
+          "line": 82,
+          "column": 6,
+          "index": 2408
+        },
+        "end": {
+          "line": 85,
+          "column": 7,
+          "index": 2563
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Subtitle of the registration page",
+          "text": "Un compte sync tes favoris entre tes appareils. La carte reste accessible sans compte."
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "YMlF9eZUqnwUn8gYZpBkpw==": {
+          "desc": "Title of the email confirmation page",
+          "text": "Confirmation de l'adresse"
+        }
+      },
+      "filename": "src/app/route-meta.ts",
+      "loc": {
+        "start": {
+          "line": 89,
+          "column": 17,
+          "index": 2630
+        },
+        "end": {
+          "line": 89,
+          "column": 89,
+          "index": 2702
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Title of the email confirmation page",
+          "text": "Confirmation de l'adresse"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "YoEZPhFV58Wp7pq7Fr7EXw==": {
+          "desc": "Message shown when the email confirmation succeeded",
+          "text": "Ton compte est actif. Tu peux maintenant te connecter et retrouver tes favoris."
+        }
+      },
+      "filename": "src/app/route-meta.ts",
+      "loc": {
+        "start": {
+          "line": 91,
+          "column": 6,
+          "index": 2733
+        },
+        "end": {
+          "line": 94,
+          "column": 7,
+          "index": 2899
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Message shown when the email confirmation succeeded",
+          "text": "Ton compte est actif. Tu peux maintenant te connecter et retrouver tes favoris."
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "WkIvc4ogeZ4mRVI+Z02YjQ==": {
+          "desc": "Title of the favorites screen",
+          "text": "Favoris"
+        }
+      },
+      "filename": "src/app/route-meta.ts",
+      "loc": {
+        "start": {
+          "line": 98,
+          "column": 17,
+          "index": 2960
+        },
+        "end": {
+          "line": 98,
+          "column": 64,
+          "index": 3007
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Title of the favorites screen",
+          "text": "Favoris"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "sIwWHQxBbMunZG9LHkDO+A==": {
+          "desc": "Subtitle of the favorites screen",
+          "text": "Les quartiers que tu as enregistrés. Ils te suivent d'un appareil à l'autre après connexion."
+        }
+      },
+      "filename": "src/app/route-meta.ts",
+      "loc": {
+        "start": {
+          "line": 100,
+          "column": 6,
+          "index": 3038
+        },
+        "end": {
+          "line": 103,
+          "column": 7,
+          "index": 3198
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Subtitle of the favorites screen",
+          "text": "Les quartiers que tu as enregistrés. Ils te suivent d'un appareil à l'autre après connexion."
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "LOc4cG7g0Vx1YqpzJOdcgg==": {
+          "desc": "Title of the admin accounts screen",
+          "text": "Comptes"
+        }
+      },
+      "filename": "src/app/route-meta.ts",
+      "loc": {
+        "start": {
+          "line": 107,
+          "column": 17,
+          "index": 3263
+        },
+        "end": {
+          "line": 107,
+          "column": 69,
+          "index": 3315
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Title of the admin accounts screen",
+          "text": "Comptes"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "vBgClg6LE7hUw6iw+1P0Rw==": {
+          "desc": "Subtitle of the admin accounts screen",
+          "text": "Les comptes enregistrés dans la base partagée. Retirer un compte supprime son profil et ses favoris."
+        }
+      },
+      "filename": "src/app/route-meta.ts",
+      "loc": {
+        "start": {
+          "line": 109,
+          "column": 6,
+          "index": 3346
+        },
+        "end": {
+          "line": 112,
+          "column": 7,
+          "index": 3519
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Subtitle of the admin accounts screen",
+          "text": "Les comptes enregistrés dans la base partagée. Retirer un compte supprime son profil et ses favoris."
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "25ghNilGi+yElBjVhIwWAw==": {
+          "desc": "Title of the page shown when the URL matches no view",
+          "text": "Cette page n'existe pas"
+        }
+      },
+      "filename": "src/app/route-meta.ts",
+      "loc": {
+        "start": {
+          "line": 117,
+          "column": 6,
+          "index": 3588
+        },
+        "end": {
+          "line": 117,
+          "column": 92,
+          "index": 3674
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Title of the page shown when the URL matches no view",
+          "text": "Cette page n'existe pas"
+        }
+      }
+    },
+    {
+      "hashToLeaf": {
+        "VLE8iSdanwhi3F6YELu0iA==": {
+          "desc": "Hint shown under the title of the unknown page",
+          "text": "Choisis une vue dans la barre de navigation."
+        }
+      },
+      "filename": "src/app/route-meta.ts",
+      "loc": {
+        "start": {
+          "line": 119,
+          "column": 6,
+          "index": 3705
+        },
+        "end": {
+          "line": 122,
+          "column": 7,
+          "index": 3831
+        }
+      },
+      "project": "",
+      "jsfbt": {
+        "m": [],
+        "t": {
+          "desc": "Hint shown under the title of the unknown page",
+          "text": "Choisis une vue dans la barre de navigation."
         }
       }
     },
@@ -11091,12 +11381,12 @@
         "start": {
           "line": 156,
           "column": 11,
-          "index": 4822
+          "index": 4835
         },
         "end": {
           "line": 156,
           "column": 82,
-          "index": 4893
+          "index": 4906
         }
       },
       "project": "",
@@ -11120,12 +11410,12 @@
         "start": {
           "line": 317,
           "column": 27,
-          "index": 9664
+          "index": 9677
         },
         "end": {
           "line": 320,
           "column": 3,
-          "index": 9763
+          "index": 9776
         }
       },
       "project": "",
@@ -11149,12 +11439,12 @@
         "start": {
           "line": 322,
           "column": 26,
-          "index": 9792
+          "index": 9805
         },
         "end": {
           "line": 325,
           "column": 3,
-          "index": 9906
+          "index": 9919
         }
       },
       "project": "",

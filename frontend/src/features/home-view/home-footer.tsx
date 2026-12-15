@@ -73,11 +73,6 @@ export function HomeFooter({ onNavigate }: { onNavigate: (view: EntryView) => vo
               <FooterLink href={IMAGE_CREDITS_URL}>
                 <fbt desc="Footer link to the image credits">Crédits images</fbt>
               </FooterLink>
-              <li className="inline-flex min-h-9 items-center text-sm opacity-85">
-                <fbt desc="Credit of the generated image in the home page footer">
-                  Image générée avec Gemini
-                </fbt>
-              </li>
             </FooterColumn>
           </div>
         </div>
@@ -87,11 +82,6 @@ export function HomeFooter({ onNavigate }: { onNavigate: (view: EntryView) => vo
           <fbt desc="Data attributions in the home page footer">
             Données : © les contributeurs d'OpenStreetMap (ODbL), WorldPop (CC BY 4.0), ESA
             WorldCover 2021 (CC BY 4.0), TÜİK, İBB Open Data. Fond de carte : OpenFreeMap.
-          </fbt>
-        </p>
-        <p className="mt-2 mb-0">
-          <fbt desc="Image credits in the home page footer">
-            Photos : Unsplash · Image de pied de page : générée avec Gemini.
           </fbt>
         </p>
       </div>
