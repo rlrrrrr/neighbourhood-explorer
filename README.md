@@ -4,7 +4,7 @@
 
 A student, non-commercial web application for exploring the neighbourhoods (_mahalle_) of Istanbul on a map. The map is the product: metrics, criteria and filtered lists exist to explain what you see on it.
 
-The backend is ASP.NET Core 9 + PostgreSQL/PostGIS. The frontend is React 19 + TypeScript + Vite+ (`vp`). The AI layer is optional and disabled by default; both workflows below work without it and without a GPU.
+The backend is ASP.NET Core 9 + PostgreSQL/PostGIS. The frontend is React 19 + TypeScript + Vite+ (`vp`). The supplied `.env` enables the AI layer against the self-hosted CLEF service; the map and data workflows do not need it and remain usable when the model is unavailable. No GPU is needed locally.
 
 This README is self-contained. Read section 2 to install the dependencies, section 3 to start the application, then follow workflow 1 (section 4) and workflow 2 (section 5).
 
@@ -69,7 +69,7 @@ cp .env.example .env
 
 (Because we uploaded the source code directly for the homework the **.env** is already made and will be used)
 
-The API must be reachable at `http://localhost:5080` and the frontend at `http://localhost:5173`. Check the API with `curl http://localhost:5080/api/v1/health`; the expected answer is `{"database":"ok","dataVersion":null,"ai":"disabled"}`. `ai: disabled` is normal: nothing in these workflows needs AI.
+You can check if the .env is ready when you check the API with `curl http://localhost:5080/api/v1/health`; with the supplied `.env` the expected answer is `{"database":"ok","dataVersion":null,"ai":"ready"}`.
 
 ### 3.1 Mode A — with mise (recommended)
 
