@@ -481,7 +481,11 @@ Before a staging or public deployment, serve the static frontend build and the A
 
 This project is a non-commercial student project with no monetisation, no SLA and no production maintenance commitment.
 
-## 15. Contribution
+## 15. Not done features
+
+- We dident implement the AI monitoring featurer. So now only the Admin users monitor reviews but there is no AI agents that flags bad reviews and send them to the monitoring team.
+
+## 16. Contribution
 
 Tripp: Made the Login/Sigin page, Favorite page, Review page, Admin account features and hostes the database and ai model
 
