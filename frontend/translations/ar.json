@@ -1310,17 +1310,6 @@
       ],
       "types": []
     },
-    "IAz9bhQBNgXYJ4IK5FAIog==": {
-      "description": "Sample result sentence for the Yeldeğirmeni neighborhood",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "سكني وشعبي، مقاهيه في ازدياد، المترو بعيد قليلاً.",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
     "IP3njRHna71MyKUAsnD44Q==": {
       "description": "Sentence showing which neighborhood the person's tastes are compared to",
       "tokens": [],
@@ -1448,17 +1437,6 @@
       "translations": [
         {
           "translation": "البيانات",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
-    "Ka8a3UOxq799OnICAK3fsg==": {
-      "description": "Sample search criterion chip: sale price per square metre",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "سعر البيع للمتر المربع",
           "variations": {}
         }
       ],
@@ -2674,28 +2652,6 @@
       ],
       "types": []
     },
-    "f3Shm3jobSPjE8Y38RF9iQ==": {
-      "description": "Sample search criterion chip: quietness",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "هدوء",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
-    "f4Snd3h1kYhxcxdwF/7sfw==": {
-      "description": "Sample result sentence for the Moda neighborhood",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "هادئ، مقاهي كثيرة، المترو في أقل من 10 دقائق.",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
     "fF8Ubj51s+uHRDWSWoRi6w==": {
       "description": "Label of the district average in the data table",
       "tokens": [],
@@ -2977,17 +2933,6 @@
       "translations": [
         {
           "translation": "مراجعتى",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
-    "kCPlq36Zm85nwi/tBe4f/g==": {
-      "description": "Sample search criterion chip: cafés",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "المقاهي",
           "variations": {}
         }
       ],
@@ -3543,17 +3488,6 @@
       ],
       "types": []
     },
-    "sTJaJiKsOKaBHReEGJG7zQ==": {
-      "description": "Sample result sentence for the Cihangir neighborhood",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "نشيطة ليلاً، وصلها ممتاز، ومساحات خضراء متوسطة.",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
     "sgYkULYbiOe7FvSpjnnZNA==": {
       "description": "Count of reviews for an area",
       "tokens": [],
@@ -3873,17 +3807,6 @@
       ],
       "types": []
     },
-    "yqZZXGSWo3OP45Qoo4NeCw==": {
-      "description": "Sample search criterion chip: nearby metro",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "قريب من المترو",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
     "z3HX1FAuEZwiRR/E5tps5g==": {
       "description": "Empty state shown before the first chat message",
       "tokens": [],
@@ -3941,7 +3864,6 @@
     },
     "A12k27ur/GyXoIc/1qHt2A==": {
       "description": "Criterion name in the home chat example",
-      "status": "new",
       "tokens": [],
       "translations": [
         {
@@ -3953,7 +3875,6 @@
     },
     "WDCkeiS9h55TG5aeDkoqgA==": {
       "description": "Criterion name in the home chat example",
-      "status": "new",
       "tokens": [],
       "translations": [
         {
@@ -3965,7 +3886,6 @@
     },
     "My9wFOqKvMgCAruahorIVA==": {
       "description": "Criterion name in the home chat example",
-      "status": "new",
       "tokens": [],
       "translations": [
         {
@@ -3977,7 +3897,6 @@
     },
     "cO8DiuhOw6BsAymFpEIuBw==": {
       "description": "Criterion name in the home chat example",
-      "status": "new",
       "tokens": [],
       "translations": [
         {
@@ -3989,7 +3908,6 @@
     },
     "3FV1/yh3z6tDhzEp7oC/kA==": {
       "description": "Criterion subject in the home chat example",
-      "status": "new",
       "tokens": [],
       "translations": [
         {
@@ -4001,23 +3919,10 @@
     },
     "CmFz7mtg6u3UknUVVke+LQ==": {
       "description": "Button sending a search criterion from the home page",
-      "status": "new",
       "tokens": [],
       "translations": [
         {
           "translation": "Envoyer",
-          "variations": {}
-        }
-      ],
-      "types": []
-    },
-    "eHry5RTiaER8lPKNEnjfxg==": {
-      "description": "Placeholder for the garden image credits, to be completed",
-      "status": "new",
-      "tokens": [],
-      "translations": [
-        {
-          "translation": "البلاط والزخارف: [المصادر والحقوق قيد الاستكمال]",
           "variations": {}
         }
       ],
@@ -4040,6 +3945,17 @@
       "translations": [
         {
           "translation": "فوق البوسفور",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "iaa6V/ojqmFczLi117QIQQ==": {
+      "description": "Footer link to the image credits",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "اعتمادات الصور",
           "variations": {}
         }
       ],

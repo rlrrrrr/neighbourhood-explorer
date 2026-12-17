@@ -4,11 +4,11 @@ import "./index.css";
 import App from "./App.tsx";
 import { AppLocaleProvider } from "./app/locale-context";
 import { LocaleContext } from "./app/locale-runtime";
-import { applyStoredTheme } from "./app/theme";
+import { applyInitialTheme } from "./app/theme";
 
 await LocaleContext.preload();
 
-applyStoredTheme();
+applyInitialTheme();
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

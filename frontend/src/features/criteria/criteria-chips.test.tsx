@@ -4,8 +4,14 @@ import "../../app/locale-runtime";
 import { CriteriaChips } from "./criteria-chips";
 import { EMPTY_CRITERIA } from "./criteria";
 
+const METRIC_NAMES = new Map([["cafes", "Cafés"]]);
+
 const CAFES = renderToStaticMarkup(
-  <CriteriaChips criteria={{ weights: [{ metricKey: "cafes", weight: 1 }] }} onRemove={() => {}} />,
+  <CriteriaChips
+    criteria={{ weights: [{ metricKey: "cafes", weight: 1 }] }}
+    onRemove={() => {}}
+    metricNames={METRIC_NAMES}
+  />,
 );
 
 describe("criteria chips", () => {
@@ -20,6 +26,7 @@ describe("criteria chips", () => {
       <CriteriaChips
         criteria={{ weights: [{ metricKey: "quietness", weight: 0.6 }] }}
         onRemove={() => {}}
+        metricNames={METRIC_NAMES}
       />,
     );
 
@@ -28,7 +35,7 @@ describe("criteria chips", () => {
 
   it("renders an empty list without a criterion", () => {
     const markup = renderToStaticMarkup(
-      <CriteriaChips criteria={EMPTY_CRITERIA} onRemove={() => {}} />,
+      <CriteriaChips criteria={EMPTY_CRITERIA} onRemove={() => {}} metricNames={METRIC_NAMES} />,
     );
 
     expect(markup).not.toContain("<li");

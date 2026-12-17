@@ -236,6 +236,8 @@ Détails dans `../docs/data.md`. Impératifs :
 DATABASE_CONNECTION_STRING
 ADMIN_EMAILS          # adresses du rôle admin, séparées par des virgules (vide = aucun administrateur)
 TUIK_API_KEY          # clé d'API TÜİK (ETL uniquement ; vide = arrêt de la source tuik-adnks)
+CORS_ALLOWED_ORIGIN   # origine frontend autorisée par CORS (Docker Compose : Cors__AllowedOrigins__0)
+FORWARDED_HEADERS_KNOWN_PROXIES   # adresses IP des reverse proxies de confiance (séparées par des virgules, vide = loopback)
 AI_ENABLED            # false par défaut
 AI_PROVIDER           # fake | clef-server (serveur CLEF distant, voir AI_ENDPOINT)
 AI_USERNAME / AI_PASSWORD   # authentification HTTP Basic du serveur CLEF (facultatives ; secrets : jamais dans le dépôt ni les journaux)

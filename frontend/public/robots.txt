@@ -1,2 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /login
+Disallow: /signup
+Disallow: /confirm-email
+Disallow: /favorites
+Disallow: /admin/

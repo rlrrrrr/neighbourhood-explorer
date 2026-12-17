@@ -1,9 +1,8 @@
 /* Les deux thèmes de l'application : ivoire et teintes d'Iznik en clair ; noir, rouge des
    tapis, rose poudré et brun en sombre. `--border` borde les commandes (3:1) ;
    `--border-soft` sert à la page d'accueil, volontairement plus feutrée. */
-:root,
-[data-theme="light"] {
-  color-scheme: light;
+:root {
+  color-scheme: light dark;
   --bg: #f8f4ea;
   --text: #000831;
   --text-secondary: #4c4d68;
@@ -47,6 +46,10 @@
   --ornament-line-strength: 34%;
   --ornament-shine: #6f86ea;
   --footer-photo-filter: saturate(1.08);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
 }
 
 [data-theme="dark"] {

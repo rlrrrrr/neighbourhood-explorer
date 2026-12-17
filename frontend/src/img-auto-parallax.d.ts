@@ -6,7 +6,9 @@ declare module "react" {
     interface IntrinsicElements {
       "img-auto-parallax": DetailedHTMLProps<HTMLAttributes<HTMLElement>, HTMLElement> & {
         src?: string;
+        "src-depth"?: string;
         alt?: string;
+        fetchpriority?: "high" | "low" | "auto";
         width?: number | string;
         height?: number | string;
         strength?: number | string;
@@ -18,7 +20,6 @@ declare module "react" {
         "focus-blur"?: number | string;
         "focus-blur-on"?: "always" | "hover";
         disabled?: boolean;
-        "cache-depth-map"?: "session" | "indexeddb" | "none";
       };
     }
   }

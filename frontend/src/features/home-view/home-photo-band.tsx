@@ -42,14 +42,13 @@ export function HomePhotoBand() {
     <section className="relative isolate overflow-clip">
       <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-8 sm:py-12">
         <ul className="m-0 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-3 sm:gap-6">
-          {HOME_PHOTOS.map((photo, index) => (
+          {HOME_PHOTOS.map((photo) => (
             <li key={photo.key}>
               <figure className="m-0">
                 <FeatheredImage
                   src={`/assets/${photo.file}`}
                   alt={photo.alt()}
-                  loading={index === 0 ? "eager" : "lazy"}
-                  fetchPriority={index === 0 ? "high" : "auto"}
+                  loading="lazy"
                   decoding="async"
                   className="h-44 w-full sm:h-52"
                 />

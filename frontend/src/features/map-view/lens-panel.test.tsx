@@ -143,9 +143,9 @@ describe("lens panel", () => {
   it("shows the criteria of the shared state, with its empty state", () => {
     expect(renderLens()).toContain("Aucun critère actif");
 
-    const markup = renderLens({ criteriaKeys: ["cafes"] });
+    const markup = renderLens({ criteriaKeys: ["cafes_density"] });
     expect(markup).toContain("Critères");
-    expect(markup).toContain("Cafés");
+    expect(markup).toContain("Densité de cafés");
     expect(markup).toContain("Retirer ce critère");
     expect(markup).not.toContain("Aucun critère actif");
   });

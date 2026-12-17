@@ -5,6 +5,7 @@ import type { MetricDefinition } from "../metrics/metric-api-schema";
 import { formatNeighborhoodValue } from "./concept-value";
 
 const METRIC = { unit: "/km²", displayPrecision: 1 } as MetricDefinition;
+
 setupLocaleContext({
   availableLanguages: AVAILABLE_LANGUAGES,
   clientLocales: [SOURCE_LANGUAGE],

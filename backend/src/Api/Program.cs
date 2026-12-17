@@ -1,6 +1,8 @@
+using System.Net;
 using System.Threading.RateLimiting;
 using Microsoft.AspNetCore.Antiforgery;
 using Microsoft.AspNetCore.Diagnostics;
+using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.ResponseCompression;
 using Microsoft.EntityFrameworkCore;
@@ -55,6 +57,26 @@ builder.Services.AddCors(options =>
         .AllowAnyHeader()
         .AllowAnyMethod()
         .AllowCredentials()));
+
+var knownProxies = builder.Configuration["FORWARDED_HEADERS_KNOWN_PROXIES"];
+
+builder.Services.Configure<ForwardedHeadersOptions>(options =>
+{
+    options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
+
+    foreach (var entry in (knownProxies ?? string.Empty).Split(
+        ',',
+        StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+    {
+        if (!IPAddress.TryParse(entry, out var address))
+        {
+            throw new InvalidOperationException(
+                $"FORWARDED_HEADERS_KNOWN_PROXIES contient une adresse IP invalide : {entry}");
+        }
+
+        options.KnownProxies.Add(address);
+    }
+});
 
 builder.Services.AddResponseCompression(options =>
 {
@@ -164,6 +186,14 @@ if (databaseConnectionString is not null)
 
 var app = builder.Build();
 
+app.UseForwardedHeaders();
+app.Use(async (context, next) =>
+{
+    context.Response.Headers.XContentTypeOptions = "nosniff";
+    context.Response.Headers.XFrameOptions = "DENY";
+    context.Response.Headers["Referrer-Policy"] = "strict-origin-when-cross-origin";
+    await next();
+});
 app.UseResponseCompression();
 
 if (databaseConnectionString is not null)

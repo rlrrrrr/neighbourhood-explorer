@@ -3,6 +3,7 @@ name: neighborhood-explorer
 services:
   db:
     image: postgis/postgis:16-3.4
+    restart: unless-stopped
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-explorer}
       POSTGRES_USER: ${POSTGRES_USER:-explorer}
@@ -19,10 +20,12 @@ services:
 
   api:
     build: ./backend
+    restart: unless-stopped
     depends_on:
       db:
         condition: service_healthy
     environment:
+      ASPNETCORE_ENVIRONMENT: Production
       DATABASE_CONNECTION_STRING: Host=db;Database=${POSTGRES_DB:-explorer};Username=${POSTGRES_USER:-explorer};Password=${POSTGRES_PASSWORD:-}
       AI_ENABLED: ${AI_ENABLED:-false}
       AI_PROVIDER: ${AI_PROVIDER:-fake}
@@ -38,8 +41,11 @@ services:
       ISOCHRONE_API_KEY: ${ISOCHRONE_API_KEY:-}
       ISOCHRONE_DAILY_BUDGET: ${ISOCHRONE_DAILY_BUDGET:-1000}
       FRONTEND_BASE_URL: ${FRONTEND_BASE_URL:-http://localhost:5173}
+      Cors__AllowedOrigins__0: ${CORS_ALLOWED_ORIGIN:-http://localhost:5173}
+      FORWARDED_HEADERS_KNOWN_PROXIES: ${FORWARDED_HEADERS_KNOWN_PROXIES:-}
       EMAIL_OUTBOX_PATH: /app/data/outbox
       ADMIN_EMAILS: ${ADMIN_EMAILS:-}
+      DATA_VERSION: ${DATA_VERSION:-}
     volumes:
       - ./data/outbox:/app/data/outbox
     ports:

@@ -36,6 +36,7 @@ export function ConceptMapCamera({ collection }: { collection: ChoroplethFeature
       }
 
       const { clientWidth } = map.getContainer();
+
       const padding = conceptMapPadding({
         width: clientWidth,
         isRightToLeft: document.documentElement.dir === "rtl",
